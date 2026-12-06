@@ -4,7 +4,7 @@
 
 [![Scientific checks](https://github.com/eybmits/fresh-qubits-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/eybmits/fresh-qubits-memory/actions/workflows/ci.yml)
 
-[Full paper + Supplemental Material](paper/memory_limits_prl_2026-10-19-concise.pdf) · [Letter](paper/submission/prl-2026-10-19-submitted/The%20Fundamental%20Memory%20Ceiling%20of%20Noisy%20Quantum%20Reservoirs.pdf) · [Reproduce the results](docs/reproduction.md) · [Cite this work](CITATION.cff) · [Releases](https://github.com/eybmits/fresh-qubits-memory/releases)
+[arXiv:2610.26228](https://arxiv.org/abs/2610.26228) · [DOI](https://doi.org/10.48550/arXiv.2610.26228) · [Full paper + Supplemental Material](paper/memory_limits_prl_2026-10-19-concise.pdf) · [Letter](paper/submission/prl-2026-10-19-submitted/The%20Fundamental%20Memory%20Ceiling%20of%20Noisy%20Quantum%20Reservoirs.pdf) · [Reproduce the results](docs/reproduction.md) · [Cite this work](CITATION.cff) · [Releases](https://github.com/eybmits/fresh-qubits-memory/releases)
 
 **How long can a noisy quantum system remember an input?** Under independent local depolarizing noise, after initialization washout, the optimal memory depth grows exponentially with the number of fresh input qubits supplied per step. The upper bound is independent of the total system size; an explicit error-correcting reservoir attains the exponential scaling. Noise strength and distinguishability accuracy are held fixed.
 
@@ -70,6 +70,6 @@ The upper and lower bounds establish the same exponential scaling class; their e
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) or the current entry in [paper/manuscript.bib](paper/manuscript.bib). The manuscript is submitted; no journal acceptance or public arXiv identifier is asserted here.
+Use [CITATION.cff](CITATION.cff) or the current entry in [paper/manuscript.bib](paper/manuscript.bib). The manuscript is publicly available as [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) (DOI [10.48550/arXiv.2610.26228](https://doi.org/10.48550/arXiv.2610.26228)). It was submitted to Physical Review Letters; journal acceptance is not asserted.
 
 The authors' software is licensed under the [MIT License](LICENSE). Manuscripts, figures, research data, and third-party materials have separate rights; see [licensing scope](LICENSING.md).
