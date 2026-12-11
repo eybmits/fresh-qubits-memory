@@ -1,0 +1,64 @@
+{
+ "edition": "2026-12-11-v2",
+ "title": "Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems",
+ "previous_title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs (version 1; still the title on arXiv, at PRL, in CITATION.cff and of the repository)",
+ "status": "On branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "73149301941d5360559a3500ff463dbea66ef561",
+ "previous_edition": "paper/versions/2026-10-19-submitted",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "0d1130c6eb7423c33d60950305250431a75d5a74370c64fd7abf7e62ebf051d2",
+ "bibliography_sha256": "33b38da07284aee5635e069998d943c295b195111aee39f0506121cbef276932",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-11-v2.pdf",
+ "complete_pdf_sha256": "4078a390fb568e65e5d6233e412a3741708dae56bf93791b2181147ecc2dae38",
+ "canonical_source_snapshot": "paper/versions/2026-12-11-v2/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "92f5c63fd2bab00016f0f6d64a113f5d4670176aa332860c77cb033f42b9d96f",
+ "canonical_source_snapshot_files": 58,
+ "pages": {
+  "letter_with_references": 6,
+  "end_matter": 0,
+  "supplement": 25,
+  "combined": 31
+ },
+ "local_word_equivalent_estimate": 3747.4076,
+ "length_breakdown": {
+  "typeset_words": 2804,
+  "display_rows": 6,
+  "display_words": 96,
+  "figure_words": 847.4076,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 589,
+ "scope": "Version 2 of the Letter, final revision of 2026-12-11. Retitled 'Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems' at the author's proposal, and focused on four points the author named: a no-go with a matching construction (Theta(log T) fresh qubits per step are necessary, not merely sufficient), the proof idea (a hybrid distance that lets hypercontractivity and reverse hypercontractivity work together, since entropy counting cannot work), the collective memory (algorithmic cooling run against the noise; rigorous finite-register bounds checked against the full register dynamics), and the reach of the entropy-budget rule with its two counterexamples. The Letter keeps the model, structure, figures and length of version 1 (6 pages, no End Matter); the abstract is rewritten in the version-1 style because its first sentence would have repeated the new title. Results relative to version 1: sharper upper bound in the Schatten order s with reverse-hypercontractivity parameter eta (version 1 is the case s = 2, eta = 1 - q; explicit rate in Corollary S6); Theorem 1(iii), the collective memory; rate bracket Lambda(q^2) <= rate <= q^2/(1-q^2)^2; entropy and information caps (the information cap only in the Supplemental Material); measurement-free error-correction bound. Origin: author-supplied Part 1 of a rewrite plan, reviewed and corrected; Parts 2-4 of the plan were not supplied, and the new proofs were written in this session; two drafts were superseded after author feedback.",
+ "superseded_drafts": [
+  {
+   "label": "first draft (34 pages, with End Matter)",
+   "location": "results/local/v2-draft1/ (outside Git; never committed)",
+   "pdf_sha256": "e31f9030ec5832dad1f320ef10eeafc7af2a9fec1b5ec2b71fa8d32d736b54b1",
+   "source_sha256": "f6b8b098a1b676b002c33d975a7633cabef9555530187f20056b2990461a2b73",
+   "snapshot_sha256": "51997de4d52e0b384988284173c2a31d3be26734a8ed00f49af300f54b98e9eb",
+   "pages": 34
+  },
+  {
+   "label": "second draft (31 pages, version-1 title and abstract)",
+   "location": "results/local/v2-draft2/ (outside Git; never committed)",
+   "pdf_sha256": "2bc24400856a888c2c94aec78d52a71e4e11416d75ecb9a2fe5b4445b7cb4368",
+   "source_sha256": "258ddc57c4121ce6459c9b80bec6a8002f6968ad1d4f08fe9d08e2061a4580bb",
+   "snapshot_sha256": "da9accaa973322f4f7bbddd8172a992d35646c1166bafc8c238b571f7b9bd386",
+   "pages": 31
+  }
+ ],
+ "code_data_figures": "New: sim/collective_memory.py and sim/collective_memory.json (float64 chains, mpmath 50 digits for Theorem 1(iii), no randomness), checks/verify_rates.py, tests/test_collective_memory.py. Changed: figures/fig3a.py, figures/fig4.tex, figures/fig4bc.py, figures/figS.py, scripts/reproduce_paper.py. Supplemental figures renumbered in printed order (figS5.pdf = collective memory; former S5-S7 now S6-S8). Simulation campaign data unchanged and not rerun. Revision of 2026-12-11: no change to code, data or figures; comments in checks/verify_rates.py, figures/figS.py and scripts/reproduce_paper.py now point to Supplemental Sec. III H instead of the removed Table I; the note of Ref. [SM] in refs.bib lists Gordon1941 and ShakedShanthikumar2007 as Supplemental-only references. Final revision of 2026-12-11: no change to code, data, figures or bibliography; the version-2 block of README.txt describes the new title and focus.",
+ "verification": {
+  "unit_tests": "PYTHONPATH=src python -m unittest discover -s tests: 45 tests OK with the paper extra installed. tests/test_collective_memory.py needs NumPy, SciPy and mpmath and is skipped without them, like the repository's other optional tests; checked in bare Python 3.11.15 and 3.13.2 environments (OK, 25 skipped, as in the CI job majority-reproduction) and with mpmath blocked (OK, 9 skipped, as in the CI job channel-validation).",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success (local manifest results/local/paper-check-v2f/manifest.json, git_commit 73149301)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; 12 figures regenerated from supplied data, paper compiled, 31 pages; text layer identical to the final PDF (local manifest results/local/paper-build-v2f/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2: no undefined references or citations, no overfull boxes; the Supplemental Material starts on page 7",
+  "section_references": "Every hard-coded Supplemental section number in the Letter (I, III B-H, IV, V, VI, VI C, VI E, VII, VII F, VIII, IX B) matches the labels in the .aux file",
+  "abstract": "589 characters, measured on the PDF text layer (limit 600)",
+  "references": "No new bibliography entries since the first draft; there, 14 new or updated entries resolved exactly against OpenAlex (DOI, or title for arXiv preprints); Beigi 2013 by DOI",
+  "python_for_figures": "/Users/superposition/Coding/qrc_memdim/.venv/bin/python (matplotlib 3.11.2); the system matplotlib 3.11.0 dropped minus signs in this environment"
+ },
+ "ai_assistance": "Claude Opus 5.5 (Anthropic) drafted the revision, the sharpened upper bound, the proof of Theorem 1(iii), the finite-register analysis of the collective memory, the Supplemental Material, code and checks; disclosed in the Acknowledgments and in Supplemental Sec. X. Wording to be confirmed by the authors.",
+ "verification_limits": "Numerical checks of stated proof steps and finite-register validations are not proofs. The new s-norm proof of Theorem 1(i) and the proof of Theorem 1(iii) have not been independently reviewed by the authors; the Acknowledgments state such a review, which must be completed before submission. The account of the gap between the two rates in Sec. III H is heuristic and labeled as such. No APS or arXiv submission was made; cover letter and justification were not updated. New in the final revision: the Letter says the proof needs nothing from the noise beyond hypercontractivity and reverse hypercontractivity, and Supplemental Sec. I says the argument carries over to any noise channel that obeys both with constants independent of n; this rests on reading the proof (Lemmas S2 and S4, Proposition S5), not on a separate written proof, and must be checked by the authors."
+}

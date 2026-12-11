@@ -3,7 +3,9 @@ The limit W_{q,k} (dashed) lies between the two bounds of Theorem 1, two exponen
 upper bound no reservoir remembers (red); below the lower bound every memory depth is attainable (blue). The reservoirs
 of panel b sit on the limit: A and B (n = 10 and 100, k = 2) at the same point W_{q,2}, C (k = 4) at W_{q,4}; the two
 levels are the ones marked on the time axis of panel b. The axes carry no other numbers: the curves show the form of
-the bounds, not their constants.
+the bounds, not their constants. The two boxes give the asymptotic rates of Theorem 1 (manuscript v2): the ceiling
+2^{k q^2/(1-q^2)^2} of part (i) and the collective memory 2^{k Lambda(q^2)} of part (iii), up to factors 2^{O(sqrt k)}
+and 2^{-O(log k)}.
 
 Geometry (inches): the panel is 2.756 wide (the left 7.00 cm of the 7.05 in figure) and 2.579 high (6.55 cm). The
 x axis sits at the height of the time axis of panel b (1.27 cm), and the title and the axis label share their
@@ -71,8 +73,8 @@ def box(s, xy, xytext, color, conn):
     return t
 
 
-box(r"$e^{k\ln 2/(1-q)^2}$", (4.6, hi(4.6)), (2.75, 10 ** 3.55), RED_DARK, "angle,angleA=0,angleB=90,rad=0")
-box(r"$e^{\alpha_q k}$", (8.4, lo(8.4)), (8.4, 10 ** 2.12), BLUE_DARK, "arc3,rad=0")
+box(r"$2^{kq^2/(1-q^2)^2}$", (4.6, hi(4.6)), (2.75, 10 ** 3.55), RED_DARK, "angle,angleA=0,angleB=90,rad=0")
+box(r"$2^{k\Lambda(q^2)}$", (8.4, lo(8.4)), (8.4, 10 ** 2.12), BLUE_DARK, "arc3,rad=0")
 
 # the reservoirs of panel b on the limit: A and B (k = 2) at the same point, C (k = 4) higher; dotted guides to the
 # levels W_{q,2} and W_{q,4}, which panel b marks on its time axis

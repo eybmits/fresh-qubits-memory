@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{41}%
+\begin{thebibliography}{53}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -268,6 +268,21 @@
   {https://doi.org/10.1038/s41534-026-01257-4} {\bibfield  {journal} {\bibinfo
   {journal} {npj Quantum Inf.}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo
   {pages} {111} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Xiong}\ \emph
+  {et~al.}(2025{\natexlab{a}})\citenamefont {Xiong}, \citenamefont {Holmes},
+  \citenamefont {Angrisani}, \citenamefont {Suzuki}, \citenamefont {Chotibut},\
+  and\ \citenamefont {Thanasilp}}]{Xiong2025scrambling}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Xiong}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Holmes}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Angrisani}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Suzuki}}, \bibinfo {author}
+  {\bibfnamefont {T.}~\bibnamefont {Chotibut}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Thanasilp}},\ }\href@noop {} {\bibinfo
+  {title} {Role of scrambling and noise in temporal information processing with
+  quantum systems}} (\bibinfo {year} {2025}{\natexlab{a}}),\ \Eprint
+  {https://arxiv.org/abs/2505.10080} {arXiv:2505.10080 [quant-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Kubota}\ \emph {et~al.}(2023)\citenamefont {Kubota},
   \citenamefont {Suzuki}, \citenamefont {Kobayashi}, \citenamefont {Tran},
   \citenamefont {Yamamoto},\ and\ \citenamefont {Nakajima}}]{Kubota2023}%
@@ -362,6 +377,16 @@
   {\bibfnamefont {J.}~\bibnamefont {McCarthy}}}\ (\bibinfo  {publisher}
   {Princeton University Press},\ \bibinfo {address} {Princeton},\ \bibinfo
   {year} {1956})\ pp.\ \bibinfo {pages} {43--98}\BibitemShut {NoStop}%
+\bibitem [{SM()}]{SM}%
+  \BibitemOpen
+  \href@noop {} {}\bibinfo {note} {See Supplemental Material at [URL will be
+  inserted by publisher] for the complete proofs, the information cap, the
+  exact analysis of repaired copies and of the collective memory, the entropy
+  budget beyond reservoirs, the details of the simulations, the relation to
+  earlier work, and the Python code that reproduces all numerical values and
+  data figures, which includes
+  Refs.~\cite{Beigi2013,Gordon1941,ShakedShanthikumar2007,Karr1975,Hoeffding1963,Tanabe2026,SchulmanMorWeinstein2005,Xiong2025,Dao2026}.}\BibitemShut
+  {Stop}%
 \bibitem [{\citenamefont {Fawzi}\ \emph {et~al.}(2022)\citenamefont {Fawzi},
   \citenamefont {M\"uller-Hermes},\ and\ \citenamefont {Shayeghi}}]{Fawzi2022}%
   \BibitemOpen
@@ -389,55 +414,40 @@
   Informatics (LIPIcs)}, Vol.\ \bibinfo {volume} {383}\ (\bibinfo  {publisher}
   {Schloss Dagstuhl--Leibniz-Zentrum f\"ur Informatik},\ \bibinfo {year}
   {2026})\ pp.\ \bibinfo {pages} {38:1--38:13}\BibitemShut {NoStop}%
-\bibitem [{SM()}]{SM}%
+\bibitem [{\citenamefont {Pastawski}\ \emph {et~al.}(2009)\citenamefont
+  {Pastawski}, \citenamefont {Kay}, \citenamefont {Schuch},\ and\ \citenamefont
+  {Cirac}}]{Pastawski2009}%
   \BibitemOpen
-  \href@noop {} {}\bibinfo {note} {See Supplemental Material at [URL will be
-  inserted by publisher] for the complete proofs, the exact analysis of the
-  error-correcting reservoir, the entropy budget beyond depolarizing noise, the
-  details of the simulations, the relation to earlier limits on noisy
-  computation, and the Python code that reproduces all numerical values and
-  data figures, which includes Refs.~\cite{Xiong2025,Dao2026}.}\BibitemShut
-  {Stop}%
-\bibitem [{\citenamefont {Takaki}\ \emph {et~al.}(2021)\citenamefont {Takaki},
-  \citenamefont {Mitarai}, \citenamefont {Negoro}, \citenamefont {Fujii},\ and\
-  \citenamefont {Kitagawa}}]{Takaki2021}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Pastawski}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kay}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Schuch}},\ and\ \bibinfo
+  {author} {\bibfnamefont {I.}~\bibnamefont {Cirac}},\ }\bibfield  {title}
+  {\bibinfo {title} {How long can a quantum memory withstand depolarizing
+  noise?},\ }\href {https://doi.org/10.1103/PhysRevLett.103.080501} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {103}},\ \bibinfo {pages} {080501} (\bibinfo {year}
+  {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nayak}\ \emph {et~al.}(2024)\citenamefont {Nayak},
+  \citenamefont {Chitambar},\ and\ \citenamefont {Varshney}}]{Nayak2024}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
-  {Takaki}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Mitarai}},
-  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Negoro}}, \bibinfo
-  {author} {\bibfnamefont {K.}~\bibnamefont {Fujii}},\ and\ \bibinfo {author}
-  {\bibfnamefont {M.}~\bibnamefont {Kitagawa}},\ }\bibfield  {title} {\bibinfo
-  {title} {Learning temporal data with a variational quantum recurrent neural
-  network},\ }\href {https://doi.org/10.1103/PhysRevA.103.052414} {\bibfield
-  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
-  {103}},\ \bibinfo {pages} {052414} (\bibinfo {year} {2021})}\BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Cattaneo}\ \emph {et~al.}(2021)\citenamefont
-  {Cattaneo}, \citenamefont {De~Chiara}, \citenamefont {Maniscalco},
-  \citenamefont {Zambrini},\ and\ \citenamefont {Giorgi}}]{Cattaneo2021}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Cattaneo}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {De~Chiara}},
-  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Maniscalco}}, \bibinfo
-  {author} {\bibfnamefont {R.}~\bibnamefont {Zambrini}},\ and\ \bibinfo
-  {author} {\bibfnamefont {G.~L.}\ \bibnamefont {Giorgi}},\ }\bibfield  {title}
-  {\bibinfo {title} {Collision models can efficiently simulate any multipartite
-  {M}arkovian quantum dynamics},\ }\href
-  {https://doi.org/10.1103/PhysRevLett.126.130403} {\bibfield  {journal}
-  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {126}},\
-  \bibinfo {pages} {130403} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Heu{\ss}en}\ \emph {et~al.}(2024)\citenamefont
-  {Heu{\ss}en}, \citenamefont {Locher},\ and\ \citenamefont
-  {M\"uller}}]{Heussen2024}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~K.}\ \bibnamefont
+  {Nayak}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Chitambar}},\
+  and\ \bibinfo {author} {\bibfnamefont {L.~R.}\ \bibnamefont {Varshney}},\
+  }\bibfield  {title} {\bibinfo {title} {Reliable quantum memories with
+  unreliable components},\ }\href {https://doi.org/10.1103/PhysRevA.110.032423}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo
+  {volume} {110}},\ \bibinfo {pages} {032423} (\bibinfo {year}
+  {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Singh}\ and\ \citenamefont
+  {Datta}(2026)}]{SinghDatta2026}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Heu{\ss}en}}, \bibinfo {author} {\bibfnamefont {D.~F.}\ \bibnamefont
-  {Locher}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {M\"uller}},\ }\bibfield  {title} {\bibinfo {title} {Measurement-free
-  fault-tolerant quantum error correction in near-term devices},\ }\href
-  {https://doi.org/10.1103/PRXQuantum.5.010333} {\bibfield  {journal} {\bibinfo
-   {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages}
-  {010333} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+  {Singh}}\ and\ \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Datta}},\
+  }\bibfield  {title} {\bibinfo {title} {Information storage and transmission
+  under {M}arkovian noise},\ }\bibfield  {journal} {\bibinfo  {journal} {PRX
+  Quantum}\ }\textbf {\bibinfo {volume} {7}},\ \href
+  {https://doi.org/10.1103/8rnj-667b} {10.1103/8rnj-667b} (\bibinfo {year}
+  {2026})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Jaeger}(2002)}]{Jaeger2002}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
@@ -467,6 +477,43 @@
   {https://doi.org/10.1063/1.4933219} {\bibfield  {journal} {\bibinfo
   {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {56}},\ \bibinfo
   {pages} {102204} (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Heu{\ss}en}\ \emph {et~al.}(2024)\citenamefont
+  {Heu{\ss}en}, \citenamefont {Locher},\ and\ \citenamefont
+  {M\"uller}}]{Heussen2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Heu{\ss}en}}, \bibinfo {author} {\bibfnamefont {D.~F.}\ \bibnamefont
+  {Locher}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {M\"uller}},\ }\bibfield  {title} {\bibinfo {title} {Measurement-free
+  fault-tolerant quantum error correction in near-term devices},\ }\href
+  {https://doi.org/10.1103/PRXQuantum.5.010333} {\bibfield  {journal} {\bibinfo
+   {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages}
+  {010333} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schulman}\ and\ \citenamefont
+  {Vazirani}(1999)}]{SchulmanVazirani1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~J.}\ \bibnamefont
+  {Schulman}}\ and\ \bibinfo {author} {\bibfnamefont {U.~V.}\ \bibnamefont
+  {Vazirani}},\ }\bibfield  {title} {\bibinfo {title} {Molecular scale heat
+  engines and scalable quantum computation},\ }in\ \href
+  {https://doi.org/10.1145/301250.301332} {\emph {\bibinfo {booktitle}
+  {Proceedings of the 31st Annual ACM Symposium on Theory of Computing (STOC
+  '99)}}}\ (\bibinfo  {publisher} {ACM},\ \bibinfo {address} {New York},\
+  \bibinfo {year} {1999})\ pp.\ \bibinfo {pages} {322--329}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Boykin}\ \emph {et~al.}(2002)\citenamefont {Boykin},
+  \citenamefont {Mor}, \citenamefont {Roychowdhury}, \citenamefont {Vatan},\
+  and\ \citenamefont {Vrijen}}]{Boykin2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~O.}\ \bibnamefont
+  {Boykin}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Mor}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Roychowdhury}}, \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Vatan}},\ and\ \bibinfo {author}
+  {\bibfnamefont {R.}~\bibnamefont {Vrijen}},\ }\bibfield  {title} {\bibinfo
+  {title} {Algorithmic cooling and scalable {NMR} quantum computers},\ }\href
+  {https://doi.org/10.1073/pnas.241641898} {\bibfield  {journal} {\bibinfo
+  {journal} {Proc. Natl. Acad. Sci. USA}\ }\textbf {\bibinfo {volume} {99}},\
+  \bibinfo {pages} {3388} (\bibinfo {year} {2002})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Mart\'inez-Pe\~na}\ \emph {et~al.}(2021)\citenamefont
   {Mart\'inez-Pe\~na}, \citenamefont {Giorgi}, \citenamefont {Nokkala},
   \citenamefont {Soriano},\ and\ \citenamefont {Zambrini}}]{MartinezPena2021}%
@@ -481,6 +528,34 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf
   {\bibinfo {volume} {127}},\ \bibinfo {pages} {100502} (\bibinfo {year}
   {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Takaki}\ \emph {et~al.}(2021)\citenamefont {Takaki},
+  \citenamefont {Mitarai}, \citenamefont {Negoro}, \citenamefont {Fujii},\ and\
+  \citenamefont {Kitagawa}}]{Takaki2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Takaki}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Mitarai}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Negoro}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Fujii}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Kitagawa}},\ }\bibfield  {title} {\bibinfo
+  {title} {Learning temporal data with a variational quantum recurrent neural
+  network},\ }\href {https://doi.org/10.1103/PhysRevA.103.052414} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
+  {103}},\ \bibinfo {pages} {052414} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Cattaneo}\ \emph {et~al.}(2021)\citenamefont
+  {Cattaneo}, \citenamefont {De~Chiara}, \citenamefont {Maniscalco},
+  \citenamefont {Zambrini},\ and\ \citenamefont {Giorgi}}]{Cattaneo2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Cattaneo}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {De~Chiara}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Maniscalco}}, \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Zambrini}},\ and\ \bibinfo
+  {author} {\bibfnamefont {G.~L.}\ \bibnamefont {Giorgi}},\ }\bibfield  {title}
+  {\bibinfo {title} {Collision models can efficiently simulate any multipartite
+  {M}arkovian quantum dynamics},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.126.130403} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {126}},\
+  \bibinfo {pages} {130403} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Mujal}\ \emph {et~al.}(2023)\citenamefont {Mujal},
   \citenamefont {Mart\'inez-Pe\~na}, \citenamefont {Giorgi}, \citenamefont
   {Soriano},\ and\ \citenamefont {Zambrini}}]{Mujal2023}%
@@ -495,14 +570,6 @@
   {https://doi.org/10.1038/s41534-023-00682-z} {\bibfield  {journal} {\bibinfo
   {journal} {npj Quantum Inf.}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo
   {pages} {16} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Hoeffding}(1963)}]{Hoeffding1963}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
-  {Hoeffding}},\ }\bibfield  {title} {\bibinfo {title} {Probability
-  inequalities for sums of bounded random variables},\ }\href
-  {https://doi.org/10.1080/01621459.1963.10500830} {\bibfield  {journal}
-  {\bibinfo  {journal} {J. Am. Stat. Assoc.}\ }\textbf {\bibinfo {volume}
-  {58}},\ \bibinfo {pages} {13} (\bibinfo {year} {1963})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Cao}\ \emph {et~al.}(2026)\citenamefont {Cao},
   \citenamefont {Gong}, \citenamefont {Lin}, \citenamefont {Zeng},\ and\
   \citenamefont {Xiang}}]{Cao2026}%
@@ -522,10 +589,10 @@
   {Baumann}},\ }\href@noop {} {\bibinfo {title} {{Fresh Qubits Memory: Research
   and Reproduction Workspace}}},\ \bibinfo {howpublished}
   {\url{https://github.com/eybmits/fresh-qubits-memory}}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Xiong}\ \emph {et~al.}(2025)\citenamefont {Xiong},
-  \citenamefont {Facelli}, \citenamefont {Sahebi}, \citenamefont {Agnel},
-  \citenamefont {Chotibut}, \citenamefont {Thanasilp},\ and\ \citenamefont
-  {Holmes}}]{Xiong2025}%
+\bibitem [{\citenamefont {Xiong}\ \emph
+  {et~al.}(2025{\natexlab{b}})\citenamefont {Xiong}, \citenamefont {Facelli},
+  \citenamefont {Sahebi}, \citenamefont {Agnel}, \citenamefont {Chotibut},
+  \citenamefont {Thanasilp},\ and\ \citenamefont {Holmes}}]{Xiong2025}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
   {Xiong}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Facelli}},
@@ -537,7 +604,8 @@
   {title} {On fundamental aspects of quantum extreme learning machines},\
   }\href {https://doi.org/10.1007/s42484-025-00239-7} {\bibfield  {journal}
   {\bibinfo  {journal} {Quantum Mach. Intell.}\ }\textbf {\bibinfo {volume}
-  {7}},\ \bibinfo {pages} {20} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+  {7}},\ \bibinfo {pages} {20} (\bibinfo {year}
+  {2025}{\natexlab{b}})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Dao}\ \emph {et~al.}(2026)\citenamefont {Dao},
   \citenamefont {Yilmaz}, \citenamefont {Shehzad}, \citenamefont {Pere},
   \citenamefont {Ghosh}, \citenamefont {Wittmann}, \citenamefont
@@ -559,4 +627,64 @@
   processors}} (\bibinfo {year} {2026}),\ \Eprint
   {https://arxiv.org/abs/2603.13005} {arXiv:2603.13005 [quant-ph]} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Schulman}\ \emph {et~al.}(2005)\citenamefont
+  {Schulman}, \citenamefont {Mor},\ and\ \citenamefont
+  {Weinstein}}]{SchulmanMorWeinstein2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~J.}\ \bibnamefont
+  {Schulman}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Mor}},\ and\
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Weinstein}},\ }\bibfield
+  {title} {\bibinfo {title} {Physical limits of heat-bath algorithmic
+  cooling},\ }\href {https://doi.org/10.1103/PhysRevLett.94.120501} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {94}},\ \bibinfo {pages} {120501} (\bibinfo {year}
+  {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Tanabe}(2026)}]{Tanabe2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Tanabe}},\ }\href@noop {} {\bibinfo {title} {Thermodynamic limits of
+  information storage under persistent noise}} (\bibinfo {year} {2026}),\
+  \Eprint {https://arxiv.org/abs/2611.35518} {arXiv:2611.35518} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Gordon}(1941)}]{Gordon1941}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~D.}\ \bibnamefont
+  {Gordon}},\ }\bibfield  {title} {\bibinfo {title} {Values of {M}ills' ratio
+  of area to bounding ordinate and of the normal probability integral for large
+  values of the argument},\ }\href {https://doi.org/10.1214/aoms/1177731721}
+  {\bibfield  {journal} {\bibinfo  {journal} {Ann. Math. Stat.}\ }\textbf
+  {\bibinfo {volume} {12}},\ \bibinfo {pages} {364} (\bibinfo {year}
+  {1941})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Karr}(1975)}]{Karr1975}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~F.}\ \bibnamefont
+  {Karr}},\ }\bibfield  {title} {\bibinfo {title} {Weak convergence of a
+  sequence of {M}arkov chains},\ }\href {https://doi.org/10.1007/BF00539859}
+  {\bibfield  {journal} {\bibinfo  {journal} {Z. Wahrscheinlichkeitstheorie
+  verw. Gebiete}\ }\textbf {\bibinfo {volume} {33}},\ \bibinfo {pages} {41}
+  (\bibinfo {year} {1975})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shaked}\ and\ \citenamefont
+  {Shanthikumar}(2007)}]{ShakedShanthikumar2007}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Shaked}}\ and\ \bibinfo {author} {\bibfnamefont {J.~G.}\ \bibnamefont
+  {Shanthikumar}},\ }\href {https://doi.org/10.1007/978-0-387-34675-5} {\emph
+  {\bibinfo {title} {Stochastic Orders}}}\ (\bibinfo  {publisher} {Springer},\
+  \bibinfo {address} {New York},\ \bibinfo {year} {2007})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Beigi}(2013)}]{Beigi2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Beigi}},\ }\bibfield  {title} {\bibinfo {title} {Sandwiched {R}\'enyi
+  divergence satisfies data processing inequality},\ }\href
+  {https://doi.org/10.1063/1.4838855} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {54}},\ \bibinfo
+  {pages} {122202} (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hoeffding}(1963)}]{Hoeffding1963}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Hoeffding}},\ }\bibfield  {title} {\bibinfo {title} {Probability
+  inequalities for sums of bounded random variables},\ }\href
+  {https://doi.org/10.1080/01621459.1963.10500830} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Am. Stat. Assoc.}\ }\textbf {\bibinfo {volume}
+  {58}},\ \bibinfo {pages} {13} (\bibinfo {year} {1963})}\BibitemShut {NoStop}%
 \end{thebibliography}%

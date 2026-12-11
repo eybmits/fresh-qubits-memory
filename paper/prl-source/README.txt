@@ -3,6 +3,22 @@ The text below records the preserved submission-package preparation. Its revisio
 The repository is public. For current installation and safe reproduction commands, use ../../docs/reproduction.md from the repository checkout.
 The submitted source ZIPs retain the original README unchanged.
 
+VERSION 2 (December 11, 2026; branch v2 of the repository, not submitted; branch main keeps version 1)
+  The manuscript in this folder is the v2 revision, retitled "Fresh Qubits, Not Size, Set the Memory of Noisy
+  Quantum Systems"; docs/manuscript-2026-12-11-v2.md in the repository lists every change and its verification.
+  In short: the Letter keeps the model, structure and length of version 1 (6 pages with references, no End Matter)
+  and is organized around four points: a no-go with a matching construction (Theta(log T) fresh qubits per step
+  are necessary, not merely sufficient), the proof idea (a hybrid distance that lets hypercontractivity and
+  reverse hypercontractivity work together), the collective memory (algorithmic cooling run against the noise,
+  Theorem 1(iii)), and the reach of the entropy budget with its two counterexamples. The upper bound is sharper
+  (Renyi order s and parameter eta; explicit rate in Corollary S6). The Supplemental Material (pages S1-S25; 31
+  pages in the combined PDF) holds the new proofs, the information cap (Sec. III G) and the comparison of the
+  rates (Sec. III H). Supplemental figures are numbered in printed order: figS5.pdf is the collective memory,
+  figS6-figS8.pdf are the former S5-S7. New code: sim/collective_memory.py (writes collective_memory.json) and
+  checks/verify_rates.py. Length of the Letter: 3747 words (2804 typeset + 96 for 6 display rows + 847 for the
+  figures), counted with checks/aps_wordcount.py; abstract 589 characters. The statements below this block
+  describe the October 19 submission package.
+
 The Fundamental Memory Ceiling of Noisy Quantum Reservoirs -- Physical Review Letters version, source files
 Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien
 Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universität München
@@ -52,7 +68,7 @@ Figures (final PDFs in this folder; sources in figures/)
   Fig. 4   fig4.pdf  <- figures/fig4.tex (TikZ; panel a) + fig4bc.pdf <- figures/fig4bc.py, which also prints the
                        exact memory depth of the copies without repair quoted in the text (grey in panel b: the
                        region at or below these memory depths)
-  Fig. S1-S7  figS1.pdf ... figS7.pdf <- figures/figS.py
+  Fig. S1-S8  figS1.pdf ... figS8.pdf <- figures/figS.py (S2 and S5 also read ../sim/collective_memory.json)
   Shared style: figures/figstyle.py (matplotlib with usetex: Helvetica text, Computer Modern math; needs
   LaTeX with helvet and cm-super) and figures/tikzstyle.tex (same colours and size).
   Build, from inside figures/:
@@ -80,6 +96,9 @@ Simulations and exact numbers (Python 3 with numpy, scipy, mpmath)
   sim/rep_curve.py       full-state trace distance of the error-correcting reservoir (k = 5) and its memory depth
                          (316 time steps; 309 for the single-qubit readout)
   sim/exact_numbers.py   constants, half-lives, washout, cooling reservoir (exact arithmetic)
+  sim/collective_memory.py  the collective memory (v2): rates, exact finite-register bounds p_N from the
+                         worst-case chain, validation against the full register dynamics for N <= 17, and
+                         Theorem 1(iii); python3 collective_memory.py [--check]
   JSON files: results_main, results_cold, results_noise, results_tau (simulation runs; the per-model files
   results_<mode>_ising/haar are the raw outputs that merge.py combines), validate_pairs, rep_curve, exact_numbers. Notation: in the code, the transverse field g of the Ising reservoir is called h,
   and the evolution time per step Delta t is called tau.
@@ -92,6 +111,9 @@ Checks
   checks/verify_simple_proof.py  checks of the elementary steps of the Supplemental proof (2-norm bound for the
                               injection step on random instances, the single inequality behind Proposition S4,
                               and the concentration of the examples)
+  checks/verify_rates.py      checks of the v2 rates: closed form of the optimized ceiling against a brute-force
+                              optimization over (s, eta), the conditions of Proposition S1, the simple forms, the
+                              compression lemma, the concavity behind it, and the slow-descent identity
   checks/aps_wordcount.py     length of the Letter with the method of the APS length guide (wordcount.tex)
   checks/wordcount.py         simpler length estimate from the LaTeX source
 

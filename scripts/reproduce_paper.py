@@ -32,7 +32,7 @@ import time
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "paper" / "prl-source"
-FIGURES = [f"fig{i}.pdf" for i in range(1, 5)] + [f"figS{i}.pdf" for i in range(1, 8)]
+FIGURES = [f"fig{i}.pdf" for i in range(1, 5)] + [f"figS{i}.pdf" for i in range(1, 9)]
 MAIN = "memory_limits_prl"
 
 
@@ -155,10 +155,29 @@ np.testing.assert_allclose(d["depolarize_all"](np.diag([1., 0.]), 1, .9),
                            np.diag([.95, .05]), atol=1e-14)
 '''),
     ]
+    # Constants of manuscript v2: optimized ceiling (Theorem 1(i)), proof conditions, compression and
+    # slow-descent steps of Theorem 1(iii), and the rates quoted in Supplemental Sec. III H.
+    diagnostics.append(("checks", "verify_rates.py", '''
+w, v = d["worst"], d["values"]
+assert w["opt_rel"] < 1e-6, w
+assert w["v1_excess"] <= 1e-12 and w["v1_identity"] < 1e-12 and w["general_identity"] < 1e-12, w
+assert w["simple4"] >= -1e-12 and w["asym_scaled"] < 10, w
+assert w["mono_log2"] <= 1e-12 and w["contraction"] >= -1e-12, w
+assert w["compression"] >= -1e-20 and w["concavity"] <= 1e-12, w
+assert w["descent"] < 1e-12 and w["lambda_sum"] < 1e-12, w
+assert w["lower_le_upper"] >= 0 and w["copies_le_lower"] >= 0, w
+t = {r["q"]: r for r in v["table"]}
+assert (round(t[0.9]["upper"], 1), round(t[0.9]["lower"], 1), round(t[0.9]["copies"], 2)) == (22.4, 10.4, 1.2), t
+assert round(t[0.9]["ratio"], 1) == 2.2 and round(v["info_cap_bits_k5"], 2) == 23.19, v
+assert [round(v["half_lives_1pct"][r]) for r in (1, 3, 5)] == [34, 1163, 35183], v
+'''))
     for directory, script, assertions in diagnostics:
         code = f"import runpy\nd = runpy.run_path({script!r})\n" + assertions
         runner.run([sys.executable, "-c", code], source / directory)
     runner.run([sys.executable, "quoted_numbers.py"], source / "sim")
+    # Collective memory (Theorem 1(iii)): recomputes the quoted numbers and the validation rows with N <= 13,
+    # compares them with collective_memory.json, and asserts the statements of the text (exits nonzero otherwise).
+    runner.run([sys.executable, "collective_memory.py", "--check"], source / "sim")
 
 
 def make_figures(runner, source):

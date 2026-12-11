@@ -1,6 +1,6 @@
 # Reproducing the current paper
 
-This guide targets **The Fundamental Memory Ceiling of Noisy Quantum Reservoirs**, submitted to PRL on 19 October 2026. Start from the repository root. The submitted manuscript and archived packages are preserved; reproduction commands work in separate output directories.
+This guide targets the manuscript in `paper/prl-source/`: on the `v2` branch, version 2, **Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems** (11 December 2026, not submitted); on `main`, version 1, **The Fundamental Memory Ceiling of Noisy Quantum Reservoirs**, submitted to PRL on 19 October 2026. Start from the repository root. The submitted manuscript and archived packages are preserved; reproduction commands work in separate output directories.
 
 ## Installation
 
@@ -39,13 +39,13 @@ python scripts/reproduce_paper.py figures --output-dir results/local/paper-figur
 python scripts/reproduce_paper.py build --output-dir results/local/paper-build
 ```
 
-- `figures` regenerates four main figures and seven supplemental figures from the supplied data.
-- `build` regenerates all eleven figures, copies them into the staged manuscript directory, and compiles the paper there.
-- Figure outputs: `<output>/source/figures/fig1.pdf` through `fig4.pdf`, plus `figS1.pdf` through `figS7.pdf`.
+- `figures` regenerates four main figures and eight supplemental figures from the supplied data.
+- `build` regenerates all twelve figures, copies them into the staged manuscript directory, and compiles the paper there.
+- Figure outputs: `<output>/source/figures/fig1.pdf` through `fig4.pdf`, plus `figS1.pdf` through `figS8.pdf`.
 - Complete rebuilt paper: `<output>/source/memory_limits_prl.pdf`.
 - Provenance and commands: `<output>/manifest.json`.
 
-The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The [submitted PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf) remains the archival reference; rebuilt PDFs may differ in metadata or font rendering across software environments.
+The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-11-v2.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
 
 The README image is a rendering of the preserved `paper/prl-source/fig4.pdf`, produced with:
 

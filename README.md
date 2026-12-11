@@ -10,6 +10,8 @@
 
 This repository contains the manuscript submitted to **Physical Review Letters on 19 October 2026**, its simulation code and datasets, figure sources, and reproducibility tools. The complete PDF has 25 pages: a six-page Letter and nineteen-page Supplemental Material.
 
+**Version 2, in preparation:** [`paper/prl-source/`](paper/prl-source/) now holds a revised version 2 of 11 December 2026, retitled *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems*. It shows that Θ(log T) fresh qubits per step are necessary, not merely sufficient, to remember T steps, adds a collective memory that runs algorithmic cooling against the noise, and brackets the memory gained per fresh qubit from both sides. It lives on the `v2` branch and has not been submitted; the `main` branch keeps version 1 unchanged, and the title of this repository and its citation metadata still describe version 1. See the [version-2 PDF](paper/memory_limits_prl_2026-12-11-v2.pdf) and the [change notes](docs/manuscript-2026-12-11-v2.md).
+
 ![Figure 4: an error-correcting reservoir uses fresh qubits to sustain memory; sampled standard reservoirs operate far below it.](docs/assets/memory-scaling.png)
 
 *Figure 4 from the manuscript, with q = 0.9 and ε = 0.01. The explicit construction uses fresh qubits for repair and gains exponential memory. Within the sampled Ising and Haar ensembles, increasing system size does not extend memory. More fresh qubits raise the attainable ceiling; they do not automatically improve every reservoir.*
@@ -58,7 +60,7 @@ The runner checks both parallel lanes and validates the expected configurations 
 
 | Path | Contents |
 | --- | --- |
-| [paper/prl-source/](paper/prl-source/) | Current manuscript, figure sources, simulator, and supplied data |
+| [paper/prl-source/](paper/prl-source/) | Current manuscript (version 2, not submitted), figure sources, simulator, and supplied data |
 | [docs/reproduction.md](docs/reproduction.md) | Installation, commands, and expected outputs |
 | [scripts/reproduce_paper.py](scripts/reproduce_paper.py) | Isolated numerical checks and figure/paper builds |
 | [scripts/run_prl_campaign.py](scripts/run_prl_campaign.py) | Isolated simulation campaign with completion checks |

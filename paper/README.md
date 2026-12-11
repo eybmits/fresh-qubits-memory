@@ -1,5 +1,30 @@
 # Manuscript versions and source
 
+## In preparation: version 2 of 11 December 2026 (not submitted)
+
+**Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien. Version 1 is titled *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*.
+
+On the `v2` branch, [`prl-source/`](prl-source/) holds version 2; the `main` branch keeps version 1 unchanged, and the tag `prl-submission-2026-10-19` marks the submitted state. Version 2 has not been submitted: the PRL submission and arXiv:2610.26228 below still carry version 1.
+
+The Letter keeps the model, structure and length of version 1 (6 pages, no End Matter) and is organized around four points:
+
+- **A no-go with a matching construction.** With k fresh qubits per step, no system remembers longer than exp[O(k)] steps, whatever its size, unitary, gate set or encoding, and explicit reversible circuits reach exp[Ω(k)]. Θ(log T) fresh qubits per step are therefore necessary, not merely sufficient, to remember T steps.
+- **The proof idea.** Counting entropy cannot work, because a nearly completely mixed state can store a bit perfectly. A hybrid distance that weighs distinguishability against concentration lets hypercontractivity and reverse hypercontractivity work together.
+- **The collective memory**, Theorem 1(iii). It runs algorithmic cooling against the noise. At q = 0.9, each fresh qubit asymptotically doubles its memory 10.4 times, against 1.2 for repetition and at most 22.4 for any system. Its finite-register bounds are rigorous and checked against the full register dynamics.
+- **Reach.** The entropy-budget rule covers resets, amplitude damping and measurement-free error correction, and two counterexamples show that its assumptions are needed.
+
+The new proofs, the information cap and the comparison of the rates are in the Supplemental Material.
+
+- [Complete PDF, 31 pages](memory_limits_prl_2026-12-11-v2.pdf): Letter and Supplemental Material.
+- [Frozen source snapshot](versions/2026-12-11-v2/canonical-source.zip) and [provenance](versions/2026-12-11-v2/provenance.json).
+- [Changes, verification and open items](../docs/manuscript-2026-12-11-v2.md).
+
+Before submission, the authors still need to:
+
+- review the new proofs, including the statement that the proof uses the noise only through the two inequalities;
+- confirm the AI disclosure in the Acknowledgments;
+- decide on a PRL resubmission or revision and an arXiv replacement, including the change of title.
+
 ## Current version: PRL submission of 19 October 2026
 
 **The Fundamental Memory Ceiling of Noisy Quantum Reservoirs**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien.

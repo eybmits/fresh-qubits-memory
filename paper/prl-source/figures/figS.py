@@ -1,10 +1,11 @@
-"""Supplemental figures S1-S7. Same style and palette as the main-text figures:
-red = upper bounds and noise, blue = the construction and lower bounds, purple = input, greys = standard
+"""Supplemental figures S1-S8. Same style and palette as the main-text figures:
+red = upper bounds and noise, blue = the constructions and lower bounds, purple = input, greys = standard
 reservoirs and references.
-  S1  noise caps the purity (Step 1 of the proof)         S2  how tight are the bounds (exact numbers)
-  S3  washout of a redundant initial state                S4  exact response of the error-correcting reservoir
-  S5  entropy budget at work                              S6  simulations: forgetting curves and robustness
-  S7  standard reservoirs versus input qubits"""
+  S1  noise caps the purity (Step 1 of the proof)         S2  how tight are the bounds (rates, exact numbers)
+  S3  washout of a redundant initial state                S4  exact response of the repaired copies
+  S5  the collective memory (finite registers)            S6  entropy budget at work
+  S7  simulations: forgetting curves and robustness       S8  standard reservoirs versus input qubits
+S2 and S5 read ../sim/collective_memory.json (written by ../sim/collective_memory.py)."""
 import sys, json; sys.path.insert(0, ".")
 from figstyle import *
 import numpy as np
@@ -17,6 +18,7 @@ N = json.load(open("../sim/results_noise.json"))
 TAU = json.load(open("../sim/results_tau.json"))
 COLD = json.load(open("../sim/results_cold.json"))
 rep = json.load(open("../sim/rep_curve.json"))
+CM = json.load(open("../sim/collective_memory.json"))
 STY = {"ising": dict(color=ISING, mk="D", ms=4.3, name="Ising"),
        "haar": dict(color=HAAR, mk="^", ms=4.8, name="Haar")}
 IDLE = dict(color=INK, lw=1.0, ls=(0, (4, 2.5)))
@@ -61,22 +63,24 @@ print("Fig. S1: cap %.2f, washout t0" % cap1, [int(np.ceil(np.log(n_) / -np.log(
 # ============================================================== Fig. S2: how tight are the bounds?
 fig = figure(TEXTWIDTH, 2.05)
 a, b, c = even_row(fig, 3, left=0.47, right=0.06, gap=0.62)
-cc = E["const_curve"]
-qq = np.array([x["q"] for x in cc])
-a.plot(qq, [x["beta"] for x in cc], color=RED, lw=1.5, label=r"upper bound, $\beta_q$")
-a.plot(qq, [x["alpha_bits"] for x in cc], color=BLUE, lw=1.5, label=r"construction, $\alpha_q/\ln 2$")
-for x in E["const_table"]:
-    if x["q"] == 0.9:
-        a.plot(0.9, x["beta"], "o", ms=4.5, color=RED, mec=darker(RED, 0.65), zorder=5)
-        a.plot(0.9, x["alpha_bits"], "o", ms=4.5, color=BLUE, mec=darker(BLUE, 0.65), zorder=5)
-        label(a, 0.86, x["beta"], r"$85.7$", color=RED_DARK, ha="right", va="center")
-        label(a, 0.86, x["alpha_bits"] * 1.6, r"$1.20$", color=BLUE_DARK, ha="right", va="bottom")
-a.set_yscale("log"); a.set_xlim(0, 1); a.set_ylim(1e-3, 3e4)
-a.set_yticks([1e-2, 1, 1e2, 1e4])
+# a: the three rates per input qubit (bits), up to q = 0.9, with their values at q = 0.9 (Sec. III H)
+rc = CM["rates_curve"]
+qq = np.array(rc["q"])
+mq = qq <= 0.9 + 1e-9
+r09 = next(r for r in CM["rates"] if r["q"] == 0.9)
+for key, col, lab in (("upper", RED, "ceiling"), ("lower", BLUE_DARK, "collective memory"),
+                      ("copies", BLUE, "repaired copies")):
+    a.plot(qq[mq], np.array(rc[key])[mq], color=col, lw=1.5, label=lab)
+    a.plot(0.9, r09[key], "o", ms=4.5, color=col, mec=darker(col, 0.65), zorder=5)
+label(a, 0.925, r09["upper"] * 1.12, r"$%.1f$" % r09["upper"], color=RED_DARK, ha="left", va="center")
+label(a, 0.925, r09["lower"] / 1.12, r"$%.1f$" % r09["lower"], color=BLUE_DARK, ha="left", va="center")
+label(a, 0.925, r09["copies"], r"$%.2f$" % r09["copies"], color=BLUE_DARK, ha="left", va="center")
+a.set_yscale("log"); a.set_xlim(0, 1.1); a.set_ylim(1e-3, 1e3); a.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+a.set_yticks([1e-3, 1e-2, 1e-1, 1, 10, 1e2]); a.minorticks_off()
 legend(a, loc="upper left", handlelength=1.4, borderaxespad=0.4)
 xlabel(a, "Noise parameter", "q")
 ylabel(a, "Bits per input qubit")
-panel(a, "a", "Exponents")
+panel(a, "a", "Rates")
 
 cols = dict(zip(["0.8", "0.9", "0.95"], blues(3)))
 for qs, col in cols.items():
@@ -91,14 +95,23 @@ xlabel(b, "Copies", "r")
 ylabel(b, "Majority error", "p_r")
 panel(b, "b", "Majority error")
 
-d = E["bounds_q05"]
-kk = np.array(d["k"])
-c.fill_between(kk, 10 ** np.array(d["upper_log10"]), 1e22, color=RED_FILL, lw=0, zorder=0)
-c.plot(kk, 10 ** np.array(d["upper_log10"]), color=RED, lw=1.5, label="upper bound (Thm.~1)")
-c.plot(d["rep_k"], d["rep_depth"], "o", ms=4.0, color=BLUE, mec=BLUE_DARK, mew=0.6, label="error-correcting reservoir")
-c.set_yscale("log"); c.set_xlim(0, 31); c.set_ylim(1, 1e21)
-c.set_yticks([1, 1e5, 1e10, 1e15, 1e20])
-legend(c, loc="upper left", handlelength=1.3, borderaxespad=0.4)
+# c: q = 0.5: the optimized ceiling of Theorem 1(i) (excluded above), the collective memory (register of N = 6401
+# bits, rigorous; and Theorem 1(iii)) and the repaired copies (exact)
+up = CM["upper"]["0.5"]
+ku, Wu = np.array(up["k"]), 10 ** np.array(up["log10W"])
+c.fill_between(ku, Wu, 1e14, color=RED_FILL, lw=0, zorder=0)
+c.plot(ku, Wu, color=RED, lw=1.5, label="ceiling", zorder=3)
+cm5 = CM["finite_6401"]["0.5"]
+c.plot([r["k"] for r in cm5], [r["W"] for r in cm5], "s", ms=3.6, color=BLUE_DARK, mec=darker(BLUE_DARK, 0.6),
+       mew=0.6, zorder=5, label=r"collective, $N{=}6401$")
+tc = CM["theorem_curve"]["0.5"]
+c.plot(tc["k"], 10 ** np.array(tc["log10W"]), color=BLUE_DARK, lw=1.1, ls=(0, (4, 2.2)), zorder=4,
+       label=r"Thm.~1(iii)")
+cp = CM["copies"]["0.5"]
+c.plot(cp["k"], cp["W"], "o", ms=3.8, color=BLUE, mec=BLUE_DARK, mew=0.6, zorder=4, label="repaired copies")
+c.set_yscale("log"); c.set_xlim(0, 32); c.set_ylim(1, 1e14)
+c.set_yticks([1, 1e4, 1e8, 1e12])
+legend(c, loc="upper left", handlelength=1.0, handletextpad=0.5, borderaxespad=0.4, labelspacing=0.3)
 xlabel(c, "Input qubits", "k")
 ylabel(c, "Memory depth", r"W(\varepsilon)")
 panel(c, "c", "Bounds", r"$q=0.5$, $\varepsilon=0.01$")
@@ -131,7 +144,7 @@ ylabel(b, "Washout time")
 panel(b, "b", r"Washout grows as $\log m$", r"$\varepsilon=0.01$")
 save(fig, "figS3.pdf")
 
-# ============================================================== Fig. S4: exact response of the error-correcting reservoir
+# ============================================================== Fig. S4: exact response of the repaired copies
 q = Fraction(9, 10); p = (1 - q) / 2
 
 
@@ -179,7 +192,7 @@ legend(b, loc="lower right", handlelength=1.6, borderaxespad=0.4)
 save(fig, "figS4.pdf")
 print("half-lives q=0.9:", dict(zip(ks.tolist(), T)))
 
-# ============================================================== Fig. S5: entropy budget
+# ============================================================== Fig. S6: entropy budget
 fig = figure(TEXTWIDTH, 2.05)
 a, b = even_row(fig, 2, left=0.47, right=0.06, gap=0.66)
 for g, col in zip(["0.1", "0.3", "0.5"], blues(3)):
@@ -208,9 +221,9 @@ legend(b, loc="lower left", handlelength=1.6, borderaxespad=0.4)
 xlabel(b, "Time steps since storage", "t")
 ylabel(b, "Readout", r"\langle Z\rangle_t")
 panel(b, "b", "Where the limit ends", r"$q=0.9$")
-save(fig, "figS5.pdf")
+save(fig, "figS6.pdf")
 
-# ============================================================== Fig. S6: simulations
+# ============================================================== Fig. S7: simulations
 qf, eps = 0.9, 1e-2
 fig = figure(TEXTWIDTH, 2.05)
 a, b, c = even_row(fig, 3, left=0.47, right=0.06, gap=0.62)
@@ -232,7 +245,7 @@ label(a, 1.15, eps * 1.2, r"$\varepsilon$", ha="left", va="bottom")
 label(a, 1.12, 1.3e-3, "Haar", color=darker(HAAR, 0.75), bold=True, ha="left", va="bottom")
 label(a, 15.5, 1.3e-3, "Ising", color=ISING, bold=True, ha="left", va="bottom")
 label(a, 32, 0.1, "idle\nqubit", color=INK, bold=True, ha="left", va="center", linespacing=1.05)
-label(a, 1.4, 1.12, r"\textbf{error-correcting reservoir}", color=BLUE_DARK, ha="left", va="bottom")
+label(a, 1.4, 1.12, r"\textbf{repaired copies}", color=BLUE_DARK, ha="left", va="bottom")
 a.set_xscale("log"); a.set_yscale("log")
 a.set_xlim(1, 700); a.set_ylim(1e-3, 2.4)
 a.set_xticks([1, 10, 100]); a.set_xticklabels(["1", "10", r"$10^2$"])
@@ -287,11 +300,11 @@ legend(c, loc="center right", handlelength=1.0, borderaxespad=0.4)
 xlabel(c, "Evolution time per step", r"J\Delta t")
 ylabel(c, "Memory depth", r"W(\varepsilon)")
 panel(c, "c", "Ising dynamics", r"$q=0.9$, $k=1$")
-save(fig, "figS6.pdf")
+save(fig, "figS7.pdf")
 print("noiseless limit n=6:", summary)
 print("rep k=5 full-state depth:", 1 + max(i for i, v in enumerate(D) if v > eps))
 
-# ============================================================== Fig. S7: standard reservoirs versus input qubits
+# ============================================================== Fig. S8: standard reservoirs versus input qubits
 def get_cold(model, n, k):
     for e in COLD:
         if e["model"] == model and e["n"] == n and e["k"] == k:
@@ -324,6 +337,72 @@ xlabel(ax, "Input qubits", "k")
 ylabel(ax, "Memory depth", r"W(\varepsilon)")
 ax.set_title(r"No gain from input qubits", loc="left", fontsize=FS, pad=4)
 ax.set_title(r"$n=8$, $q=0.9$", loc="right", fontsize=FS, pad=4)
-save(fig, "figS7.pdf")
-print("Fig. S7: input", [(m, [round(np.mean(get(m, 8, k)["W"]), 1) for k in ks]) for m in ("ising", "haar")],
+save(fig, "figS8.pdf")
+print("Fig. S8: input", [(m, [round(np.mean(get(m, 8, k)["W"]), 1) for k in ks]) for m in ("ising", "haar")],
       "cold", [(m, [round(np.mean(get_cold(m, 8, k)["W"]), 1) for k in ks[1:]]) for m in ("ising", "haar")])
+
+
+# ============================================================== Fig. S5: the collective memory
+fig = figure(TEXTWIDTH, 2.05)
+a, b, c = even_row(fig, 3, left=0.50, right=0.06, gap=0.62)   # left: two-digit exponents in a
+# a: stationary laws of the signed polarization y = (N - 2 nu)/sqrt(N) of the worst-case chain, relative to the
+# stored bit, right after compression and right after noise (bins of width 0.25 in y; probability per unit y)
+dist = CM["distribution"]
+edges = np.arange(-4.5, 12.01, 0.25)
+for ykey, pkey, col, lab, z in (("y_compressed", "log10p_compressed", BLUE_DARK, "after compression", 4),
+                                ("y_noise", "log10p_noise", RED, "after noise", 3)):
+    yv, pv = np.array(dist[ykey]), 10 ** np.array(dist[pkey])
+    h, _ = np.histogram(yv, bins=edges, weights=pv)
+    dens = h / 0.25
+    ok = dens > 0
+    a.step(edges[:-1][ok], dens[ok], where="post", color=col, lw=1.3, zorder=z, label=lab)
+a.axvspan(-4.5, 0, color=RED_FILL, lw=0, zorder=0)
+label(a, -2.25, 1e-3, "bit\nlost", color=RED_DARK, bold=True, ha="center", va="center", linespacing=1.05)
+_m, _e = ("%.1e" % dist["pN"]).split("e")
+a.annotate(r"mass $%s\times10^{%d}$" % (_m, int(_e)), xy=(-1.0, 3e-24), xytext=(1.0, 3e-24), fontsize=FS,
+           ha="left", va="center", color=RED_DARK,
+           arrowprops=dict(arrowstyle="-", lw=0.6, color=RED_DARK, shrinkA=1, shrinkB=1))
+a.set_yscale("log"); a.set_xlim(-4.5, 11); a.set_ylim(1e-26, 10)
+a.set_yticks([1e-24, 1e-16, 1e-8, 1]); a.minorticks_off()
+legend(a, loc="center right", bbox_to_anchor=(1.0, 0.33), handlelength=1.2, borderaxespad=0.4)
+xlabel(a, "Polarization", "y")
+ylabel(a, "Probability density")
+a.yaxis.labelpad = 1.5                       # two-digit exponents: keep the label inside the figure
+panel(a, "a", "Polarization", r"$N=6401$, $k=8$")
+# b: the crossing rate p_N of the worst-case chain versus N at q = 0.9 falls and saturates
+ks8 = [5, 6, 8, 10, 13]
+ramp8 = dict(zip(ks8, blues(len(ks8))))
+for k in ks8:
+    rows = sorted((r for r in CM["finite_q09"] if r["k"] == k), key=lambda r: r["N"])
+    b.plot([r["N"] for r in rows], [r["pN"] for r in rows], "o-", ms=3.0, lw=1.1, color=ramp8[k],
+           mec=darker(ramp8[k], 0.6), mew=0.5)
+    label(b, 9.5e3, rows[-1]["pN"], r"$%d$" % k, color=darker(ramp8[k], 0.8), ha="left", va="center")
+label(b, 9.5e3, 3e-3, r"$k$", ha="left", va="center")
+b.set_xscale("log"); b.set_yscale("log"); b.set_xlim(5, 2.2e4); b.set_ylim(1e-33, 1e-1)
+b.set_xticks([10, 1e2, 1e3, 1e4]); b.set_yticks([1e-30, 1e-20, 1e-10]); b.minorticks_off()
+xlabel(b, "Register size", "N")
+ylabel(b, "Crossing rate", "p_N")
+panel(b, "b", "Saturation", r"$q=0.9$")
+# c: validation of the worst-case chain against the true dynamics of all 2^N register strings (N <= 17)
+val = CM["validation"]
+c.plot([1e-7, 1], [1e-7, 1], color=INK, lw=0.8, ls=(0, (3, 2)), zorder=1)
+c.fill_between([1e-7, 1], [1e-7, 1], [1, 1], color=RED_FILL, lw=0, zorder=0)
+label(c, 1.7e-6, 0.4, "no rate above\nthe bound", color=RED_DARK, ha="left", va="top", linespacing=1.1)
+for qv, col in zip((0.5, 0.7, 0.9), blues(3)):
+    pts = [v for v in val if v["q"] == qv]
+    c.plot([v["bound"] for v in pts], [v["true_rate"] for v in pts], "o", ms=3.6, color=col, mec=darker(col, 0.6),
+           mew=0.6, zorder=3, label=r"$%s$" % qv)
+c.set_xscale("log"); c.set_yscale("log"); c.set_xlim(1e-6, 1); c.set_ylim(1e-6, 1)
+c.set_xticks([1e-6, 1e-4, 1e-2, 1]); c.set_yticks([1e-6, 1e-4, 1e-2, 1]); c.minorticks_off()
+c.set_xticklabels([r"$10^{-6}$", r"$10^{-4}$", r"$10^{-2}$", r"$1$"])
+c.set_yticklabels([r"$10^{-6}$", r"$10^{-4}$", r"$10^{-2}$", r"$1$"])
+legend(c, loc="lower right", title=r"$q$", handlelength=1.0, borderaxespad=0.4)
+xlabel(c, "Bound", "p_N")
+ylabel(c, "True rate")
+panel(c, "c", "Validation", r"$N\le17$, $k\le6$")
+fig.draw_without_rendering()
+for ax_ in (a, b, c):
+    assert ax_.yaxis.label.get_window_extent().x0 >= 0, "y label outside the figure"
+save(fig, "figS5.pdf")
+print("Fig. S5: max bound/true =", max(v["bound"] / v["true_rate"] for v in val),
+      "min =", min(v["bound"] / v["true_rate"] for v in val))

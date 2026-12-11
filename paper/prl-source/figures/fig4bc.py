@@ -1,10 +1,13 @@
-"""Fig. 4, panels b, c: memory depth of the error-correcting reservoir (b) and of standard reservoirs (c)
-(q = 0.9, eps = 0.01). Panel a (circuit) is drawn in fig4.tex.
-Panel b also shows the same reservoir without repair: its r = k - 2 memory copies are written once and then only
-decay, and even the best readout of all r copies (exact trace distance) keeps the bit for only 43 to 53 time steps;
-the region at or below these memory depths is shaded grey.
-Colours: error-correcting reservoir and the lower bound of Theorem 1 in blue (attain the limit), standard reservoirs
-in greys (Ising dark, Haar light), the idle qubit as a dashed reference line."""
+"""Fig. 4, panels b, c: memory depth of the constructions that attain the limit (b) and of standard reservoirs (c)
+(q = 0.9, eps = 0.01). Panel a (circuit of the repaired copies) is drawn in fig4.tex.
+Panel b, versus the number k of input qubits: the collective memory of Theorem 1(iii) (dark blue: the rigorous
+bound of a register of N = 6401 bits from the worst-case chain of ../sim/collective_memory.py, and the bound of
+Theorem 1(iii), dashed), the repaired copies of Theorem 1(ii) (blue: exact, and the bound of Theorem 1(ii), dashed),
+and the same copies without repair: their r = k - 2 copies are written once and then only decay, and even the best
+readout of all r copies (exact trace distance) keeps the bit for only 43 to 53 time steps; the region at or below
+these memory depths is shaded grey.
+Colours: constructions and their lower bounds in blues (attain the limit), standard reservoirs in greys (Ising dark,
+Haar light), the idle qubit as a dashed reference line."""
 import sys, json; sys.path.insert(0, ".")
 from figstyle import *
 import numpy as np
@@ -12,6 +15,7 @@ from math import log, comb
 from fractions import Fraction
 setup()
 R = json.load(open("../sim/results_main.json"))
+CM = json.load(open("../sim/collective_memory.json"))
 q, eps = 0.9, 1e-2
 alpha = -0.5 * log(1 - q * q)
 W_idle = 43  # = 1 + max{l : q^(l+1) > eps}: a single qubit that holds the input without repair
@@ -53,32 +57,55 @@ fig = figure(4.40, 2.05)
 b, c = even_row(fig, 2, left=0.45, right=0.06, gap=0.60)
 
 # ---------------------------------------------------------------- b: memory depth versus input qubits
+YLO, YHI = 10 ** -2.4, 10 ** 33.5          # 1e0 .. 1e30 labelled; below 1e0 only the grey band (room for its label)
+b.set_yscale("log"); b.set_xlim(2, 16); b.set_ylim(YLO, YHI)
+b.set_xticks([3, 5, 7, 9, 11, 13, 15]); b.set_yticks([1, 1e10, 1e20, 1e30]); b.minorticks_off()
 kr = np.arange(3, 16, 2)
 Wrep = [log(q / eps) / -log(1 - 2 * float(p_r(k - 2))) for k in kr]      # exact, single-qubit readout
 k0 = 3 + log(4) / alpha                                                   # Theorem 1(ii) applies for k >= k0
+lb = lambda x: np.exp(alpha * (x - 3)) / 4 * log(q / eps)
 kk = np.linspace(k0, 15.6, 100)
-b.plot(kk, np.exp(alpha * (kk - 3)) / 4 * log(q / eps), color=BLUE, lw=1.1, ls=(0, (4, 2.2)), zorder=2,
-       label=r"lower bound (Thm.~1)")
+b.plot(kk, lb(kk), color=BLUE, lw=1.1, ls=(0, (1.6, 1.4)), zorder=2, label=r"Thm.~1(ii)")
 Wnr = [W_norepair(k - 2) for k in kr]                                    # the same copies, without repair
 # grey: the region at or below the copies without repair (flat beyond the first and the last point)
 xg = np.linspace(2, 16, 300)
-b.fill_between(xg, 1e-3, np.exp(np.interp(xg, kr, np.log(Wnr))), color=GREY_FILL, lw=0, zorder=0.4)
+b.fill_between(xg, 1e-6, np.exp(np.interp(xg, kr, np.log(Wnr))), color=GREY_FILL, lw=0, zorder=0.4)
 b.plot(kr, Wnr, color=GREY, lw=1.0, zorder=2)
 b.plot(kr, Wnr, "o", ms=4.0, mfc="white", mec=GREY_DARK, mew=0.8, zorder=3)
 b.plot(kr, Wrep, color=BLUE_LIGHT, lw=1.0, zorder=2)
-b.plot(kr, Wrep, "o", ms=4.6, color=BLUE, mec=BLUE_DARK, mew=0.7, zorder=4, label="error-correcting reservoir")
-b.set_yscale("log"); b.set_xlim(2, 16); b.set_ylim(2, 2e7)
-b.set_xticks([3, 5, 7, 9, 11, 13, 15]); b.set_yticks([1e1, 1e3, 1e5])
-# direct labels instead of a legend: each label sits next to its own line; the label of the lower bound runs
-# parallel to it, above the line
-label(b, 2.45, 10 ** 6.25, "error-correcting reservoir", color=BLUE_DARK, ha="left", va="center")
-label(b, 15.6, 10 ** 1.13, "without repair", color=GREY_DARK, ha="right", va="center")
-kc = 11.4
-lb = lambda x: np.exp(alpha * (x - 3)) / 4 * log(q / eps)
-p0, p1 = b.transData.transform([(kc - 1, lb(kc - 1)), (kc + 1, lb(kc + 1))])
-ang = np.degrees(np.arctan2(p1[1] - p0[1], p1[0] - p0[0]))
-label(b, kc, lb(kc) * 10 ** 0.50, r"lower bound (Thm.~1)", color=BLUE, ha="center", va="center", rotation=ang,
-      rotation_mode="anchor")
+b.plot(kr, Wrep, "o", ms=4.6, color=BLUE, mec=BLUE_DARK, mew=0.7, zorder=4)
+# collective memory: rigorous bound of a register of N = 6401 bits, and Theorem 1(iii) (real k, for the eye)
+f9 = sorted((r for r in CM["finite_q09"] if r["N"] == 6401), key=lambda r: r["k"])
+kcm, Wcm = [r["k"] for r in f9], [r["W"] for r in f9]
+tc = CM["theorem_curve"]["0.9"]
+kt, Wt = np.array(tc["k"]), 10 ** np.array(tc["log10W"])
+mt = kt <= 15.6
+b.plot(kt[mt], Wt[mt], color=BLUE_DARK, lw=1.1, ls=(0, (4, 2.2)), zorder=2, label=r"Thm.~1(iii)")
+handles, labels_ = b.get_legend_handles_labels()
+b.legend_ = None
+b.plot(kcm, Wcm, color=BLUE_DARK, lw=1.0, zorder=3)
+b.plot(kcm, Wcm, "s", ms=4.0, color=BLUE_DARK, mec=darker(BLUE_DARK, 0.6), mew=0.7, zorder=5)
+fig.draw_without_rendering()
+
+
+def along(f, x, s, color, side=+1, gap=5.0):
+    """Label s parallel to the curve y = f(x) (log y), centred at x, gap pt to one side (+1 above, -1 below)."""
+    p1, p0, p2 = b.transData.transform([(x - 0.3, f(x - 0.3)), (x, f(x)), (x + 0.3, f(x + 0.3))])
+    a = np.arctan2(p2[1] - p1[1], p2[0] - p1[0])
+    d = side * gap * fig.dpi / 72
+    xq, yq = b.transData.inverted().transform(p0 + d * np.array([-np.sin(a), np.cos(a)]))
+    return label(b, xq, yq, s, color=color, rotation=np.degrees(a), rotation_mode="anchor", ha="center",
+                 va="center_baseline", zorder=6)
+
+
+fcm = lambda x: np.exp(np.interp(x, kcm, np.log(Wcm)))
+ftc = lambda x: np.exp(np.interp(x, kt, np.log(Wt)))
+along(fcm, 8.55, "collective memory", BLUE_DARK, side=+1, gap=8.0)
+label(b, 15.75, 10 ** 7.4, "repaired copies", color=BLUE, ha="right", va="bottom")
+label(b, 15.75, 10 ** -0.95, "without repair", color=GREY_DARK, ha="right", va="center")
+# the two lower bounds of Theorem 1 (dashed) share a legend in the free upper-left corner
+legend(b, handles=handles[::-1], labels=labels_[::-1], loc="upper left", handlelength=1.9, borderaxespad=0.45, borderpad=0.35, labelspacing=0.25,
+       handletextpad=0.5)
 xlabel(b, "Input qubits", "k")
 ylabel(b, "Memory depth", r"W(\varepsilon)")
 panel(b, "b", "Gain from input qubits", r"$q=0.9$")
@@ -112,6 +139,7 @@ print("legend c margins (pt): left %.1f right %.1f top-of-axes %.1f, bottom at W
     c.transData.inverted().transform((0, _L.y0))[1], c.transData.inverted().transform((0, _L.y1))[1]))
 save(fig, "fig4bc.pdf")
 print("Wrep:", dict(zip(kr.tolist(), [round(w, 1) for w in Wrep])), "k0 = %.2f" % k0)
+print("collective memory, N = 6401:", {k: "%.3g" % w for k, w in zip(kcm, Wcm)})
 print("without repair:", dict(zip(kr.tolist(), [round(w, 1) for w in Wnr])))
 W_int = lambda r: 1 + max(l for l in range(400) if td_copies(r, q ** (l + 1)) > eps)   # integer convention, as W_idle
 print("without repair, integer memory depth (quoted in the text):", {k: W_int(k - 2) for k in kr.tolist()})
