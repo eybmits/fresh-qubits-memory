@@ -10,6 +10,8 @@
 
 This repository contains the manuscript submitted to **Physical Review Letters on 19 October 2026**, its simulation code and datasets, figure sources, and reproducibility tools. The complete PDF has 25 pages: a six-page Letter and nineteen-page Supplemental Material.
 
+**Version 2:** a revised manuscript of 11 December 2026, retitled *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems*, is on the [`v2` branch](https://github.com/eybmits/fresh-qubits-memory/tree/v2) ([PDF](https://github.com/eybmits/fresh-qubits-memory/blob/v2/paper/memory_limits_prl_2026-12-11-v2.pdf), [changes](https://github.com/eybmits/fresh-qubits-memory/blob/v2/docs/manuscript-2026-12-11-v2.md)). It has not been submitted.
+
 ![Figure 4: an error-correcting reservoir uses fresh qubits to sustain memory; sampled standard reservoirs operate far below it.](docs/assets/memory-scaling.png)
 
 *Figure 4 from the manuscript, with q = 0.9 and ε = 0.01. The explicit construction uses fresh qubits for repair and gains exponential memory. Within the sampled Ising and Haar ensembles, increasing system size does not extend memory. More fresh qubits raise the attainable ceiling; they do not automatically improve every reservoir.*
