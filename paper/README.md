@@ -1,6 +1,6 @@
 # Manuscript versions and source
 
-## In preparation: version 2 of 11 December 2026 (not submitted)
+## In preparation: version 2 of 12 December 2026 (not submitted)
 
 **Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien. Version 1 is titled *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*.
 
@@ -15,9 +15,10 @@ The Letter keeps the model, structure and length of version 1 (6 pages, no End M
 
 The new proofs, the information cap and the comparison of the rates are in the Supplemental Material.
 
-- [Complete PDF, 31 pages](memory_limits_prl_2026-12-11-v2.pdf): Letter and Supplemental Material.
-- [Frozen source snapshot](versions/2026-12-11-v2/canonical-source.zip) and [provenance](versions/2026-12-11-v2/provenance.json).
-- [Changes, verification and open items](../docs/manuscript-2026-12-11-v2.md).
+- [Complete PDF, 28 pages](memory_limits_prl_2026-12-12-v2.pdf): Letter and Supplemental Material.
+- [Frozen source snapshot](versions/2026-12-12-v2/canonical-source.zip) and [provenance](versions/2026-12-12-v2/provenance.json).
+- Changes, verification and open items: [from version 1](../docs/manuscript-2026-12-11-v2.md), and [the shortening of 12 December](../docs/manuscript-2026-12-12-v2.md).
+- The earlier revision of 11 December, 31 pages, is kept: [PDF](memory_limits_prl_2026-12-11-v2.pdf), [snapshot and provenance](versions/2026-12-11-v2/).
 
 Before submission, the authors still need to:
 

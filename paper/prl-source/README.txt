@@ -3,20 +3,27 @@ The text below records the preserved submission-package preparation. Its revisio
 The repository is public. For current installation and safe reproduction commands, use ../../docs/reproduction.md from the repository checkout.
 The submitted source ZIPs retain the original README unchanged.
 
-VERSION 2 (December 11, 2026; branch v2 of the repository, not submitted; branch main keeps version 1)
-  The manuscript in this folder is the v2 revision, retitled "Fresh Qubits, Not Size, Set the Memory of Noisy
-  Quantum Systems"; docs/manuscript-2026-12-11-v2.md in the repository lists every change and its verification.
-  In short: the Letter keeps the model, structure and length of version 1 (6 pages with references, no End Matter)
-  and is organized around four points: a no-go with a matching construction (Theta(log T) fresh qubits per step
-  are necessary, not merely sufficient), the proof idea (a hybrid distance that lets hypercontractivity and
-  reverse hypercontractivity work together), the collective memory (algorithmic cooling run against the noise,
-  Theorem 1(iii)), and the reach of the entropy budget with its two counterexamples. The upper bound is sharper
-  (Renyi order s and parameter eta; explicit rate in Corollary S6). The Supplemental Material (pages S1-S25; 31
-  pages in the combined PDF) holds the new proofs, the information cap (Sec. III G) and the comparison of the
-  rates (Sec. III H). Supplemental figures are numbered in printed order: figS5.pdf is the collective memory,
-  figS6-figS8.pdf are the former S5-S7. New code: sim/collective_memory.py (writes collective_memory.json) and
-  checks/verify_rates.py. Length of the Letter: 3747 words (2804 typeset + 96 for 6 display rows + 847 for the
-  figures), counted with checks/aps_wordcount.py; abstract 589 characters. The statements below this block
+VERSION 2 (December 12, 2026; branch v2 of the repository, not submitted; branch main keeps version 1)
+  The manuscript in this folder is the v2 revision of December 12, 2026, retitled "Fresh Qubits, Not Size, Set
+  the Memory of Noisy Quantum Systems". In the repository, docs/manuscript-2026-12-11-v2.md lists the changes from
+  version 1 and their verification, and docs/manuscript-2026-12-12-v2.md the shortening of December 12.
+  In short: the Letter keeps the model, structure and length of version 1 (6 pages with references, no End
+  Matter) and is organized around four points: a no-go with a matching construction (Theta(log T) fresh qubits
+  per step are necessary, not merely sufficient), the proof idea (a hybrid distance that lets hypercontractivity
+  and reverse hypercontractivity work together), the collective memory (algorithmic cooling run against the
+  noise, Theorem 1(iii)), and the reach of the entropy budget with its two counterexamples. The upper bound is
+  sharper (Renyi order s and parameter eta; explicit rate in Corollary S6). The Supplemental Material (pages
+  S1-S22; 28 pages in the combined PDF) holds the new proofs, the information cap (Sec. III G) and the
+  comparison of the rates (Sec. III H).
+  Figures of version 2. The scope diagram of version 1 (fig1.pdf) is dropped; the other files keep their names:
+    Fig. 1  fig2.pdf      Fig. S1  figS1.pdf  noise caps the purity
+    Fig. 2  fig3.pdf      Fig. S2  figS2.pdf  the three rates
+    Fig. 3  fig4.pdf      Fig. S3  figS5.pdf  the collective memory
+                          Fig. S4  figS7.pdf  simulations of standard reservoirs
+  All four Supplemental figures come from figures/figS.py. Build the figures with the commands listed below,
+  leaving out "pdflatex fig1.tex". New code: sim/collective_memory.py (writes collective_memory.json) and
+  checks/verify_rates.py. Length of the Letter: 3613 words (2795 typeset + 96 for 6 display rows + 722 for
+  the figures), counted with checks/aps_wordcount.py; abstract 589 characters. The statements below this block
   describe the October 19 submission package.
 
 The Fundamental Memory Ceiling of Noisy Quantum Reservoirs -- Physical Review Letters version, source files
@@ -59,6 +66,7 @@ Figures (final PDFs in this folder; sources in figures/)
   text in all figures is set in 8 pt. One palette throughout: purple = input, blue = memory and the reservoir
   that attains the limit, red = noise and the limit, greys = standard reservoirs and references.
   Fig. 1   fig1.pdf  <- figures/fig1.tex (TikZ; quantified bounds and restored scaling graph with three-class conclusion)
+                       -- version 1 only; dropped in version 2
   Fig. 2   fig2.pdf  <- figures/fig2.tex (TikZ; panel b, the reservoir, and the bottom row of boxes)
                        + fig2a.pdf <- figures/fig2a.py (panel a, square axes)
   Fig. 3   fig3.pdf  <- figures/fig3.tex (TikZ; panel b, the reservoirs A, B, C and their memory windows; the
@@ -68,11 +76,12 @@ Figures (final PDFs in this folder; sources in figures/)
   Fig. 4   fig4.pdf  <- figures/fig4.tex (TikZ; panel a) + fig4bc.pdf <- figures/fig4bc.py, which also prints the
                        exact memory depth of the copies without repair quoted in the text (grey in panel b: the
                        region at or below these memory depths)
-  Fig. S1-S8  figS1.pdf ... figS8.pdf <- figures/figS.py (S2 and S5 also read ../sim/collective_memory.json)
+  Version 2: Fig. S1-S4  figS1.pdf, figS2.pdf, figS5.pdf, figS7.pdf <- figures/figS.py (S2 and S5 also read
+                       ../sim/collective_memory.json)
   Shared style: figures/figstyle.py (matplotlib with usetex: Helvetica text, Computer Modern math; needs
   LaTeX with helvet and cm-super) and figures/tikzstyle.tex (same colours and size).
   Build, from inside figures/:
-    pdflatex fig1.tex
+    pdflatex fig1.tex        (version 1 only)
     python3 fig2a.py && pdflatex fig2.tex
     python3 fig3a.py && pdflatex fig3.tex
     python3 fig4bc.py && pdflatex fig4.tex

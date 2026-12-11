@@ -3,6 +3,7 @@
  "title": "Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems",
  "previous_title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs (version 1; still the title on arXiv, at PRL, in CITATION.cff and of the repository)",
  "status": "On branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "superseded_by": "paper/versions/2026-12-12-v2 (shortened revision of 2026-12-12; this edition stays as a record)",
  "baseline_commit": "73149301941d5360559a3500ff463dbea66ef561",
  "previous_edition": "paper/versions/2026-10-19-submitted",
  "source": "paper/prl-source/memory_limits_prl.tex",

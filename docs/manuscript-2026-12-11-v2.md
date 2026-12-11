@@ -1,5 +1,7 @@
 # Manuscript version 2: 11 December 2026
 
+> **Superseded on 12 December 2026** by a shorter revision of version 2, 28 pages instead of 31: see [manuscript-2026-12-12-v2.md](manuscript-2026-12-12-v2.md). This file still describes the changes from version 1. Its page, figure and Supplemental section numbers refer to the revision of 11 December.
+
 **Title:** *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems* (version 1: *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*).
 
 **Status:** on the `v2` branch of the GitHub repository and not submitted; the `main` branch keeps version 1 unchanged. The Physical Review Letters submission of 19 October 2026 (temporary ID es2026oct16_693) and [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) still carry version 1. Sending version 2 would need two author decisions:

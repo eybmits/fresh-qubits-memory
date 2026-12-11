@@ -32,7 +32,11 @@ import time
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "paper" / "prl-source"
-FIGURES = [f"fig{i}.pdf" for i in range(1, 5)] + [f"figS{i}.pdf" for i in range(1, 9)]
+# Version 2 prints fig2-fig4.pdf as Figs. 1-3 and figS1, figS2, figS5, and figS7.pdf as Figs. S1-S4;
+# the file names are kept from the first version-2 draft.
+MAIN_FIGURES = ["fig2.pdf", "fig3.pdf", "fig4.pdf"]
+SUPPLEMENTAL_FIGURES = ["figS1.pdf", "figS2.pdf", "figS5.pdf", "figS7.pdf"]
+FIGURES = MAIN_FIGURES + SUPPLEMENTAL_FIGURES
 MAIN = "memory_limits_prl"
 
 
@@ -114,6 +118,29 @@ class Runner:
                 record["log_sha256"] = file_hash(log)
 
 
+WASHOUT_CHECK = """
+import json
+from math import ceil, log, sqrt
+import numpy as np
+from scipy.stats import binom
+q, eps = 0.9, 1e-2
+def distance(m, L):
+    a = (1 + q ** L) / 2
+    j = np.arange(m + 1)
+    return 0.5 * np.abs(binom.pmf(j, m, a) - binom.pmf(j, m, 1 - a)).sum()
+def washout(m):
+    L = 0
+    while distance(m, L) > eps:
+        L += 1
+    return L
+w = json.load(open("exact_numbers.json"))["washout_time"]
+for m, exact, bound in ((1, 44, 44), (1000, 75, 77), (31623, 91, 93)):
+    i = w["m"].index(m)
+    assert washout(m) == exact == w["t"][i], (m, exact)
+    assert ceil(log(sqrt(m) / eps) / -log(q)) == bound == w["upper"][i], (m, bound)
+"""
+
+
 def check_numbers(runner, source):
     # Several supplied diagnostics print predicates. Check their computed values
     # explicitly as well, so a false predicate cannot result in a green command.
@@ -175,6 +202,9 @@ assert [round(v["half_lives_1pct"][r]) for r in (1, 3, 5)] == [34, 1163, 35183],
         code = f"import runpy\nd = runpy.run_path({script!r})\n" + assertions
         runner.run([sys.executable, "-c", code], source / directory)
     runner.run([sys.executable, "quoted_numbers.py"], source / "sim")
+    # Exact washout times quoted in Supplemental Sec. IV (q = 0.9, eps = 0.01): recomputed from the two
+    # binomial distributions and compared with exact_numbers.json and with the upper bound of that section.
+    runner.run([sys.executable, "-c", WASHOUT_CHECK], source / "sim")
     # Collective memory (Theorem 1(iii)): recomputes the quoted numbers and the validation rows with N <= 13,
     # compares them with collective_memory.json, and asserts the statements of the text (exits nonzero otherwise).
     runner.run([sys.executable, "collective_memory.py", "--check"], source / "sim")
@@ -192,11 +222,10 @@ def make_figures(runner, source):
         (source / name).unlink(missing_ok=True)
         (figures / name).unlink(missing_ok=True)
     latex = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape"]
-    runner.run([*latex, "fig1.tex"], figures, ["fig1.pdf"])
     for number, panel in ((2, "fig2a"), (3, "fig3a"), (4, "fig4bc")):
         runner.run([sys.executable, f"{panel}.py"], figures, [f"{panel}.pdf"])
         runner.run([*latex, f"fig{number}.tex"], figures, [f"fig{number}.pdf"])
-    runner.run([sys.executable, "figS.py"], figures, FIGURES[4:])
+    runner.run([sys.executable, "figS.py"], figures, SUPPLEMENTAL_FIGURES)
     copied = {}
     for name in FIGURES:
         produced = figures / name

@@ -1,0 +1,46 @@
+{
+ "edition": "2026-12-12-v2",
+ "title": "Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems",
+ "previous_title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs (version 1; still the title on arXiv, at PRL, in CITATION.cff and of the repository)",
+ "status": "On branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "63b68876c94c29c196f7bc95954624ba7284a091",
+ "previous_edition": "paper/versions/2026-12-11-v2",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "1c2981eb43d2f6caf70b0b175b1cdf664875ee5d2eec8e728233a70e37c8c816",
+ "bibliography_sha256": "33b38da07284aee5635e069998d943c295b195111aee39f0506121cbef276932",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-12-v2.pdf",
+ "complete_pdf_sha256": "f8ce322fcee3f76b54e5f6fa94bc8e4372d8874f7ed79e12ba048763cc49fbda",
+ "canonical_source_snapshot": "paper/versions/2026-12-12-v2/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "6e996bb88175fa565845004266319ac02dc9bc94859e6bbd218bbcd5d8b4efb1",
+ "canonical_source_snapshot_files": 52,
+ "pages": {
+  "letter_with_references": 6,
+  "end_matter": 0,
+  "supplement": 22,
+  "combined": 28
+ },
+ "local_word_equivalent_estimate": 3613.4456,
+ "length_breakdown": {
+  "typeset_words": 2795,
+  "display_rows": 6,
+  "display_words": 96,
+  "figure_words": 722.4456,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 589,
+ "scope": "Shortened revision of version 2 of 2026-12-11, from 31 to 28 pages, with no theorem, proof, table or cited work removed. Origin: an author-supplied plan to cut version 2 to about 22-23 pages, reviewed for clarity and readability; the agreed variant keeps every proof and the evidence the Letter relies on. Letter: Fig. 1 (scope schematic) removed, its three assumptions stated in the model section, the information cap stated in Step 1, 3613 instead of 3747 words. Supplemental Material (S1-S22 instead of S1-S25): table of contents replaced by a roadmap; Figs. S3, S4, S6, S8 and panels (b) and (c) of Fig. S2 removed, with their numbers kept in the text; exact washout times added to Sec. IV; the anisotropic-noise construction moved from Sec. V to Sec. VII C; Sec. IX reduced to the relation to earlier work and the caveats the Letter lacks; Sec. X shortened.",
+ "code_data_figures": "Removed: fig1.pdf, figures/fig1.tex, figS3.pdf, figS4.pdf, figS6.pdf, figS8.pdf. Changed: figS2.pdf (rates panel only; y axis 'Bits per fresh qubit'), figures/figS.py (only the four printed Supplemental figures), README.txt (current figure mapping), scripts/reproduce_paper.py (figure list; new check of the washout times quoted in Supplemental Sec. IV against a recomputation and sim/exact_numbers.json). File names kept: fig2-fig4.pdf print as Figs. 1-3; figS1, figS2, figS5 and figS7.pdf print as Figs. S1-S4. Data unchanged; simulation campaign not rerun.",
+ "verification": {
+  "unit_tests": "PYTHONPATH=src python -m unittest discover -s tests: 45 tests OK with the paper extra installed; bare Python 3.11.15: OK, 25 skipped",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success, including the new washout check (local manifest results/local/paper-check-v2h/manifest.json, git_commit 63b68876)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; 7 figures regenerated from supplied data, paper compiled, 28 pages; text layer identical to the final PDF (local manifest results/local/paper-build-v2h/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2 from a clean copy of the 52 tracked source files: no undefined references or citations, no overfull boxes; the Supplemental Material starts on page 7; memory_limits_prl.bbl unchanged",
+  "section_references": "Every hard-coded Supplemental section number in the Letter (I, III B, III E-H, IV, V, VI, VI C, VI E, VII, VII F, VIII, IX) matches the labels in the .aux file",
+  "abstract": "Unchanged from the revision of 2026-12-11 (589 characters)",
+  "content_check": "Rewritten Supplemental paragraphs compared with the 2026-12-11 source; the validation paragraph of Sec. VIII C and the numbers of Sec. VII D keep their committed wording",
+  "python_for_figures": "/Users/superposition/Coding/qrc_memdim/.venv/bin/python (matplotlib 3.11.2)"
+ },
+ "ai_assistance": "Claude Opus 5.5 (Anthropic) reviewed the author's shortening plan, applied the agreed variant, and updated code, checks and documentation; the disclosure in the Acknowledgments and Supplemental Sec. X is unchanged. Wording to be confirmed by the authors.",
+ "verification_limits": "Unchanged from 2026-12-11: numerical checks of stated proof steps and finite-register validations are not proofs; the new s-norm proof of Theorem 1(i), the proof of Theorem 1(iii) and the statement that the proof uses the noise only through hypercontractivity and reverse hypercontractivity have not been reviewed by the authors, although the Acknowledgments state such a review, which must be completed before submission. New in this revision and also to be checked by the authors: the sentence in Supplemental Sec. VII C that s_M <= q_M by the factorization M = T o D_{q_M}, and that s_M = q_M = 0.96 for the Pauli example, so that the upper and lower bounds hold with the same noise parameter there. No APS or arXiv submission was made."
+}

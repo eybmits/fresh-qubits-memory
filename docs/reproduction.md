@@ -39,13 +39,13 @@ python scripts/reproduce_paper.py figures --output-dir results/local/paper-figur
 python scripts/reproduce_paper.py build --output-dir results/local/paper-build
 ```
 
-- `figures` regenerates four main figures and eight supplemental figures from the supplied data.
-- `build` regenerates all twelve figures, copies them into the staged manuscript directory, and compiles the paper there.
-- Figure outputs: `<output>/source/figures/fig1.pdf` through `fig4.pdf`, plus `figS1.pdf` through `figS8.pdf`.
+- `figures` regenerates the three main figures and four supplemental figures of version 2 from the supplied data.
+- `build` regenerates all seven figures, copies them into the staged manuscript directory, and compiles the paper there.
+- Figure outputs: `<output>/source/figures/fig2.pdf` through `fig4.pdf`, printed as Figs. 1–3, plus `figS1.pdf`, `figS2.pdf`, `figS5.pdf` and `figS7.pdf`, printed as Figs. S1–S4.
 - Complete rebuilt paper: `<output>/source/memory_limits_prl.pdf`.
 - Provenance and commands: `<output>/manifest.json`.
 
-The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-11-v2.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
+The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-12-v2.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
 
 The README image is a rendering of the preserved `paper/prl-source/fig4.pdf`, produced with:
 
