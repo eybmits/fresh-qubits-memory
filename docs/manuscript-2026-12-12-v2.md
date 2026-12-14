@@ -12,6 +12,19 @@
 - [Frozen source snapshot](../paper/versions/2026-12-12-v2/canonical-source.zip), 52 files, and its [provenance](../paper/versions/2026-12-12-v2/provenance.json).
 - The revision of 11 December: [PDF](../paper/memory_limits_prl_2026-12-11-v2.pdf), 31 pages, and [snapshot and provenance](../paper/versions/2026-12-11-v2/).
 
+## Amendment of 14 December 2026
+
+Two sentences now say only what is true. The authors have not yet reviewed the new proofs and code, so version 2 no longer says they have:
+
+| Where | Before | After |
+|---|---|---|
+| Acknowledgments | Markus Baumann reviewed the outputs and takes responsibility for the final content. | Markus Baumann takes responsibility for the final content. |
+| Supplemental Sec. X | Markus Baumann reviewed the code using the checks of Secs. VI E and VIII and comparisons with the exact results of Secs. IV and V. | The code passes the checks of Secs. VI E and VIII. |
+
+No automated check compares the simulator with the washout of Sec. IV, so the new Sec. X sentence names only the checks that run.
+
+Nothing else changed: the PDF text differs from the earlier PDF only in these two sentences, and the paper still has 28 pages and 3613 words. The PDF and the source snapshot were replaced in place. The earlier files are in commit `3542b0d`, and the [provenance record](../paper/versions/2026-12-12-v2/provenance.json) lists the hashes of both. The reproduction check and the full rebuild were rerun and passed, and the rebuilt text is identical to the amended PDF.
+
 ## Where this revision comes from
 
 The author supplied a plan to cut version 2 from 31 to about 22–23 pages and asked whether it served clarity and readability. Checked against the PDF and the source, the plan had two problems:
@@ -75,5 +88,5 @@ These are unchanged from [11 December](manuscript-2026-12-11-v2.md):
 
 - The authors still have to review the new proofs: the s-norm proof of Theorem 1(i), the proof of Theorem 1(iii), and the statement that the proof uses the noise only through the two inequalities.
 - The new sentence on s_M ≤ q_M in Sec. VII C should be checked too.
-- The Acknowledgments state that Markus Baumann reviewed the AI-assisted outputs, so that review must happen before submission. The authors also have to confirm the wording of the AI disclosure.
+- Once that review has happened, it should be stated again in the Acknowledgments and in Supplemental Sec. X, which no longer claim it (see the amendment above). The authors also have to confirm the wording of the AI disclosure.
 - Sending version 2 needs a PRL resubmission or revision with a response letter, and an arXiv replacement.

@@ -162,7 +162,7 @@ Copies, however, spend fresh qubits on redundancy, which gives a rate of only 1.
 \runin{Conclusion.}Under depolarizing noise, a quantum system without feedback remembers only as long as it can discard the entropy that the noise injects. Fresh qubits, not size, therefore set the memory ceiling: remembering $T$ time steps takes $\Theta_q(\log T)$ of them per step. They are necessary but not sufficient: standard reservoirs operate far below the ceiling, whereas a collective memory that uses them as a refrigerator attains the lower rate. For quantum reservoir computing, memory thus becomes a budget, to be spent on dynamics that put fresh qubits to work. The hybrid distance behind the proof may also bound other noisy processes in which distinguishability and entropy compete. Mid-circuit resets can test the predicted scaling~\citetext{\citealp{Yasuda2023,Hu2024}; \citealp[Sec.~V]{SM}}. Open problems include the optimal rate at weak noise, memory for quantum information, and limits with feedback or non-Markovian noise. The ceiling bounds how far back a task can reach, not how well a system processes the inputs within that range~\cite{Cao2026}.
 
 \begin{acknowledgments}
-\runin{Acknowledgments.}Claude Opus 5.5 (Anthropic) helped develop the sharpened upper bound and the finite-register analysis of the collective memory, and assisted with derivations, computations, simulation and plotting code, manuscript preparation, and checks of references. Markus Baumann reviewed the outputs and takes responsibility for the final content.
+\runin{Acknowledgments.}Claude Opus 5.5 (Anthropic) helped develop the sharpened upper bound and the finite-register analysis of the collective memory, and assisted with derivations, computations, simulation and plotting code, manuscript preparation, and checks of references. Markus Baumann takes responsibility for the final content.
 \end{acknowledgments}
 
 \runin{Data availability.}Code and data that reproduce all numbers and figures are provided with the Supplemental Material~\cite{SM} and in the code repository~\cite{CodeRepository}.
@@ -1026,6 +1026,6 @@ Singh and Datta~\cite{SinghDatta2026} compute the long-time capacities of quantu
 \section{Code and data}
 \label{sm:code}
 
-The code and data behind every number, table, and figure are in the source archive of this Supplemental Material and at \url{https://github.com/eybmits/fresh-qubits-memory}. A README file describes the files and lists the commands that rebuild the figures. Claude Opus 5.5 assisted with code development. Markus Baumann reviewed the code using the checks of Secs.~\ref{sm:collfinite} and~\ref{sm:numerics} and comparisons with the exact results of Secs.~\ref{sm:washoutlogn} and~\ref{sm:rep}.
+The code and data behind every number, table, and figure are in the source archive of this Supplemental Material and at \url{https://github.com/eybmits/fresh-qubits-memory}. A README file describes the files and lists the commands that rebuild the figures. Claude Opus 5.5 assisted with code development. The code passes the checks of Secs.~\ref{sm:collfinite} and~\ref{sm:numerics}.
 
 \end{document}

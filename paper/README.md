@@ -23,7 +23,7 @@ The new proofs, the information cap and the comparison of the rates are in the S
 Before submission, the authors still need to:
 
 - review the new proofs, including the statement that the proof uses the noise only through the two inequalities;
-- confirm the AI disclosure in the Acknowledgments;
+- state that review again in the Acknowledgments and Supplemental Sec. X, which since 14 December no longer claim it, and confirm the AI disclosure;
 - decide on a PRL resubmission or revision and an arXiv replacement, including the change of title.
 
 ## Current version: PRL submission of 19 October 2026
