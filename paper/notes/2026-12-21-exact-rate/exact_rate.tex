@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\nrm}[2]{\lvert #1\rvert_{#2}}\newcommand{\cE}{\mathcal E}\newcommand{\Nq}{\mathcal N}\newcommand{\cD}{\mathcal D}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\Pst}{P_*}
+\title{\Large The exact memory rate of fresh qubits,\\ and a lower bound with noisy gates}
+\author{\normalsize Working note for \emph{Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems} (v2)}
+\date{21 December 2026. Draft for author review; not independently refereed}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Version 2 brackets the number of doublings of the longest memory per fresh qubit between $\Lambda(q^2)=\sum_{j\ge1}q^{2j}/(1-q^{2j})$ and $q^2/(1-q^2)^2$, and leaves the optimal rate open. We close the gap: the rate is exactly $\Lambda(q^2)$ at every noise strength $0<q<1$. The lower bound is Theorem~1(iii) of version~2; the new part is an upper bound that follows a test backwards through a block of many time steps. At weak noise the rate is $\sim\ln[1/(1-q^2)]/(1-q^2)$. We also show that $\log W=\Theta(k)$ survives, for $q$ above a constant threshold, when every unitary is a constant-depth circuit of two-qubit gates with depolarizing noise after every gate layer.
+\end{abstract}
+
+\section{Setting and results}
+Notation follows the Supplemental Material of version~2. One time step is $\Phi=\Nq\circ\cE$ with $\Nq=\cD_q^{\otimes n}$ and a channel $\cE$ of budget $b$, $\cE(I)\le2^bI$; a reservoir with $k$ fresh qubits has $b=k$. Steps may differ from one another. Write $\tau=2^{-n}\operatorname{tr}$, $\nrm Xp=(\tau|X|^p)^{1/p}$, $r=q^2$, and
+\[
+\Lambda=\Lambda(r)=\sum_{j\ge1}\frac{r^j}{1-r^j},\qquad D=\sum_{j\ge1}\frac{r^j}{(1-r^j)^2}\le\frac{\Lambda}{1-r},\qquad \log_2\Pst=\frac{b\,r}{1-r}.
+\]
+
+\begin{theorem}[Upper bound]\label{thm:up}
+Let $0<q<1$, $0<\varepsilon<1$, $k\ge1$. Every reservoir with $k$ fresh qubits per step, of any size, with any unitaries and any encoding, has
+\[
+W(\varepsilon)\le m\bigl\lceil\delta^{-1}\ln\tfrac1\varepsilon\bigr\rceil,\qquad
+\log_2\delta^{-1}\le k\Lambda(q^2)+2\sqrt{2Dk}+\frac2{1-q^2}+2,
+\]
+\[
+m=\max\Bigl\{1,\Bigl\lceil\frac{\ln[4k/(1-q^2)^2]}{\ln(1/q^2)}\Bigr\rceil\Bigr\}.
+\]
+\end{theorem}
+
+\begin{corollary}[Exact rate]\label{cor:exact}
+For all $0<q<1$ and $0<\varepsilon<1$, $\displaystyle\lim_{k\to\infty}\frac{\log_2W_{q,k}(\varepsilon)}{k}=\Lambda(q^2)$. Equivalently, the least number of fresh qubits per step that keeps an input for $T$ steps is $[1+o(1)]\log_2T/\Lambda(q^2)$ as $T\to\infty$.
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem~\ref{thm:up}, since $\log_2 m=O_q(\log\log k)$. The lower bound is Theorem~1(iii) of version~2, $W\ge(1-\varepsilon)e^{\kappa_k\Lambda(q^2)}-1$ with $\kappa_k/\ln2=k-O(\log k)$.
+\end{proof}
+
+\begin{corollary}[Weak noise]\label{cor:weak}
+For every fixed $k\ge4$ and $0<\varepsilon<1$, as $q\to1$,
+\[
+\frac{\kappa_k}{\ln2}\le\liminf\frac{\log_2W_{q,k}(\varepsilon)}{\Lambda(q^2)}\le\limsup\frac{\log_2W_{q,k}(\varepsilon)}{\Lambda(q^2)}\le k,\qquad \Lambda(q^2)\sim\frac{1}{1-q^2}\ln\frac1{1-q^2}.
+\]
+So $\log W_{q,k}=\Theta\bigl(\frac{k}{1-q}\log\frac1{1-q}\bigr)$, uniformly in $k\ge4$, and the ratio of the two constants tends to $1$ as $k\to\infty$.
+\end{corollary}
+\begin{proof}
+With $\eta=1-q^2$, the corrections in Theorem~\ref{thm:up} are $O(\sqrt{k\Lambda/\eta})+O(1/\eta)=o(k\Lambda)$, because $\Lambda\eta\to\infty$, and $\log m=O(\log(k/\eta))=o(k\Lambda)$. For uniformity of the lower bound, $\kappa_k/k$ is bounded below by a positive constant for $k\ge4$. The asymptotics of $\Lambda$ follow by comparing the sum with $\int dj/(e^{\lambda j}-1)$, $\lambda=-\ln q^2$.
+\end{proof}
+
+\section{Proof of the upper bound}
+\begin{lemma}[Three inequalities]\label{lem:three}
+Let $G,M\ge0$ and let $\cE$ have budget $b$.\\
+(a) For $0<p<1$, $\nrm{\cE G}p\ge2^{-b(1-p)/p}\nrm Gp$.\\
+(b) For $0<a\le c<1$ with $1-c\ge r(1-a)$, $\nrm{\Nq G}a\ge\nrm Gc$.\\
+(c) For $\beta,c\in(0,1)$ with $(1-\beta)(1-c)\ge r$, $\tau[M\,\Nq G]\ge\nrm M\beta\,\nrm Gc$.
+\end{lemma}
+\begin{proof}
+(a) $\cE/2^b$ is completely positive and subunital, and $t\mapsto t^p$ is operator concave on $[0,\infty)$ with $0^p=0$, so Jensen's operator inequality gives $(\cE G)^p=2^{bp}(2^{-b}\cE G)^p\ge2^{b(p-1)}\cE(G^p)$. Apply $\tau$, which $\cE$ preserves, and take the $p$-th root. (b) and (c) are Theorem~4 and Corollary~14 of Cubitt \emph{et al.}~\cite{Cubitt}, used only for exponents in $(0,1)$.
+\end{proof}
+
+\begin{proposition}[Overlap after a block]\label{prop:block}
+Let $\Psi=\Nq\cE_m\cdots\Nq\cE_1$, $0<\beta<1-r$, and $c_j=1-r^j/(1-\beta)$. For $0\le M\le I$ with $\tau M\ge\frac12$ and $G\ge0$,
+\[
+\tau[M\,\Psi G]\ \ge\ 2^{-1/\beta}\;2^{-bS}\;\nrm G{c_m},\qquad S=\sum_{j=1}^m\frac{1-c_j}{c_j}=\sum_{j=1}^m\frac{r^j}{1-\beta-r^j}.
+\]
+\end{proposition}
+\begin{proof}
+All $c_j$ lie in $(0,1)$ and increase with $j$. Since $(1-\beta)(1-c_1)=r$, Lemma~\ref{lem:three}(c) splits off the test at the last noise layer: $\tau[M\Psi G]\ge\nrm M\beta\,\nrm{\cE_mZ_{m-1}}{c_1}$, where $Z_i$ is the operator after $i$ steps. Here $\nrm M\beta\ge(\tau M)^{1/\beta}\ge2^{-1/\beta}$, because $M^\beta\ge M$. Now alternate (a) and (b) backwards in time. Part (a) removes $\cE_m$ at the cost $2^{-b(1-c_1)/c_1}$. Because $1-c_{j+1}=r(1-c_j)$, part (b) removes a noise layer and turns the exponent $c_j$ into $c_{j+1}$. After $m$ injections and $m-1$ further noise layers, the exponent is $c_m$ and the accumulated cost is $2^{-bS}$.
+\end{proof}
+
+\noindent\emph{Why this gains.} Version~2 applies the test bound anew in every step and pays for the full purity each time. Here the test is paid for once ($2^{-1/\beta}$, independent of $k$), and an injection $j$ steps before the end costs only $r^j/(1-r^j)$ bits per fresh qubit. This is term by term the cost of the slow descent in Lemma~S13 (``Slow descent'') of version~2, which is why the bounds meet.
+
+\begin{proposition}[Contraction over a block]\label{prop:contr}
+Let $0<\beta\le(1-r)/2$, $g=2(1-c_m)/c_m=2r^m/(1-\beta-r^m)$, $V(X)=\max\{\nrm X1,\nrm X2/(2\Pst)\}$. For every traceless Hermitian $X$,
+\[
+V(\Psi X)\le(1-\delta)V(X),\qquad \delta=2^{-1/\beta-bS}\,(4\Pst)^{-g}.
+\]
+\end{proposition}
+\begin{proof}
+Take $V(X)=1$, $x=\nrm X1\in(0,1]$ (the case $X=0$ is trivial), and $G_\pm=2X_\pm/x$, so $\tau G_\pm=1$ and $\nrm{G_\pm}2\le4\Pst/x$.
+
+\emph{1-norm.} As in Lemma~S4 of version~2, $\nrm{\Psi X}1=x[1-\min_M\mathrm{err}(M)]$ with $\mathrm{err}(M)=\tau[(I-M)\Psi G_+]+\tau[M\Psi G_-]$. One of $M$, $I-M$ has $\tau\ge\frac12$, so Proposition~\ref{prop:block} gives $\mathrm{err}(M)\ge2^{-1/\beta-bS}\nrm{G}{c_m}$ for $G=G_-$ or $G_+$. Log-convexity of $p\mapsto\tau G^p$ at $c_m<1<2$ with $\tau G=1$ gives $\tau G^{c_m}\ge(\tau G^2)^{-(1-c_m)}$, that is, $\nrm G{c_m}\ge\nrm G2^{-g}\ge(4\Pst/x)^{-g}$. Hence $\nrm{\Psi X}1\le x-\delta x^{1+g}$. The right side increases on $[0,1]$ because $(1+g)\delta\le(1+g)4^{-g}\le1$, so it is at most $1-\delta$.
+
+\emph{2-norm.} Iterating Lemma~S2 of version~2 at $s=2$, with $\nrm\cdot1$ nonincreasing, gives $\nrm{\Psi X}2\le\Pst^{1-\theta^m}(2\Pst)^{\theta^m}=2^{-(1-\theta^m)}\,2\Pst$, $\theta=2r/(1+r)$. With $v=1/(1-r)\ge1$, $1-2^{-(1-\theta^m)}\ge\frac12(1-\theta)=\frac{1-r}{2(1+r)}\ge\frac1{4v}$, while $\delta\le2^{-1/\beta}\le4^{-v}\le\frac1{4v}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:up}]
+Two echo states whose histories agree on the last $L$ inputs arise from earlier echo states of purity at most $\Pst$, whose difference has $V\le2$. After $\lfloor L/m\rfloor$ blocks their trace distance is at most $(1-\delta)^{\lfloor L/m\rfloor}$, and further steps do not increase it. So $W(\varepsilon)\le m\lceil\delta^{-1}\ln(1/\varepsilon)\rceil$ for every $m$ and $\beta$, with
+\begin{equation}\label{eq:exact}
+\log_2\delta^{-1}=\frac1\beta+kS+g\Bigl(2+\frac{kr}{1-r}\Bigr).
+\end{equation}
+For $\beta\le(1-r)/2$ we have $1-\beta-r^j\ge\frac12(1-r^j)$, hence $S\le\Lambda+\sum_j\frac{\beta r^j}{(1-r^j)(1-\beta-r^j)}\le\Lambda+2\beta D$. The choice $\beta=\min\{(1-r)/2,(2Dk)^{-1/2}\}$ gives $1/\beta+2\beta Dk\le2\sqrt{2Dk}+2/(1-r)$. The stated $m$ has $r^m\le(1-r)^2/(4k)$, so $g\le4r^m/(1-r)\le(1-r)/k$, and the last term of \eqref{eq:exact} is at most $2(1-r)/k+r\le2$.
+\end{proof}
+
+\paragraph{Numbers.} Optimizing \eqref{eq:exact} over $\beta$ and $m$ gives the exponents below (\texttt{verify.py}).
+\begin{center}\begin{tabular}{rrrrr}\toprule
+$q$&$k$&version 2 ceiling&new ceiling&$k\Lambda(q^2)$\\\midrule
+0.9&5&242.6&82.9&51.9\\0.9&13&485.9&182.0&134.9\\0.9&100&2736&1160&1038\\0.99&13&38530&3401&2903\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Necessity of fresh qubits for fault-tolerant memories}
+\begin{corollary}\label{cor:ft}
+Let a memory of $n$ physical qubits run $T$ rounds, each with $k$ reset qubits, any unitary circuit (possibly with unital noise between its layers), and depolarizing noise at least as strong as $\cD_q$ on every qubit, without classical feedback. If two encoded states remain at trace distance above $\varepsilon$, then
+\[T\le O_q(\log n)+m\lceil\delta^{-1}\ln(1/\varepsilon)\rceil ,\]
+with $m$, $\delta$ from Theorem~\ref{thm:up}. In particular, $T\gg\log n$ rounds require $k\ge[1-o(1)]\log_2T/\Lambda(q^2)$ fresh qubits per round, however large $n$ is.
+\end{corollary}
+\begin{proof}
+Unital noise inside a round has zero budget and is absorbed into $\cE$. After the washout $t_0=O_q(\log n)$ of version~2, both states have purity at most $\sqrt2\Pst$, so their difference has $V\le2$, and Proposition~\ref{prop:contr} applies.
+\end{proof}
+A logical qubit contains a classical bit, so the bound holds for quantum memories. By Corollary~\ref{cor:exact} the constant is optimal for a classical bit; whether it is attained for a logical qubit is open.
+
+\section{A lower bound with noisy gates}
+Theorem~1(ii) and~(iii) of version~2 allow one complex, noiseless permutation per step. Here every gate is noisy.
+\begin{theorem}[Noisy gates]\label{thm:ft}
+There are constants $q_0<1$, $c>0$, $k_0$, and $\ell$ such that the following holds for $q\ge q_0$ and $k\ge k_0$. A reservoir with $k$ fresh qubits per step and fewer than $2k$ qubits in total, whose unitary is a fixed circuit of $\ell$ layers of two-qubit gates (with unrestricted connectivity) and in which $\cD_q$ acts on every qubit after \emph{every} layer, has $W(\varepsilon)\ge\frac{1-\varepsilon}4e^{ck}-1$.
+\end{theorem}
+Theorem~\ref{thm:up} covers this reservoir as well, since the intermediate noise is unital. So $\log W=\Theta_q(k)$ holds with noisy gates, for $q_0\le q<1$.
+
+\begin{lemma}[Wiring]\label{lem:wire}
+Let $\alpha=1/2000$. For every $N\ge2000$ there is a wiring of $N$ data bits, each copied $7$ times, to $N$ majority gates with $7$ inputs each, such that for every set $A$ of at most $\alpha N$ data bits, fewer than $\alpha N/2$ gates receive at least $4$ inputs from $A$.
+\end{lemma}
+\begin{proof}
+Match the $7N$ copies to the $7N$ gate inputs uniformly at random. Enlarging $A$, take $|A|=a=\lfloor\alpha N\rfloor\ge1$, and let $s=\lceil a/2\rceil$. If the claim fails, some $s$ gates each have $4$ specified inputs wired to $A$; for given gates and inputs this has probability at most $(a/N)^{4s}$. The expected number of failures is at most
+\[
+\binom Na\binom Ns35^s\Bigl(\frac aN\Bigr)^{4s}\le\Bigl(\frac{eN}a\Bigr)^a\Bigl[70e\Bigl(\frac aN\Bigr)^3\Bigr]^{s}\le\Bigl[e\sqrt{70e}\,\Bigl(\frac aN\Bigr)^{1/2}\Bigr]^a<1,
+\]
+using $s\ge a/2$ and $a/N\le1/2000<1/(70e^3)$. So a good wiring exists.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:ft}]
+\emph{Circuit.} Let $N=\lfloor k/8\rfloor$. Unit $i\le N$ consists of a data qubit $x_i$ and $8$ fresh qubits: six in $\ket0$ and two that carry the input as $(c_i,b_i)$, equal to $(0,0)$ for a blank and $(1,b)$ for storing $b$. There are $9N<2k$ active qubits; unused fresh qubits idle.
+\begin{enumerate}\itemsep0pt
+\item \emph{Fan-out}, one block of gates per unit: $(x,0^6,c,b)\mapsto(v^7,c,y)$ with $v=x,\ y=b$ if $c=0$ and $v=b,\ y=x$ if $c=1$. This is injective, so it extends to a permutation of the $9$ qubits.
+\item \emph{Majority}, one block per gate $j$: the $7$ copies wired to $j$ by Lemma~\ref{lem:wire} are mapped by a permutation of $\{0,1\}^7$ whose first output bit is their majority. (It exists because the majority of $7$ bits is balanced.) That output is the new $x_j$; the other $6N$ outputs and all $(c_i,y_i)$ are reset at the next step.
+\end{enumerate}
+Each block is a unitary on at most $9$ qubits, hence a product of a constant number of two-qubit gates. Wiring is a choice of which qubits interact.
+
+\emph{Faults.} $\cD_q$ replaces a qubit by $I/2$ with probability $1-q$, independently at each location. Call a block faulty if this happens at any of its boundedly many locations, including its idle ones. Blocks are then faulty independently with probability at most $f=C(1-q)$, and a block without a fault acts ideally. Choose $q_0$ such that $f\le\alpha/20$.
+
+\emph{Invariant.} Consider the history ``store $b$, then blanks''. Let $B_t$ be the set of units with $x_i\ne b$ after $t$ steps, and $F_t$, $F'_t$ the sets of faulty fan-out and majority blocks. A fault-free majority block errs only if at least $4$ of its inputs come from $B_{t-1}\cup F_t$ (from $F_t$ alone in the storing step). If $|B_{t-1}|\le0.6\alpha N$, $|F_t|\le0.4\alpha N$, and $|F'_t|\le0.1\alpha N$, Lemma~\ref{lem:wire} gives $|B_t|\le0.5\alpha N+0.1\alpha N$, so the invariant $|B_t|\le0.6\alpha N$ persists. By the Chernoff bound $\Pr[\mathrm{Bin}(N,f)\ge2\mu]\le e^{-\mu/3}$ with $\mu=\alpha N/20\ge fN$, a step violates the fault conditions with probability at most $2e^{-\alpha N/60}$.
+
+\emph{Memory.} Storing overwrites the data whatever their previous state, so the two histories that store $b=0$ or $1$ and continue with $L$ blanks have valid echo states. In each, the majority of the data equals $b$ except with probability at most $2(L+1)e^{-\alpha N/60}$. Their trace distance is therefore at least $1-4(L+1)e^{-\alpha N/60}$, which exceeds $\varepsilon$ for $L+1<\frac{1-\varepsilon}4e^{\alpha N/60}$. This proves the claim with any $c<\alpha/480$ and $k$ large enough.
+\end{proof}
+
+\paragraph{Scope.} The constants are far from practical ($c\sim10^{-6}$, $1-q_0\ll10^{-4}$), because the proof allows adversarial error patterns. Monte Carlo (\texttt{noisy\_gates.py}; each block one gate layer, no separate gate compilation) shows median lifetimes growing with size at $q=0.90$ with $3$-bit votes (33, 83, 150, 210, 589 steps for $N=5,9,13,17,21$) and $q=0.84$ with $5$-bit votes, and almost no growth at $q=0.76$ with $3$-bit votes. A threshold is unavoidable for gates of bounded size~\cite{Pippenger}. Reliable storage with unreliable components is classical~\cite{vN,Taylor,Kuznetsov}; what is new here is only its form in this model, with a fixed unitary, $k$ resets per step, and a matching converse. Theorem~\ref{thm:ft} does not give the rate: whether noisy gates allow $\log W\sim k\Lambda(q^2)$, or even $\frac k{1-q}$, at weak noise is open. So is a version for logical qubits with $\log W=\Omega(k)$ and no classical feedback.
+
+\section{What needs checking}
+\begin{itemize}\itemsep0pt
+\item Proposition~\ref{prop:block} is the new step. It uses Ref.~\cite{Cubitt} only for exponents in $(0,1)$. \texttt{verify.py} tested it on 1500 random dynamics (Haar and classical reversible, $n\le4$) with adversarial tests: no violation, smallest $\log_2$ margin $0.24$. This is a check, not a proof.
+\item The lower half of Corollary~\ref{cor:exact} relies on Theorem~1(iii) of version~2. Its proof was re-derived for this note (compression lemma, descent recursion, monotone coupling), but the authors should review it.
+\item A block argument with reverse hypercontractivity and a construction with the same weak-noise order (exponent constants $\frac1{8}$ and $6$ in place of the matching constant here) appear in the research draft of 20 October 2026 in \texttt{paper/backups}. Mossel \emph{et al.}~\cite{Mossel} chain reverse hypercontractivity along classical Markov chains.
+\end{itemize}
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{Cubitt} T. Cubitt, M. Kastoryano, A. Montanaro, K. Temme, \emph{Quantum reverse hypercontractivity}, J. Math. Phys. \textbf{56}, 102204 (2015).
+\bibitem{Mossel} E. Mossel, R. O'Donnell, O. Regev, J. E. Steif, B. Sudakov, \emph{Non-interactive correlation distillation, inhomogeneous Markov chains, and the reverse Bonami--Beckner inequality}, Israel J. Math. (2006), doi:10.1007/bf02773611.
+\bibitem{vN} J. von Neumann, \emph{Probabilistic logics and the synthesis of reliable organisms from unreliable components}, Automata Studies (1956).
+\bibitem{Taylor} M. G. Taylor, \emph{Reliable information storage in memories designed from unreliable components}, Bell Syst. Tech. J. \textbf{47} (1968), doi:10.1002/j.1538-7305.1968.tb01087.x.
+\bibitem{Kuznetsov} A. V. Kuznetsov, \emph{Information storage in a memory assembled from unreliable components}, Probl. Inf. Transm. \textbf{9} (1973).
+\bibitem{Pippenger} N. Pippenger, \emph{On networks of noisy gates}, FOCS (1985), doi:10.1109/sfcs.1985.41.
+\end{thebibliography}
+\end{document}
