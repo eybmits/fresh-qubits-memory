@@ -1,131 +1,69 @@
-% Fig. 3: the memory limit (schematic). Width 7.05 in = 17.907 cm, height 6.55 cm.
-% Panel a (fig3a.pdf, matplotlib, included at 100%): the limit versus k between the two bounds of Theorem 1, with the
-% reservoirs of panel b on it and their levels W_{q,2} and W_{q,4}.
-% Panel b (drawn here): one input stream u_t (a sine) drives three reservoirs, drawn as qubit lattices at the same
-% lattice spacing: B (n = 100, k = 2) on top, A (n = 10, k = 2) in the middle, C (n = 10, k = 4) below, so that both
-% comparisons start from A. Input qubits are purple. In each lane, the inputs within the limit are on blue (within
-% reach; the curve fades as the influence of an input decays with its age), older inputs on red (out of reach for every
-% reservoir with this k), separated by the red wall of the limit, as on the memory axis of Fig. 1(c). B and A share the
-% limit W_{q,2}; two more input qubits move the wall from A to C, back to W_{q,4}.
+% Fig. 3: a memory built from noisy two-qubit gates.  Panel a, the vote that renews one data qubit, and panel b, the
+% random wiring of one generation, are drawn here; panel c (matplotlib PDF, fig3c.py) is included at 100%.
+% Width 7.05 in = 17.907 cm, height 2.10 in = 5.334 cm.  Titles sit 10.4 bp = 0.367 cm below the top.
 \documentclass[border=0pt]{standalone}
 \input{tikzstyle}
-\usetikzlibrary{shadows.blur}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\def\H{6.55}
-\useasboundingbox (0,0) rectangle (17.907,\H);
-\node[anchor=north west,inner sep=0pt,outer sep=0pt] at (0,\H) {\includegraphics{fig3a.pdf}};
-% =================================================================================== panel b
-\def\XB{7.15}% left edge of panel b
-\node[ttl] at (\XB,{\H-0.367}) {\textbf{b}\enspace Input qubits, not size, set the limit};
-% ------------------------------------------------------------------ geometry
-\def\xL{8.89}\def\xT{12.99}\def\xE{13.17}% track: start, present (time t), rounded end
-\def\hT{0.33}% half height of a track
-\def\wTwo{11.39}\def\wFour{9.44}% walls: t - W_{q,2} and t - W_{q,4}
-\def\yB{5.05}\def\yA{3.60}\def\yC{2.00}% lane centres: B on top, A in the middle, C below
-\def\amp{0.19}% amplitude of the input curve
-\def\uT{0.149}% value of the curve at time t (cm above the lane centre)
-\def\xP{14.00}% left-corner qubit of every reservoir
-% the input stream, a sine with 5.5 periods along the track that ends at time t on a rising flank
-\newcommand{\Curve}[1]{plot[domain=0:1,samples=181]
-  ({\xL+0.06+(\xT-\xL-0.06)*\x},{#1+\amp*sin(deg(2*pi*5.5*(\x-1)+0.9))})}
-% ------------------------------------------------------------------ a lane: track, input curve, wall, current input
-% #1 lane centre, #2 wall position
-\newcommand{\Lane}[2]{%
-  \begin{scope}
-    \clip[rounded corners=0.13cm] (\xL,{#1-\hT}) rectangle (\xE,{#1+\hT});
-    \fill[cRedFill] (\xL,{#1-\hT}) rectangle (#2,{#1+\hT});
-    \fill[cBlueFill] (#2,{#1-\hT}) rectangle (\xE,{#1+\hT});
-    \begin{scope}\clip (\xL,{#1-1}) rectangle (#2,{#1+1});
-      \draw[cGreyLight,line width=0.9pt,line join=round] \Curve{#1};
-    \end{scope}
-    % within reach: the curve fades from the present (black) towards the limit, as the influence of an input
-    % decays with its age
-    \foreach \s in {0,...,11} {
-      \pgfmathsetmacro\xa{#2+(\xE-#2)*\s/12}\pgfmathsetmacro\xb{#2+(\xE-#2)*(\s+1)/12}
-      \pgfmathtruncatemacro\fadeval{40+60*(\s+0.5)/12}
-      \begin{scope}\clip (\xa,{#1-1}) rectangle ({\xb+0.002},{#1+1});
-        \draw[cInk!\fadeval!cGreyLight,line width=0.9pt,line join=round] \Curve{#1};
-      \end{scope}}
-  \end{scope}
-  \draw[cGrey,line width=0.6pt,rounded corners=0.13cm] (\xL,{#1-\hT}) rectangle (\xE,{#1+\hT});
-  \draw[cRed,line width=2.0pt] (#2,{#1-\hT-0.07}) -- (#2,{#1+\hT+0.07});
-  \fill[cPurple,draw=white,line width=0.5pt] (\xT,{#1+\uT}) circle[radius=0.062];}
-% ------------------------------------------------------------------ a reservoir: qubit lattice on a plate (isometric)
-% Lattice coordinates (i,j): i runs along the front-left edge (down to the right), j along the front-right edge (up to
-% the right); the left corner of the plate faces the lanes. #1,#2 left-corner qubit; #3 qubits along i; #4 qubits
-% along j; #5 input qubits (purple, along the front-left edge from the left corner).
-\def\La{0.205}\def\rq{0.083}\def\Lm{0.78}\def\Lh{0.085}
-\newcommand{\Plate}[5]{%
-  \pgfmathsetmacro\iE{#3-1+\Lm}\pgfmathsetmacro\jE{#4-1+\Lm}%
-  \pgfmathtruncatemacro\nC{#3-1}\pgfmathtruncatemacro\nR{#4-1}%
-  \pgfmathsetmacro\kE{#5-1+0.56}%
-  \begin{scope}[shift={(#1,#2)},x={({\La*0.866cm},{-\La*0.5cm})},y={({\La*0.866cm},{\La*0.5cm})}]
-    % soft shadow, slab (thickness) and top face, with rounded corners
-    \fill[blur shadow={shadow xshift=1.4pt,shadow yshift=-3.2pt,shadow blur radius=3.2pt,shadow opacity=45},
-      cGreyLight,rounded corners=1.8pt] ([yshift=-\Lh cm]-\Lm,-\Lm) -- ([yshift=-\Lh cm]\iE,-\Lm)
-      -- ([yshift=-\Lh cm]\iE,\jE) -- ([yshift=-\Lh cm]-\Lm,\jE) -- cycle;
-    \foreach \t in {1,...,6} {
-      \pgfmathsetmacro\dz{\t*\Lh/6}
-      \fill[left color=cGreyFill,right color=cGreyLight,rounded corners=1.8pt]
-        ([yshift=-\dz cm]-\Lm,-\Lm) -- ([yshift=-\dz cm]\iE,-\Lm) -- ([yshift=-\dz cm]\iE,\jE)
-        -- ([yshift=-\dz cm]-\Lm,\jE) -- cycle;}
-    \draw[cGreyLight!70!cGrey,line width=0.4pt,rounded corners=1.8pt]
-      ([yshift=-\Lh cm]-\Lm,-\Lm) -- ([yshift=-\Lh cm]\iE,-\Lm) -- ([yshift=-\Lh cm]\iE,\jE);
-    \shade[top color=white,bottom color=cGreyFill,draw=cGreyLight,line width=0.5pt,rounded corners=1.8pt]
-      (-\Lm,-\Lm) -- (\iE,-\Lm) -- (\iE,\jE) -- (-\Lm,\jE) -- cycle;
-    % input register: the input qubits on a purple field, as in Fig. 4(a)
-    \filldraw[fill=cPurpleFill,draw=cPurple,line width=0.6pt,rounded corners=1.4pt]
-      (-0.56,-0.56) -- (\kE,-0.56) -- (\kE,0.56) -- (-0.56,0.56) -- cycle;
-    % couplings
-    \foreach \j in {0,...,\nR} {
-      \foreach \i in {0,...,\nC} {
-        \ifnum\i<\nC\relax \draw[cGreyLight,line width=0.5pt] (\i,\j) -- ({\i+1},\j);\fi
-        \ifnum\j<\nR\relax \draw[cGreyLight,line width=0.5pt] (\i,\j) -- (\i,{\j+1});\fi
-      }}
-    % qubits, from the back row to the front
-    \foreach \j in {\nR,...,0} {
-      \foreach \i in {0,...,\nC} {
-        \pgfmathtruncatemacro\isin{(\j==0)&&(\i<#5)}
-        \ifnum\isin=1 \shade[ball color=cPurple!80!white] (\i,\j) circle[radius=\rq cm];
-        \else \shade[ball color=cBlue] (\i,\j) circle[radius=\rq cm];\fi
-      }}
-  \end{scope}}
-% ------------------------------------------------------------------ the three lanes
-\Lane{\yB}{\wTwo}
-\Lane{\yA}{\wTwo}
-\Lane{\yC}{\wFour}
-\Plate{\xP}{\yB+0.20}{10}{10}{2}
-\Plate{\xP}{\yA+0.10}{5}{2}{2}
-\Plate{\xP}{\yC+0.10}{5}{2}{4}
-% input stream into the input qubits
-\foreach \y/\dy in {\yB/0.20,\yA/0.10,\yC/0.10}
-  \draw[arr,cPurple,line width=0.8pt] ({\xT+0.08},{\y+\uT}) to[out=0,in=180] ({\xP-0.15},{\y+\dy});
-% ------------------------------------------------------------------ labels of the lanes
-\newcommand{\LaneLabel}[4]{% y, letter, line with n, line with k
-  \node[anchor=base west,inner sep=0pt] at (\XB,{#1+0.04}) {\textbf{#2}};
-  \node[anchor=base west,inner sep=0pt] at ({\XB+0.42},{#1+0.04}) {#3};
-  \node[anchor=base west,inner sep=0pt] at ({\XB+0.42},{#1-0.32}) {#4};}
-\LaneLabel{\yB}{B}{$\bm{n=100}$}{$k=2$}
-\LaneLabel{\yA}{A}{$n=10$}{$k=2$}
-\LaneLabel{\yC}{C}{$n=10$}{\textcolor{cPurpleDark}{$\bm{k=4}$}}
-% region names above the top lane
-\node[anchor=base east,inner sep=0pt,text=cRedDark] at ({\wTwo-0.14},{\yB+\hT+0.17}) {\textbf{out of reach, for any $\bm n$}};
-\node[anchor=base west,inner sep=0pt,text=cBlueDark] at ({\wTwo+0.14},{\yB+\hT+0.17}) {\textbf{within reach}};
-% same bound for B and A
-\draw[cRed,line width=0.8pt,dash pattern=on 2.2pt off 1.6pt] (\wTwo,{\yB-\hT-0.07}) -- (\wTwo,{\yA+\hT+0.07});
-\node[anchor=west,inner sep=0pt,text=cRedDark] at ({\wTwo+0.12},{(\yA+\yB)/2}) {same bound};
-% two more input qubits move the wall from A to C
-\draw[arr,cPurple,line width=1.0pt] (\wTwo,{\yA-\hT-0.09})
-  .. controls (\wTwo,{\yA-\hT-0.62}) and (\wFour,{\yC+\hT+0.62}) .. (\wFour,{\yC+\hT+0.10});
-\node[anchor=west,align=left,inner sep=0pt,text=cPurpleDark] at ({\wTwo+0.26},{(\yA+\yC)/2+0.02})
-  {$+2$ input qubits:\\higher bound};
-% ------------------------------------------------------------------ time axis
-\def\yX{1.27}
-\draw[line width=0.8pt,cInk] (\xL,\yX) -- (\xE,\yX);
-\foreach \x/\l in {\wFour/{t-W_{q,4}},\wTwo/{t-W_{q,2}},\xT/{t}} {
-  \draw[line width=0.8pt,cInk] (\x,\yX) -- (\x,{\yX-0.106});
-  \node[anchor=north,inner sep=0pt] at (\x,{\yX-0.19}) {$\l$};}
-\node[anchor=base,inner sep=0pt] at ({(\xL+\xE)/2},0.25) {\textbf{Time step}};
+\useasboundingbox (0,0) rectangle (17.907,5.334);
+\node[anchor=north east,inner sep=0pt,outer sep=0pt] at (17.907,5.334) {\includegraphics{fig3c.pdf}};
+% =================================================================================== panel a: one vote
+\node[ttl] at (0,4.967) {\textbf{a}\enspace Renewal of one data qubit};
+\def\yA{4.38}\def\yB{3.92}\def\yC{3.46}\def\yD{2.68}\def\yE{2.22}
+\def\xs{1.72}\def\dx{0.66}\def\xe{6.72}
+\foreach \y in {\yA,\yB,\yC} \draw[wire,cBlueDark] (\xs,\y) -- (\xe,\y);
+\foreach \y in {\yD,\yE} \draw[wire,cPurpleDark] (\xs,\y) -- (\xe,\y);
+% three rounds of two controlled phases: parent a on both fresh qubits
+\newcommand{\Cph}[3]{\draw[line width=0.75pt,cInk] (#1,#2) -- (#1,#3);
+  \fill[cInk] (#1,#2) circle[radius=1.55pt]; \fill[cInk] (#1,#3) circle[radius=1.55pt];}
+\foreach \l/\yp/\yt in {0/\yA/\yD,1/\yA/\yE,2/\yB/\yD,3/\yB/\yE,4/\yC/\yD,5/\yC/\yE}
+  {\Cph{\xs+0.30+\dx*\l}{\yp}{\yt}}
+% inverse Fourier transform
+\path[ublk] ({\xs+0.30+6*\dx-0.19},{\yE-0.17}) rectangle ({\xs+0.30+6*\dx+0.19},{\yD+0.17});
+\node[text=white,inner sep=0pt] at ({\xs+0.30+6*\dx},{0.5*\yD+0.5*\yE}) {$F^\dagger$};
+% noise after every layer
+\foreach \l in {0,...,6} \foreach \y in {\yA,\yB,\yC,\yD,\yE}
+  {\path[nbox] ({\xs+0.30+\dx*\l+0.33-0.075},{\y-0.075}) rectangle ({\xs+0.30+\dx*\l+0.33+0.075},{\y+0.075});}
+% labels
+\draw[brc] ({\xs-0.08},{\yC-0.12}) -- ({\xs-0.08},{\yA+0.12}) node[midway,left=2.6pt,align=right,text=cBlueDark] {three old\\data qubits};
+\draw[brc] ({\xs-0.08},{\yE-0.12}) -- ({\xs-0.08},{\yD+0.12}) node[midway,left=2.6pt,align=right,text=cPurpleDark] {two fresh\\qubits $\ket+$};
+\foreach \y in {\yA,\yB,\yC,\yE} {\Discard{\xe}{\y}}
+\draw[arr,cBlueDark,line width=0.9pt] (\xe,\yD) -- ({\xe+0.42},\yD);
+\node[anchor=west,align=left,inner sep=0pt,text=cBlueDark] at ({\xe+0.50},\yD) {majority:\\new data};
+\node[anchor=west,align=left,inner sep=0pt] at ({\xe+0.28},\yB) {leave};
+\draw[brc,decoration={mirror}] ({\xs+0.12},1.94) -- ({\xs+0.30+5*\dx+0.14},1.94)
+  node[midway,below=2.4pt,align=center] {three rounds: count the ones};
+\node[anchor=north,inner sep=0pt] at ({\xs+0.30+6*\dx+0.02},1.80) {read};
+% legend
+\path[legbox] (0.06,0.10) rectangle (3.74,0.92);
+  \path[nbox] (0.24,0.415) rectangle (0.43,0.605);
+  \node[anchor=west,align=left,inner sep=0pt] at (0.60,0.51) {noise on every qubit\\after every layer of gates};
+\path[legbox] (3.94,0.10) rectangle (8.02,0.92);
+  \draw[line width=0.75pt,cInk] (4.17,0.34) -- (4.17,0.68);
+  \fill[cInk] (4.17,0.34) circle[radius=1.55pt]; \fill[cInk] (4.17,0.68) circle[radius=1.55pt];
+  \node[anchor=west,align=left,inner sep=0pt] at (4.40,0.51) {controlled phase, $i$ on the\\upper, $-1$ on the lower qubit};
+% =================================================================================== panel b: random wiring
+\begin{scope}[shift={(8.62,0)}]
+\node[ttl] at (0,4.967) {\textbf{b}\enspace Random wiring};
+\def\yo{3.92}\def\yn{2.22}\def\st{0.425}
+% parents of new qubit i in rounds 1, 2, 3
+\foreach \i/\pa/\pb/\pc in {0/5/1/3,1/0/2/4,2/1/4/0,3/4/0/7,4/2/5/1,5/7/3/6,6/3/6/2,7/6/7/5}
+  \foreach \p in {\pa,\pb,\pc} {\draw[line width=0.5pt,cGreyLight] ({\st*\p+0.12},\yo) -- ({\st*\i+0.12},\yn);}
+\foreach \p/\i in {2/4,2/1,2/6,5/4,5/0,5/7} {\draw[line width=0.85pt,cRed] ({\st*\p+0.12},\yo) -- ({\st*\i+0.12},\yn);}
+\foreach \p in {0,1,3,4,6,7} \path[draw=white,line width=0.5pt,fill=cBlue] ({\st*\p+0.12},\yo) circle[radius=0.105];
+\foreach \p in {2,5} \path[draw=white,line width=0.5pt,fill=cRed] ({\st*\p+0.12},\yo) circle[radius=0.105];
+\foreach \i in {0,1,2,5,6,7} \path[draw=white,line width=0.5pt,fill=cBlue] ({\st*\i+0.12},\yn) circle[radius=0.105];
+\foreach \i in {3,4} \path[draw=white,line width=0.5pt,fill=cRed] ({\st*\i+0.12},\yn) circle[radius=0.105];
+\node[anchor=base west,inner sep=0pt] at (0,4.33) {old data};
+\node[anchor=base west,inner sep=0pt] at (0,1.70) {new data};
+\draw[line width=0.6pt,cRedDark] ({\st*3+0.12},{\yn-0.15}) -- ({\st*3+0.12},1.36);
+\node[anchor=north east,inner sep=1.5pt,text=cRedDark] at ({\st*3+0.22},1.38) {fault};
+\draw[line width=0.6pt,cRedDark] ({\st*4+0.12},{\yn-0.15}) -- ({\st*4+0.12},1.36);
+\node[anchor=north west,inner sep=1.5pt,align=left,text=cRedDark] at ({\st*4-0.02},1.38) {two corrupted\\parents};
+\path[draw=white,line width=0.5pt,fill=cBlue] (0.12,0.36) circle[radius=0.105];
+\node[anchor=west,inner sep=0pt] at (0.32,0.36) {exact};
+\path[draw=white,line width=0.5pt,fill=cRed] (1.36,0.36) circle[radius=0.105];
+\node[anchor=west,inner sep=0pt] at (1.56,0.36) {corrupted};
+\end{scope}
 \end{tikzpicture}
 \end{document}

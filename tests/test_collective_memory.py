@@ -1,8 +1,8 @@
-"""Fast checks of the collective memory of Theorem 1(iii) (paper/prl-source/sim/collective_memory.py).
+"""Fast checks of the collective memory of Theorem S7 (paper/prl-source/sim/collective_memory.py).
 
-Exact small reference cases: the worst-case chain reproduces the finite-register bounds of the revised draft's
-Table S1, the true register dynamics (all 2^N strings) agrees with an independent dense linear solve and never
-exceeds the worst-case bound, and Theorem 1(iii) gives the quoted memory depths. The checks need NumPy, SciPy and mpmath (the paper extra)
+Exact small reference cases: the worst-case chain reproduces stored finite-register
+bounds, the true register dynamics (all 2^N strings) agrees with an independent dense linear solve and never
+exceeds the worst-case bound, and Theorem S7 gives the quoted memory depths. The checks need NumPy, SciPy and mpmath (the paper extra)
 and are skipped without them."""
 
 import importlib.util

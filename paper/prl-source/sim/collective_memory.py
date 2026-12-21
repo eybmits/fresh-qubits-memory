@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The collective memory of Theorem 1(iii): rates, exact finite-register bounds, and their validation.
+"""The collective memory of Theorem S7: rates, exact finite-register bounds, and their validation.
 
-Writes collective_memory.json (read by figures/fig4bc.py and figures/figS.py) and prints every number the Letter
+Writes collective_memory.json (read by figures/fig2.py and figures/figS.py) and prints every number the Letter
 and the Supplemental Material quote about the collective memory.
 
     python3 collective_memory.py            full computation (a few minutes), writes collective_memory.json
@@ -31,14 +31,16 @@ steps.  All crossing probabilities are sums of positive terms (direct convolutio
 
 Validation (true dynamics).  full_register_rate evolves the probability vector of all 2^N register strings:
 ranks within a side ordered by distance, ties broken by the string read as a binary number (lexicographic order,
-the convention of the revised draft's Table S1); noise applied as N single-bit passes; crossings counted directly
+the convention of all stored data); noise applied as N single-bit passes; crossings counted directly
 as the probability that crosses the middle during the noise step.  The two sides are not mirror images under this
 tie-break, so the long-run crossing rate is the stationary flux 2 p0 p1 / (p0 + p1) between the sides; it is
 computed by power iteration with a two-block aggregation step (exact at its fixed point), which converges on the
 fast within-side time scale instead of the slow time scale of crossings.
 
 Units: rates in bits per fresh qubit; W in time steps; eps = 0.01 unless stated.  Numeric precision: NumPy
-float64 for the chains (binomial laws from scipy.stats.binom), mpmath with 50 digits for Theorem 1(iii).
+float64 for the chains (binomial laws from scipy.stats.binom), mpmath with 50 digits for Theorem S7.
+The theorem numbers refer to the manuscript of 21 December 2026.  The "ceiling" computed here is the one-step upper bound
+of the version of 12 December 2026; it is valid but weaker than Theorem S4, which exact_rate.py evaluates.
 No randomness is used.
 """
 import argparse
@@ -61,7 +63,7 @@ EPS = 0.01
 
 # ============================================================================== rates (bits per fresh qubit)
 def copies_rate(q):
-    """Repaired copies, Theorem 1(ii): alpha_q / ln 2 = (1/2) log2 1/(1-q^2)."""
+    """Repaired copies, Supplemental Sec. VI: alpha_q / ln 2 = (1/2) log2 1/(1-q^2)."""
     return 0.5 * math.log2(1.0 / (1.0 - q * q))
 
 
@@ -77,18 +79,18 @@ def lam(x, tol=1e-18):
 
 
 def lower_rate(q):
-    """Collective memory, Theorem 1(iii): Lambda(q^2) bits per fresh qubit, asymptotically."""
+    """Collective memory, Theorem S7: Lambda(q^2) bits per fresh qubit, asymptotically."""
     return lam(q * q)
 
 
 def upper_rate(q):
-    """Leading rate of the ceiling, Theorem 1(i): q^2 / (1-q^2)^2 bits per fresh qubit."""
+    """Leading rate of the one-step ceiling: q^2 / (1-q^2)^2 bits per fresh qubit."""
     return q * q / (1.0 - q * q) ** 2
 
 
-# ============================================================================== Theorem 1(i): the ceiling
+# ============================================================================== the one-step ceiling (12 December 2026)
 def log2_inv_delta(k, q):
-    """Optimized ceiling of Theorem 1(i): log2 1/delta = (1 + sqrt B)^2 / (1 - q^2)."""
+    """Optimized one-step ceiling: log2 1/delta = (1 + sqrt B)^2 / (1 - q^2)."""
     x = q * q
     s = 1.0 - x
     if k * x >= 2 * s:
@@ -106,16 +108,16 @@ def log2_inv_delta_general(k, q, s, eta):
 
 
 def upper_bound_log10W(k, q, eps=EPS):
-    """log10 of ceil(delta^-1 ln(1/eps)), the largest memory depth Theorem 1(i) allows."""
+    """log10 of ceil(delta^-1 ln(1/eps)), the largest memory depth the one-step ceiling allows."""
     L = log2_inv_delta(k, q)
     if L < 50:
         return math.log10(math.ceil(2.0 ** L * math.log(1 / eps)))
     return L * math.log10(2) + math.log10(math.log(1 / eps))
 
 
-# ============================================================================== Theorem 1(iii): the collective memory
+# ============================================================================== Theorem S7: the collective memory
 def theorem_bound(k, q, eps=EPS, dps=50):
-    """Theorem 1(iii): W_{q,k}(eps) >= ceil((1-eps) exp(kappa Lambda(q^2))) - 1 for k >= 4, kappa = x_k^2/2,
+    """Theorem S7: W_{q,k}(eps) >= ceil((1-eps) exp(kappa Lambda(q^2))) - 1 for k >= 4, kappa = x_k^2/2,
     with x_k solving PhiBar(x_k) = 2^-(k-2) (standard Gaussian tail).  Returns a dict with the exact integer W."""
     with mpm.workdps(dps):
         t = mpm.mpf(2) ** (-(k - 2))
@@ -137,14 +139,14 @@ def theorem_bound(k, q, eps=EPS, dps=50):
 
 
 def theorem_curve(q, kmin=4.0, kmax=16.0, step=0.05, eps=EPS):
-    """The bound of Theorem 1(iii) for real k (for plotting): log10[(1-eps) exp(kappa Lambda)]."""
+    """The bound of Theorem S7 for real k (for plotting): log10[(1-eps) exp(kappa Lambda)]."""
     L = lower_rate(q)
     ks = np.arange(kmin, kmax + 1e-9, step)
     xs = -ndtri(2.0 ** (-(ks - 2)))
     return ks, np.log10(1 - eps) + xs ** 2 / 2 * L / math.log(10)
 
 
-# ============================================================================== repaired copies (Theorem 1(ii))
+# ============================================================================== repaired copies (Supplemental Sec. VI)
 def copies_pr(r, q):
     """Per-step error of a majority of r copies: Pr[Bin(r, p) > r/2], p = (1-q)/2."""
     p = (1 - q) / 2
@@ -157,7 +159,7 @@ def copies_depth(r, q, eps=EPS):
 
 
 def copies_r(k):
-    """Copies used with k input qubits in the comparison of Table S1: the largest odd r <= k - 2."""
+    """Copies used with k input qubits in the comparison: the largest odd r <= k - 2."""
     r = k - 2
     return r if r % 2 == 1 else r - 1
 
@@ -265,7 +267,7 @@ def depth_from_rate(pN, eps=EPS):
 def compression_map(N, kp, tiebreak="lex"):
     """img[x] for every register string x (as an integer, bit i = register bit i): the string of rank
     floor(j / 2^k') on the side of x, where j is the rank of x.  tiebreak="lex": ties within a distance class in
-    increasing binary value on both sides (Table S1 of the revised draft); "mirror": side 1 ordered as the bit
+    increasing binary value on both sides (the convention of all stored data); "mirror": side 1 ordered as the bit
     complement of side 0, so that the dynamics commutes with the global flip."""
     S = 1 << N
     h = (N - 1) // 2
@@ -362,7 +364,7 @@ def compute(log=print):
     D = dict(meta=dict(script="paper/prl-source/sim/collective_memory.py", command="python3 collective_memory.py",
                        eps=EPS, tiebreak="lex", numpy=np.__version__, scipy=scipy.__version__,
                        mpmath=mpm.__version__, python=sys.version.split()[0],
-                       precision="float64 chains (direct convolution, no FFT); mpmath 50 digits for Thm. 1(iii)",
+                       precision="float64 chains (direct convolution, no FFT); mpmath 50 digits for Theorem S7",
                        randomness="none"))
     # (a) rates
     D["rates"] = [dict(q=q, copies=copies_rate(q), lower=lower_rate(q), upper=upper_rate(q),
@@ -392,7 +394,7 @@ def compute(log=print):
             for N in VAL_N:
                 D["validation"].append(validation_row(q, k, N, bounds.get((k, N)) if q == 0.9 else None))
         log(f"  validation q={q} done ({time.time() - t_start:.0f} s)")
-    # (e) Theorem 1(iii), Theorem 1(i) and repaired copies versus k
+    # (e) Theorem S7, the one-step ceiling and repaired copies versus k
     D["theorem"] = {str(q): [theorem_bound(k, q) for k in range(4, 32)] for q in (0.9, 0.5)}
     D["theorem_curve"] = {}
     for q in (0.9, 0.5):
@@ -464,10 +466,10 @@ def report(D, Q):
     for k in range(4, 14):
         print(f"  k={k:2d}: " + "  ".join(f"N={N}:{f9[(k, N)]['pN']:.4g}" for N in (7, 11, 17, 101, 801, 6401))
               + f"  | W(6401) >= {f9[(k, 6401)]['W']:.4g}")
-    print("\nTheorem 1(iii), q=0.9 (k, x_k, kappa, kappa/ln2, W):")
+    print("\nTheorem S7, q=0.9 (k, x_k, kappa, kappa/ln2, W):")
     for t in D["theorem"]["0.9"][:10]:
         print(f"  k={t['k']:2d}  x_k={t['x_k']:.4f}  kappa={t['kappa']:.4f}  kappa/ln2={t['kappa_bits']:.3f}  W>={t['W']:.4g}")
-    print("Theorem 1(iii), q=0.5 (k, W):", [(t["k"], t["W"]) for t in D["theorem"]["0.5"][:12]])
+    print("Theorem S7, q=0.5 (k, W):", [(t["k"], t["W"]) for t in D["theorem"]["0.5"][:12]])
     print("\nValidation (q, k, N, true rate, bound p_N, bound/true, copies r, copies p_r, iterations):")
     for v in D["validation"]:
         print(f"  {v['q']}  {v['k']}  {v['N']:2d}  {v['true_rate']:.4e}  {v['bound']:.4e}  {v['ratio']:6.2f}  "
@@ -500,10 +502,12 @@ def check():
                   f"true rate (q={v['q']}, k={v['k']}, N={v['N']})")
     for t in D["theorem"]["0.9"][:10]:
         if theorem_bound(t["k"], 0.9)["W"] != t["W"]:
-            fails.append(f"Theorem 1(iii) k={t['k']}")
+            fails.append(f"Theorem S7 k={t['k']}")
     Q = quoted(D)
     assert Q["W_k5_N17"] == 1476, Q["W_k5_N17"]
-    assert abs(Q["W_k13_N6401"] / 2.86e30 - 1) < 0.01, Q["W_k13_N6401"]
+    assert 2.8e30 <= Q["W_k13_N6401"] < 2.9e30, Q["W_k13_N6401"]
+    # "At eps = 0.98, where the bit can still be read with 1% error": W >= ceil((1 - eps)/(2 p_N)) - 1
+    assert math.ceil(0.02 / (2 * Q["pN_k5_N17"])) - 1 == 29 and 5.7e28 <= 0.02 / (2 * Q["pN_k13_N6401"]) < 5.8e28
     assert Q["theorem_W_k5"] == 949, Q["theorem_W_k5"]
     assert all(v["true_rate"] <= v["bound"] * (1 + 1e-9) for v in D["validation"]), "true rate above bound"
     assert all(r["converged"] and r["monotone"] for r in D["finite_q09"]), "chain did not converge"
@@ -512,7 +516,7 @@ def check():
     assert (round(fr["801"], 3), round(fr["1601"], 3), round(fr["3201"], 3)) == (0.897, 0.948, 0.981), fr
     assert abs(Q["slope_6401"]["0.9"] - 10.05) < 0.01, Q["slope_6401"]
     assert round(Q["copies_W_k5"]) == 308 and abs(Q["copies_W_k13"] / 3.9e5 - 1) < 0.01, Q
-    # the finite-register memories never exceed the ceiling of Theorem 1(i)
+    # the finite-register memories never exceed the one-step ceiling (nor Theorem S4, see exact_rate.py)
     for r in D["finite_q09"] + sum(D["finite_6401"].values(), []):
         assert math.log10(r["W"]) <= upper_bound_log10W(r["k"], r["q"]), r
     if fails:

@@ -1,62 +1,158 @@
-"""Independent check of the improved contraction constants (all logs base 2 unless noted)."""
+"""Deterministic checks of the closed formulas and constants in the proofs of the current manuscript.
+
+Run from paper/prl-source/checks:  python3 verify_constants.py        (a few seconds)
+scripts/reproduce_paper.py runs this file with runpy and asserts on the dict d["worst"].  The operator inequalities
+are tested on random instances by verify_inequalities.py, the bounds and quoted numbers by ../sim/exact_rate.py --check,
+the finite registers by ../sim/collective_memory.py --check, and the constants of Theorem 2 by ../sim/noisy_gates.py
+--check.  Precision: float64, mpmath with 30 digits for Gaussian tails.  No randomness.  These are numerical checks of
+stated steps on grids, not proofs.
+
+Entries of "worst" (">= 0" and "<= 0" up to rounding, "~ 0" relative error):
+  closed_form   >= 0  Eq. (S8) minus the exponent of Eq. (S7) at the eta and m chosen in the proof
+  minimized     >= 0  Eq. (S8) minus the exponent minimized over eta and m
+  mono_law      >= 0  Lemma S8: distribution function of the new distance does not increase with a, by enumeration
+  mono_cross    >= 0  Lemma S8: the crossing probability does not decrease with a
+  mono_identity ~ 0   Lemma S8: displayed identity
+  compression   >= 0  Lemma S10: T(y)^2 - y^2 - 2 kappa_k
+  concavity     <= 0  Lemma S10: second differences of u -> -ln PhiBar(sqrt u)
+  descent       ~ 0   Lemma S11: A_j q^2/(1 + 2 A_j s^2) = A_{j+1}
+  gauss         ~ 0   Lemma S11: E exp[-A (q z + s g)^2]
+  weak_noise    ~ 0   Lambda(e^{-t}) = [ln(1/t) + gamma]/t + 1/4 + O(t): largest |remainder|/t
+  shift_series  ~ 0   Eq. (S15): entropies versus series
+  shift_ratio   >= 0  Sec. V: increments of the ratio to the cap on a grid of q
+  gate_sum      >= 0  Prop. S14: integral bound minus the sum
+  gate_integral ~ 0   Prop. S14: value of the integral
+"""
+import math
+import sys
+from pathlib import Path
+
+import mpmath as mpm
 import numpy as np
-from mpmath import mp, mpf, log, power
-mp.dps = 40
+from scipy.integrate import quad
+from scipy.stats import binom
 
-def consts(q, b):
-    q = mpf(q); b = mpf(b)
-    theta = 2*q**2/(1+q**2); bth = 1-theta
-    a = 2*q/(1-q); cq = power(2, -1/(1-q))
-    log2C = b*theta/2
-    log2Pstar = log2C/bth                      # P* = C^{1/bartheta}
-    # improved weight R = 2 P*
-    log2R = 1 + log2Pstar
-    # delta = c_q (2 * 2^{b/2} R)^{-a}
-    log2_delta_inv = 1/(1-q) + a*(1 + b/2 + log2R)
-    beta = q*(1+q**2)/((1-q)*(1-q**2))
-    closed = beta*b + (1+4*q)/(1-q)
-    # original paper: R = (2C)^{1/bartheta}, delta = c_q (4 2^{b/2} R)^{-a}
-    log2R_old = (1 + log2C)/bth
-    log2_delta_inv_old = 1/(1-q) + a*(2 + b/2 + log2R_old)
-    closed_old = beta*(b+2) + (1+4*q)/(1-q)
-    return dict(theta=theta, bth=bth, a=a, cq=cq, log2C=log2C, log2Pstar=log2Pstar, log2R=log2R,
-                d_inv=log2_delta_inv, closed=closed, d_inv_old=log2_delta_inv_old, closed_old=closed_old, beta=beta)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim"))
+import exact_rate as er  # noqa: E402
 
-worst = dict(closed=0, old=0, two_norm=1e9, mono=-1e9, simp4=1e9, simp1=1e9)
-for q in np.concatenate([np.linspace(1e-4, 0.999, 4000), [0.5, 0.8, 0.9, 0.95, 0.99, 0.999]]):
-    for b in [0, 1, 2, 3, 4, 5, 8, 17, 50]:
-        c = consts(q, b)
-        worst["closed"] = max(worst["closed"], abs(c["d_inv"] - c["closed"]))
-        worst["old"] = max(worst["old"], abs(c["d_inv_old"] - c["closed_old"]))
-        delta = power(2, -c["d_inv"])
-        # 2-norm part: C R^theta / R = 2^{-bartheta}; need 2^{-bartheta} <= 1 - delta
-        two_part = power(2, c["log2C"] + c["theta"]*c["log2R"] - c["log2R"])
-        assert abs(two_part - power(2, -c["bth"])) < mpf(10)**-30
-        worst["two_norm"] = min(worst["two_norm"], float((1 - delta) - two_part))
-        # monotonicity of x - delta x^{a+1} on [0,1]: (a+1) delta <= 1
-        worst["mono"] = max(worst["mono"], float((c["a"]+1)*delta))
-        if b >= 4:
-            worst["simp4"] = min(worst["simp4"], float(b/(1-mpf(q))**2 - c["d_inv"]))
-        if b >= 1:
-            worst["simp1"] = min(worst["simp1"], float((b+1)/(1-mpf(q))**2 - c["d_inv"]))
-print("max |direct - closed form| (new):", float(worst["closed"]))
-print("max |direct - closed form| (old):", float(worst["old"]))
-print("min (1-delta) - 2^{-bartheta}  (must be >= 0):", worst["two_norm"])
-print("max (a+1) delta  (must be <= 1):", worst["mono"])
-print("min k/(1-q)^2 - log2 delta^-1 for k>=4 (>=0):", worst["simp4"])
-print("min (k+1)/(1-q)^2 - log2 delta^-1 for k>=1 (>=0):", worst["simp1"])
-# counterexamples near the thresholds
-for q in [0.74, 0.8, 0.9, 0.99]:
-    c3 = consts(q, 3); c0 = consts(q, 0)
-    print(f"q={q}: k=3 simple k/(1-q)^2 margin = {float(3/(1-mpf(q))**2 - c3['d_inv']):.3f} | k=0 (k+1) margin = {float(1/(1-mpf(q))**2 - c0['d_inv']):.3f}")
-# the two elementary inequalities used in the proof
-qs = np.linspace(1e-6, 0.999999, 200001)
-g1 = (1+qs)/(1-qs) * 2.0**(-5*qs/(1-qs))
-g2 = (1-qs**2)/(1+qs**2) - 2.0**(-5*qs/(1-qs))
-g3 = 1 - 2.0**(-(1-qs**2)/(1+qs**2)) - (1-qs**2)/(2*(1+qs**2))
-print("max (1+q)/(1-q) 2^{-5q/(1-q)} (<=1):", g1.max(), "| min bartheta - 2^{-5q/(1-q)} (>=0):", g2.min(), "| min 1-2^{-bartheta} - bartheta/2 (>=0):", g3.min())
-# values at q = 0.9
-c = consts(0.9, 1)
-print("q=0.9: theta=%.4f bartheta=%.4f a=%.1f beta=%.3f (1+4q)/(1-q)=%.1f log2P*/b=%.4f" % (c["theta"], c["bth"], c["a"], c["beta"], (1+4*0.9)/0.1, c["log2Pstar"]))
-for k in [2, 4, 5, 10, 17]:
-    n_ = consts(0.9, k); print(f"  k={k}: log2 delta^-1 new={float(n_['d_inv']):.1f} old={float(n_['d_inv_old']):.1f} simple={k*100}")
+worst, values = {}, {}
+
+
+def low(name, x):
+    worst[name] = min(worst.get(name, math.inf), float(x))
+
+
+def high(name, x):
+    worst[name] = max(worst.get(name, -math.inf), float(x))
+
+
+# ----------------------------------------------------------------------------------- Theorem S4: the closed form
+for q in (0.02, 0.1, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.99, 0.995):
+    r = q * q
+    S, L = er.rate_curvature(q), er.rate(q)
+    for b in (1, 1.5, 2, 3, 5, 8, 13, 30, 100, 1e3, 1e4, 1e6):
+        for eps in (0.9, 0.5, 0.01, 1e-6, 1e-12):
+            closed = b * L + 2 * math.sqrt(2 * S * b) + 2 / (1 - r) + 1 + math.log2(1 / eps) / b
+            eta = min((1 - r) / 2, (2 * S * b) ** -0.5)
+            m = math.ceil(math.log(4 * b / (1 - r) ** 2) / math.log(1 / r))
+            low("closed_form", closed - er.exponent(b, q, eps, m, eta))
+        low("minimized", b * L + 2 * math.sqrt(2 * S * b) + 2 / (1 - r) + 1 + math.log2(100) / b
+            + math.log2(max(m, 1) + 1) + math.log2(math.log(100)) + 1 - er.log2_ceiling(b, q)[0])
+
+# ----------------------------------------------------------------------------------- Lemma S8: monotone noise
+for N in (3, 5, 7, 11, 15, 21):
+    H = (N - 1) // 2
+    for q in (0.05, 0.5, 0.9, 0.99):
+        p = (1 - q) / 2
+        pmf = lambda a, n1, n2: np.convolve(binom.pmf(np.arange(n1 + 1), n1, 1 - p), binom.pmf(np.arange(n2 + 1), n2, p))
+        laws = [pmf(a, a, N - a) for a in range(H + 1)]                    # nu_a = Bin(a, 1-p) + Bin(N-a, p)
+        dist = [np.array([law[w] + law[N - w] for w in range(H + 1)]) for law in laws]
+        for a in range(H):
+            c0, c1 = np.cumsum(dist[a]), np.cumsum(dist[a + 1])
+            low("mono_law", (c0 - c1).min())                               # larger a: stochastically larger distance
+            low("mono_cross", laws[a + 1][H + 1:].sum() - laws[a][H + 1:].sum())
+            nu = pmf(a, a, N - 1 - a)
+            for m in range(1, H + 1):
+                lhs = c1[m - 1] - c0[m - 1]
+                high("mono_identity", abs(lhs - (1 - 2 * p) * (nu[N - m] - nu[m - 1])))
+
+# ----------------------------------------------------------------------------------- Lemmas S10 and S11
+mpm.mp.dps = 30
+
+
+def log_tail(z):
+    return mpm.log(mpm.erfc(z / mpm.sqrt(2)) / 2)
+
+
+for kp in (1, 2, 3, 5, 8, 13, 20):                                         # k = k' + 3
+    y0 = mpm.findroot(lambda z: log_tail(z) + (kp + 1) * mpm.log(2), mpm.sqrt(2 * kp * mpm.log(2)) + 0.3)
+    assert abs(float(y0 ** 2 / 2) / er.kappa(kp + 3) - 1) < 1e-10          # kappa_k = y_k^2/2, PhiBar(y_k) = 2^-(k-2)
+    for i in range(0, 97):
+        y = mpm.mpf(i) / 8
+        T = mpm.findroot(lambda z: log_tail(z) - log_tail(y) + kp * mpm.log(2), mpm.sqrt(y * y + 2 * kp * mpm.log(2)) + 0.3)
+        low("compression", T ** 2 - y ** 2 - y0 ** 2)
+g = [-log_tail(mpm.sqrt(mpm.mpf(i) / 20)) for i in range(0, 2001)]
+high("concavity", max(g[i + 1] - 2 * g[i] + g[i - 1] for i in range(1, 2000)))
+for q in np.linspace(0.05, 0.99, 48):
+    x, s2 = q * q, 1 - q * q
+    A = [x ** (j + 1) / (1 - x ** (j + 1)) / 2 for j in range(61)]
+    high("descent", max(abs(A[j] * x / (1 + 2 * A[j] * s2) / A[j + 1] - 1) for j in range(60)))
+    for z in (0.0, 1.0, 3.0):
+        a = A[0]
+        top = -2 * a * math.sqrt(s2) * q * z / (1 + 2 * a * s2)            # maximum of the integrand
+        num = quad(lambda t: math.exp(-a * (q * z + math.sqrt(s2) * t) ** 2 - t * t / 2) / math.sqrt(2 * math.pi),
+                   top - 12, top + 12, points=[top], epsabs=0, epsrel=1e-12)[0]
+        high("gauss", abs(num * math.sqrt(1 + 2 * a * s2) / math.exp(-a * x * z * z / (1 + 2 * a * s2)) - 1))
+values["kappa_asymptotics"] = {k: er.kappa(k) - ((k - 2) * math.log(2) - 0.5 * math.log(4 * math.pi * (k - 2) * math.log(2)))
+                               for k in (10, 100, 1000, 100000)}           # -> 0
+
+# ----------------------------------------------------------------------------------- weak noise and Sec. V
+for t in (0.3, 0.1, 0.03, 0.01, 1e-3):
+    high("weak_noise", abs(er.rate(math.exp(-t / 2)) - (math.log(1 / t) + np.euler_gamma) / t - 0.25) / t)
+qs = np.concatenate([[0.01, 0.05], np.linspace(0.1, 0.99, 90), [0.995, 0.999]])
+ratio = []
+for q in qs:
+    series, i = 0.0, 1
+    while True:
+        term = q ** (2 * i) / (1 - q ** (2 * i)) / (2 * i * (2 * i - 1))
+        series += term
+        if term < 1e-15 * series or i > 200000:
+            break
+        i += 1
+    high("shift_series", abs(series / math.log(2) / er.shift_register(q) - 1))
+    ratio.append(er.shift_register(q) * (1 - q * q) / (q * q))
+low("shift_ratio", np.diff(ratio).min())
+values["shift_ratio"] = dict(q=qs.tolist(), ratio=ratio, limits=[1 / (2 * math.log(2)), 2 - math.pi ** 2 / (12 * math.log(2))])
+
+# ----------------------------------------------------------------------------------- Proposition S14
+for nu in (0.1, 0.01, 1e-3, 1e-4, 1e-5):
+    B, t = 2 * math.log2(1 / nu), -2 * math.log1p(-nu)
+    j = np.arange(1, int(60 / t) + 1)
+    total = np.minimum(1 / np.expm1(j * t), B).sum()
+    exact = B * math.log(1 + 1 / B) + math.log(1 + B)
+    x0 = math.log(1 + 1 / B)
+    num = B * x0 + quad(lambda x: 1 / math.expm1(x), x0, 1, epsrel=1e-12)[0] + quad(lambda x: 1 / math.expm1(x), 1, 60, epsrel=1e-12)[0]
+    high("gate_integral", abs(num / exact - 1))
+    low("gate_sum", exact / t - total)
+    low("gate_sum", (1 + math.log(1 + B)) / (2 * nu) - exact / t)
+    eta, r = (1 - (1 - nu) ** 2) / 2, (1 - nu) ** 2
+    y = r ** j
+    low("gate_sum", (math.pi ** 2 / 6 / t + exact / t) - np.minimum(y / (1 - eta - y), B).sum())
+
+d = dict(worst=worst, values=values)
+SIGN = dict(closed_form=1, minimized=1, mono_law=1, mono_cross=1, compression=1, shift_ratio=1, gate_sum=1, concavity=-1)
+TOL = dict(mono_identity=1e-14, descent=1e-12, gauss=1e-10, weak_noise=0.02, shift_series=1e-9, gate_integral=1e-9)
+
+
+def passed():
+    return (all(s * worst[name] >= -1e-12 for name, s in SIGN.items()) and all(worst[name] <= tol for name, tol in TOL.items())
+            and set(SIGN) | set(TOL) == set(worst))
+
+
+if __name__ == "__main__":
+    for name, value in worst.items():
+        print(f"  {name:14s} {value: .3e}")
+    print("  ratio of the shift register to the cap: %.4f (q = 0.01) ... %.4f (q = 0.999); limits %.4f and %.4f"
+          % (ratio[0], ratio[-1], *values["shift_ratio"]["limits"]))
+    print("  kappa_k minus its asymptotic form:", {k: round(v, 5) for k, v in values["kappa_asymptotics"].items()})
+    assert passed(), "a stated step fails on the grid"

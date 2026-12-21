@@ -29,6 +29,19 @@ class PaperBuildTests(unittest.TestCase):
             self.assertEqual(runner.manifest["commands"][0]["status"], "failed")
             self.assertEqual(runner.manifest["commands"][0]["returncode"], 7)
 
+    def test_parallel_commands_finish_and_a_failure_is_raised(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            runner = target.Runner(output, {"commands": []})
+            ok = [sys.executable, "-c", "pass"]
+            bad = [sys.executable, "-c", "raise SystemExit(3)"]
+            tasks = [target.partial(runner.run, command, output) for command in (ok, bad, ok, ok)]
+            with self.assertRaisesRegex(RuntimeError, "exit 3"):
+                target.run_parallel(tasks, workers=2)
+            commands = runner.manifest["commands"]
+            self.assertEqual(sorted(c["status"] for c in commands), ["failed", "success", "success", "success"])
+            self.assertEqual(len({c["log"] for c in commands}), 4)
+
     def test_success_without_new_output_rejects_stale_pdf(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

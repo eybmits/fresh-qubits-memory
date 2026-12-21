@@ -10,11 +10,11 @@
 
 This repository contains the manuscript submitted to **Physical Review Letters on 19 October 2026**, its simulation code and datasets, figure sources, and reproducibility tools. The complete PDF has 25 pages: a six-page Letter and nineteen-page Supplemental Material.
 
-**Version 2, in preparation:** [`paper/prl-source/`](paper/prl-source/) now holds a revised version 2 of 12 December 2026, retitled *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems*. It shows that Θ(log T) fresh qubits per step are necessary, not merely sufficient, to remember T steps, adds a collective memory that runs algorithmic cooling against the noise, and brackets the memory gained per fresh qubit from both sides. It lives on the `v2` branch and has not been submitted; the `main` branch keeps version 1 unchanged, and the title of this repository and its citation metadata still describe version 1. See the [version-2 PDF](paper/memory_limits_prl_2026-12-12-v2.pdf) and the change notes [from version 1](docs/manuscript-2026-12-11-v2.md) and [of 12 December](docs/manuscript-2026-12-12-v2.md).
+**Version 2, in preparation:** [`paper/prl-source/`](paper/prl-source/) now holds version 2 as revised on 21 December 2026, retitled *Fresh Qubits Set the Memory Limit under Depolarizing Noise* (18 pages). It determines the exact rate at which fresh qubits buy memory, shows that memory stays exponential in their number when every gate is noisy, bounds the information that any system can hold about its past, and separates what size and fresh qubits contribute. It lives on the `v2` branch and has not been submitted; the `main` branch keeps version 1 unchanged, and the title of this repository and its citation metadata still describe version 1. See the [version-2 PDF](paper/memory_limits_prl_2026-12-21-v2.pdf) and its [change notes](docs/manuscript-2026-12-21-v2.md).
 
 ![Figure 4: an error-correcting reservoir uses fresh qubits to sustain memory; sampled standard reservoirs operate far below it.](docs/assets/memory-scaling.png)
 
-*Figure 4 from the manuscript, with q = 0.9 and ε = 0.01. The explicit construction uses fresh qubits for repair and gains exponential memory. Within the sampled Ising and Haar ensembles, increasing system size does not extend memory. More fresh qubits raise the attainable ceiling; they do not automatically improve every reservoir.*
+*Figure 4 of version 1, with q = 0.9 and ε = 0.01. The explicit construction uses fresh qubits for repair and gains exponential memory. Within the sampled Ising and Haar ensembles, increasing system size does not extend memory. More fresh qubits raise the attainable ceiling; they do not automatically improve every reservoir.*
 
 ## Quick start: current paper
 
@@ -41,7 +41,7 @@ Each command writes logs and a provenance manifest in its output directory. Choo
 With the [documented LaTeX tools](docs/reproduction.md#figures-and-manuscript) installed:
 
 ```bash
-# Regenerate all four main figures and seven supplement figures from saved data.
+# Regenerate all figures of the paper and its supplement from saved data.
 python scripts/reproduce_paper.py figures --output-dir results/local/paper-figures
 
 # Regenerate figures and compile a complete paper using those new figures.
@@ -68,7 +68,7 @@ The runner checks both parallel lanes and validates the expected configurations 
 | [paper/versions/](paper/versions/) | Frozen manuscript/source versions and provenance |
 | [docs/repository-history.md](docs/repository-history.md) | Earlier overview and detailed validation history |
 
-The upper and lower bounds establish the same exponential scaling class; their exponents differ. Finite simulations illustrate particular constructions and sampled reservoirs. The [manuscript verification](docs/manuscript-2026-10-19-submitted.md) and [reproduction-tool checks](docs/reproducibility-update-2026-10-19.md) identify the checks performed and their scope.
+In version 1, the upper and lower bounds establish the same exponential scaling class with different exponents; version 2 determines the exponent for ideal gates. Finite simulations illustrate particular constructions and sampled reservoirs. The [manuscript verification](docs/manuscript-2026-10-19-submitted.md) and [reproduction-tool checks](docs/reproducibility-update-2026-10-19.md) identify the checks performed and their scope.
 
 ## Citation and license
 

@@ -1,5 +1,7 @@
 # Manuscript version 2, shortened: 12 December 2026
 
+> **Superseded on 21 December 2026** by a revision with new results and 18 pages instead of 28: see [manuscript-2026-12-21-v2.md](manuscript-2026-12-21-v2.md). The status, theorem, figure and section numbers below refer to the revision of 12 December.
+
 **Title:** *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems*.
 
 **Status:** the current revision of version 2, on the `v2` branch, not submitted. It replaces the revision of 11 December 2026, which stays in the repository. The `main` branch keeps version 1, and the PRL submission and [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) still carry version 1. The changes from version 1, and the decisions needed before submission, are in [manuscript-2026-12-11-v2.md](manuscript-2026-12-11-v2.md).

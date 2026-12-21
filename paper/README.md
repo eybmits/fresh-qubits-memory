@@ -1,29 +1,31 @@
 # Manuscript versions and source
 
-## In preparation: version 2 of 12 December 2026 (not submitted)
+## In preparation: version 2, revised on 21 December 2026 (not submitted)
 
-**Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien. Version 1 is titled *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*.
+**Fresh Qubits Set the Memory Limit under Depolarizing Noise**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien. Version 1 is titled *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*.
 
 On the `v2` branch, [`prl-source/`](prl-source/) holds version 2; the `main` branch keeps version 1 unchanged, and the tag `prl-submission-2026-10-19` marks the submitted state. Version 2 has not been submitted: the PRL submission and arXiv:2610.26228 below still carry version 1.
 
-The Letter keeps the model, structure and length of version 1 (6 pages, no End Matter) and is organized around four points:
+The paper has 18 pages, a 6-page Letter and 12 pages of Supplemental Material. Its results hold for depolarizing noise without feedback:
 
-- **A no-go with a matching construction.** With k fresh qubits per step, no system remembers longer than exp[O(k)] steps, whatever its size, unitary, gate set or encoding, and explicit reversible circuits reach exp[Ω(k)]. Θ(log T) fresh qubits per step are therefore necessary, not merely sufficient, to remember T steps.
-- **The proof idea.** Counting entropy cannot work, because a nearly completely mixed state can store a bit perfectly. A hybrid distance that weighs distinguishability against concentration lets hypercontractivity and reverse hypercontractivity work together.
-- **The collective memory**, Theorem 1(iii). It runs algorithmic cooling against the noise. At q = 0.9, each fresh qubit asymptotically doubles its memory 10.4 times, against 1.2 for repetition and at most 22.4 for any system. Its finite-register bounds are rigorous and checked against the full register dynamics.
-- **Reach.** The entropy-budget rule covers resets, amplitude damping and measurement-free error correction, and two counterexamples show that its assumptions are needed.
+- **How long: an exact rate** (Theorem 1). With k fresh qubits per step, one bit survives 2^(kΛ) steps to leading order in the exponent, and no longer, whatever the size, dynamics and encoding. Λ = Σ_j q^(2j)/(1−q^(2j)) is 10.4 at q = 0.9. Classical cooling with ideal global gates attains it.
+- **Noisy gates** (Theorem 2). With one layer of two-qubit gates per step and noise on every qubit, memory is still exponential in k/(1−q), and this exponent is optimal up to a constant and a doubly logarithmic factor.
+- **Size.** Too few qubits limit the memory as well: the exact rate needs at least about 3.1k retained qubits at q = 0.9. Far beyond that, only more fresh qubits help.
+- **How much.** The state holds at most kq²/(1−q²) bits about its entire past, and a shift register holds at least 72% of this.
 
-The new proofs, the information cap and the comparison of the rates are in the Supplemental Material.
+Files:
 
-- [Complete PDF, 28 pages](memory_limits_prl_2026-12-12-v2.pdf): Letter and Supplemental Material.
-- [Frozen source snapshot](versions/2026-12-12-v2/canonical-source.zip) and [provenance](versions/2026-12-12-v2/provenance.json).
-- Changes, verification and open items: [from version 1](../docs/manuscript-2026-12-11-v2.md), and [the shortening of 12 December](../docs/manuscript-2026-12-12-v2.md).
-- The earlier revision of 11 December, 31 pages, is kept: [PDF](memory_limits_prl_2026-12-11-v2.pdf), [snapshot and provenance](versions/2026-12-11-v2/).
+- [Complete PDF, 18 pages](memory_limits_prl_2026-12-21-v2.pdf): Letter and Supplemental Material.
+- [Frozen source snapshot](versions/2026-12-21-v2/canonical-source.zip) and [provenance](versions/2026-12-21-v2/provenance.json).
+- [Changes, answers to the two reviews, verification and open items](../docs/manuscript-2026-12-21-v2.md).
+- Earlier revisions of version 2 are kept:
+  - 12 December, 28 pages: [PDF](memory_limits_prl_2026-12-12-v2.pdf), [snapshot and provenance](versions/2026-12-12-v2/), [notes](../docs/manuscript-2026-12-12-v2.md);
+  - 11 December, 31 pages: [PDF](memory_limits_prl_2026-12-11-v2.pdf), [snapshot and provenance](versions/2026-12-11-v2/), [notes](../docs/manuscript-2026-12-11-v2.md).
 
 Before submission, the authors still need to:
 
-- review the new proofs, including the statement that the proof uses the noise only through the two inequalities;
-- state that review again in the Acknowledgments and Supplemental Sec. X, which since 14 December no longer claim it, and confirm the AI disclosure;
+- review the new proofs, which the paper does not claim they have done;
+- confirm the AI disclosure in the Acknowledgments;
 - decide on a PRL resubmission or revision and an arXiv replacement, including the change of title.
 
 ## Current version: PRL submission of 19 October 2026

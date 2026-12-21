@@ -57,3 +57,22 @@ if os.path.exists("validate_pairs.json"):
     gain = [v["W_extended"] - v["W"] for v in V]
     print(f"== validation: largest gain of the extended set of history pairs: {max(gain)} time steps "
           f"over {len(V)} realizations (gains: {sorted(set(gain))})")
+
+# ---------------------------------------------------------------------- statements of the Letter and Supplemental Sec. VIII
+mean = lambda L, **kw: m(get(L, **kw))
+idle = 1 + max(l for l in range(1000) if 0.9 ** (l + 1) > 0.01)                          # an idle qubit: 43 steps
+assert idle == 43 and max(max(e["W"]) for e in R + C + T) < idle, "a reservoir beats the idle qubit at q = 0.9"
+for e in N:
+    assert e["q"] == 1 or max(e["W"]) < np.log(100) / -np.log(e["q"]), "a reservoir beats the idle qubit at weak noise"
+isi = [mean(R, model="ising", n=n, k=1) for n in range(3, 10)]
+haar = [mean(R, model="haar", n=n, k=1) for n in range(3, 10)]
+assert 16 <= min(isi) and max(isi) < 18.5, isi                                           # "between 16 and 18 steps"
+assert round(haar[0]) == 9 and round(haar[-1]) == 4 and all(b <= a for a, b in zip(haar, haar[1:])), haar
+for model in ("ising", "haar"):                                                          # memory falls with k, input or not
+    w = [mean(R, model=model, n=8, k=k) for k in (1, 2, 3, 4)]
+    c = [w[0]] + [mean(C, model=model, n=8, k=k) for k in (2, 3, 4)]
+    assert all(b <= a for a, b in zip(w, w[1:])) and all(b <= a for a, b in zip(c, c[1:])) and w[-1] < w[0] and c[-1] < c[0]
+tau = {e["tau"]: m(e) for e in T}
+assert all(16 <= v <= 23 for t, v in tau.items() if t >= 1), tau                         # J dt from 1 to 30
+assert len(V) == 24 and max(gain) <= 1
+print("== all statements about standard reservoirs hold for the supplied data")

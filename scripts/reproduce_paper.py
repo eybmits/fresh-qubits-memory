@@ -15,7 +15,9 @@ never modified. Choose a new output directory for each run.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import partial
 import hashlib
 import importlib.metadata
 import importlib.util
@@ -27,15 +29,15 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "paper" / "prl-source"
-# Version 2 prints fig2-fig4.pdf as Figs. 1-3 and figS1, figS2, figS5, and figS7.pdf as Figs. S1-S4;
-# the file names are kept from the first version-2 draft.
-MAIN_FIGURES = ["fig2.pdf", "fig3.pdf", "fig4.pdf"]
-SUPPLEMENTAL_FIGURES = ["figS1.pdf", "figS2.pdf", "figS5.pdf", "figS7.pdf"]
+# Since the revision of 21 December 2026, file names and figure numbers agree.
+MAIN_FIGURES = ["fig1.pdf", "fig2.pdf", "fig3.pdf"]
+SUPPLEMENTAL_FIGURES = ["figS1.pdf", "figS2.pdf"]
 FIGURES = MAIN_FIGURES + SUPPLEMENTAL_FIGURES
 MAIN = "memory_limits_prl"
 
@@ -72,6 +74,7 @@ class Runner:
 
     def __init__(self, output, manifest):
         self.output, self.manifest = output, manifest
+        self.lock = threading.Lock()
         self.log_dir = output / "logs"
         self.log_dir.mkdir()
         self.env = dict(os.environ, MPLCONFIGDIR=str(output / "matplotlib-cache"),
@@ -88,11 +91,12 @@ class Runner:
         expected = [cwd / name for name in expected]
         for path in expected:
             path.unlink(missing_ok=True)
-        number = len(self.manifest["commands"]) + 1
-        log = self.log_dir / f"{number:02d}.log"
-        record = {"argv": list(command), "cwd": str(cwd.relative_to(self.output)),
-                  "log": str(log.relative_to(self.output)), "status": "running"}
-        self.manifest["commands"].append(record)
+        with self.lock:                          # commands may run at the same time, see run_parallel
+            number = len(self.manifest["commands"]) + 1
+            log = self.log_dir / f"{number:02d}.log"
+            record = {"argv": list(command), "cwd": str(cwd.relative_to(self.output)),
+                      "log": str(log.relative_to(self.output)), "status": "running"}
+            self.manifest["commands"].append(record)
         print(f"[{number}] {' '.join(command[:2])} ({record['cwd']})", flush=True)
         started = time.monotonic()
         try:
@@ -118,52 +122,22 @@ class Runner:
                 record["log_sha256"] = file_hash(log)
 
 
-WASHOUT_CHECK = """
-import json
-from math import ceil, log, sqrt
-import numpy as np
-from scipy.stats import binom
-q, eps = 0.9, 1e-2
-def distance(m, L):
-    a = (1 + q ** L) / 2
-    j = np.arange(m + 1)
-    return 0.5 * np.abs(binom.pmf(j, m, a) - binom.pmf(j, m, 1 - a)).sum()
-def washout(m):
-    L = 0
-    while distance(m, L) > eps:
-        L += 1
-    return L
-w = json.load(open("exact_numbers.json"))["washout_time"]
-for m, exact, bound in ((1, 44, 44), (1000, 75, 77), (31623, 91, 93)):
-    i = w["m"].index(m)
-    assert washout(m) == exact == w["t"][i], (m, exact)
-    assert ceil(log(sqrt(m) / eps) / -log(q)) == bound == w["upper"][i], (m, bound)
-"""
+def run_parallel(tasks, workers=4):
+    """Run independent tasks, each a chain of single-threaded commands, at the same time.
+
+    Waits for all of them and then raises the first failure."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(task) for task in tasks]
+    for future in futures:
+        future.result()
 
 
 def check_numbers(runner, source):
-    # Several supplied diagnostics print predicates. Check their computed values
-    # explicitly as well, so a false predicate cannot result in a green command.
-    diagnostics = [
-        ("checks", "verify_constants.py", '''
-w = d["worst"]
-assert w["closed"] < 1e-25 and w["old"] < 1e-25, w
-assert w["two_norm"] >= -1e-12 and w["mono"] <= 1 + 1e-12, w
-assert w["simp4"] >= -1e-12 and w["simp1"] >= -1e-12, w
-assert d["g1"].max() <= 1 + 1e-12
-assert d["g2"].min() >= -1e-12 and d["g3"].min() >= -1e-12
-'''),
-        ("checks", "verify_simple_proof.py", '''
-import numpy as np
-assert d["worst"] <= 1 + 1e-12
-q, s, a, cq, bth = (d[n] for n in ("q", "s", "a", "cq", "bth"))
-np.testing.assert_allclose(cq * 4.0 ** (-a), 2.0 ** (4 - 5 * s), atol=1e-14)
-assert np.all(a + 1 <= 2 * s + 1e-12)
-assert np.all(bth >= 1 - q - 1e-12)
-assert np.all(1 - 2.0 ** (-bth) >= bth / 2 - 1e-12)
-assert (2 * s * 2.0 ** (4 - 5 * s)).max() <= 1 + 1e-12
-'''),
-        ("sim", "test_sim.py", '''
+    checks, sim = source / "checks", source / "sim"
+    # The simulator diagnostic prints its results. Check the computed values explicitly as well, so that a wrong
+    # value cannot result in a green command. All other scripts assert their statements and exit nonzero otherwise.
+    simulator = '''import runpy
+d = runpy.run_path("test_sim.py")
 import numpy as np
 for r in (1, 3):
     U, n = d["rep_unitary"](r)
@@ -180,34 +154,23 @@ for r in (1, 3):
         X = d["step"](X, d["rep_input"]("blank", r), U, n, k, q)
 np.testing.assert_allclose(d["depolarize_all"](np.diag([1., 0.]), 1, .9),
                            np.diag([.95, .05]), atol=1e-14)
-'''),
+'''
+    commands = [
+        # collective memory: recomputes the quoted numbers and the validation rows with N <= 13
+        ([sys.executable, "collective_memory.py", "--check"], sim),
+        # the operator inequalities behind the upper bounds, on random instances
+        ([sys.executable, "verify_inequalities.py"], checks),
+        # closed formulas and constants in the proofs
+        ([sys.executable, "verify_constants.py"], checks),
+        # exact rate, explicit bounds, Table S1, size limit, information law, and all numbers quoted about them
+        ([sys.executable, "exact_rate.py", "--check"], sim),
+        # noisy gates: vote, corruption rule under injected faults, constants of Theorem 2, stored runs
+        ([sys.executable, "noisy_gates.py", "--check"], sim),
+        # simulator of the standard reservoirs, and the numbers quoted from its supplied data
+        ([sys.executable, "-c", simulator], sim),
+        ([sys.executable, "quoted_numbers.py"], sim),
     ]
-    # Constants of manuscript v2: optimized ceiling (Theorem 1(i)), proof conditions, compression and
-    # slow-descent steps of Theorem 1(iii), and the rates quoted in Supplemental Sec. III H.
-    diagnostics.append(("checks", "verify_rates.py", '''
-w, v = d["worst"], d["values"]
-assert w["opt_rel"] < 1e-6, w
-assert w["v1_excess"] <= 1e-12 and w["v1_identity"] < 1e-12 and w["general_identity"] < 1e-12, w
-assert w["simple4"] >= -1e-12 and w["asym_scaled"] < 10, w
-assert w["mono_log2"] <= 1e-12 and w["contraction"] >= -1e-12, w
-assert w["compression"] >= -1e-20 and w["concavity"] <= 1e-12, w
-assert w["descent"] < 1e-12 and w["lambda_sum"] < 1e-12, w
-assert w["lower_le_upper"] >= 0 and w["copies_le_lower"] >= 0, w
-t = {r["q"]: r for r in v["table"]}
-assert (round(t[0.9]["upper"], 1), round(t[0.9]["lower"], 1), round(t[0.9]["copies"], 2)) == (22.4, 10.4, 1.2), t
-assert round(t[0.9]["ratio"], 1) == 2.2 and round(v["info_cap_bits_k5"], 2) == 23.19, v
-assert [round(v["half_lives_1pct"][r]) for r in (1, 3, 5)] == [34, 1163, 35183], v
-'''))
-    for directory, script, assertions in diagnostics:
-        code = f"import runpy\nd = runpy.run_path({script!r})\n" + assertions
-        runner.run([sys.executable, "-c", code], source / directory)
-    runner.run([sys.executable, "quoted_numbers.py"], source / "sim")
-    # Exact washout times quoted in Supplemental Sec. IV (q = 0.9, eps = 0.01): recomputed from the two
-    # binomial distributions and compared with exact_numbers.json and with the upper bound of that section.
-    runner.run([sys.executable, "-c", WASHOUT_CHECK], source / "sim")
-    # Collective memory (Theorem 1(iii)): recomputes the quoted numbers and the validation rows with N <= 13,
-    # compares them with collective_memory.json, and asserts the statements of the text (exits nonzero otherwise).
-    runner.run([sys.executable, "collective_memory.py", "--check"], source / "sim")
+    run_parallel([partial(runner.run, command, cwd) for command, cwd in commands])
 
 
 def make_figures(runner, source):
@@ -222,10 +185,17 @@ def make_figures(runner, source):
         (source / name).unlink(missing_ok=True)
         (figures / name).unlink(missing_ok=True)
     latex = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape"]
-    for number, panel in ((2, "fig2a"), (3, "fig3a"), (4, "fig4bc")):
+
+    def tikz_figure(number, panel):                          # one matplotlib panel, the others drawn in TikZ
         runner.run([sys.executable, f"{panel}.py"], figures, [f"{panel}.pdf"])
         runner.run([*latex, f"fig{number}.tex"], figures, [f"fig{number}.pdf"])
-    runner.run([sys.executable, "figS.py"], figures, SUPPLEMENTAL_FIGURES)
+
+    run_parallel([
+        partial(tikz_figure, 1, "fig1a"),
+        partial(runner.run, [sys.executable, "fig2.py"], figures, ["fig2.pdf"]),
+        partial(tikz_figure, 3, "fig3c"),
+        partial(runner.run, [sys.executable, "figS.py"], figures, SUPPLEMENTAL_FIGURES),
+    ])
     copied = {}
     for name in FIGURES:
         produced = figures / name
@@ -274,7 +244,7 @@ def prerequisites(mode):
             raise ValueError(f"Missing TeX tool {tool}; install a full TeX Live or MacTeX distribution.")
     versions = {name: importlib.metadata.version(name) for name in modules}
     # https://github.com/matplotlib/matplotlib/issues/31925: silent loss of
-    # minus signs in usetex PDF output. It affects the Fig. 3 exponent here.
+    # minus signs in usetex PDF output. It affects the exponents on the axes here.
     if versions.get("matplotlib", "").split("+")[0] == "3.11.0":
         raise ValueError("Matplotlib 3.11.0 drops minus signs in TeX PDF output; "
                          "install .[paper] to select a compatible version (3.11.1 or newer, or 3.10.x).")
@@ -291,8 +261,9 @@ def main(argv=None):
                 "python": sys.version, "platform": platform.platform(),
                 "wrapper_sha256": file_hash(Path(__file__)),
                 "scope": "Bounded diagnostics or figure regeneration from supplied data; no full campaign.",
-                "diagnostic_random_seed": 1 if args.mode == "check" else None,
-                "numeric_precision": ("mpmath 40 decimal digits; NumPy float64/complex128"
+                "diagnostic_random_seed": ("fixed seeds stored in the scripts and data files"
+                                           if args.mode == "check" else None),
+                "numeric_precision": ("mpmath 30 to 50 decimal digits; NumPy float64/complex128"
                                       if args.mode == "check" else "Supplied data; NumPy float64")}
     output = args.output_dir.resolve()
     try:

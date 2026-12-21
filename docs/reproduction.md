@@ -1,6 +1,6 @@
 # Reproducing the current paper
 
-This guide targets the manuscript in `paper/prl-source/`: on the `v2` branch, version 2, **Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems** (11 December 2026, not submitted); on `main`, version 1, **The Fundamental Memory Ceiling of Noisy Quantum Reservoirs**, submitted to PRL on 19 October 2026. Start from the repository root. The submitted manuscript and archived packages are preserved; reproduction commands work in separate output directories.
+This guide targets the manuscript in `paper/prl-source/`: on the `v2` branch, version 2, **Fresh Qubits Set the Memory Limit under Depolarizing Noise** (21 December 2026, not submitted); on `main`, version 1, **The Fundamental Memory Ceiling of Noisy Quantum Reservoirs**, submitted to PRL on 19 October 2026. Start from the repository root. The submitted manuscript and archived packages are preserved; reproduction commands work in separate output directories.
 
 ## Installation
 
@@ -20,7 +20,7 @@ The `paper` extra installs NumPy, SciPy, Matplotlib, and mpmath. Matplotlib 3.11
 python scripts/reproduce_paper.py check --output-dir results/local/paper-check
 ```
 
-This runs the current numerical/proof diagnostics, small simulator checks, and quoted-number extraction in an isolated source copy. Inspect `results/local/paper-check/manifest.json` and the command logs. Quoted-number extraction reads the supplied datasets; it does not rerun their campaign.
+This runs seven independent checks, four at a time, in an isolated source copy (about ten seconds): the operator inequalities behind the upper bounds on random instances, the constants of the proofs, the exact rate and all numbers quoted about it, the collective memory, the noisy-gate memory with injected faults, the reservoir simulator, and the statements about standard reservoirs. They test stated steps of the proofs; they are not proofs. Inspect `results/local/paper-check/manifest.json` and the command logs. Quoted-number extraction reads the supplied datasets; it does not rerun their campaign.
 
 For a small actual simulation:
 
@@ -39,18 +39,30 @@ python scripts/reproduce_paper.py figures --output-dir results/local/paper-figur
 python scripts/reproduce_paper.py build --output-dir results/local/paper-build
 ```
 
-- `figures` regenerates the three main figures and four supplemental figures of version 2 from the supplied data.
-- `build` regenerates all seven figures, copies them into the staged manuscript directory, and compiles the paper there.
-- Figure outputs: `<output>/source/figures/fig2.pdf` through `fig4.pdf`, printed as Figs. 1–3, plus `figS1.pdf`, `figS2.pdf`, `figS5.pdf` and `figS7.pdf`, printed as Figs. S1–S4.
+- `figures` regenerates the three main figures and two supplemental figures of version 2 from the supplied data.
+- `build` regenerates all five figures, copies them into the staged manuscript directory, and compiles the paper there.
+- Figure outputs: `<output>/source/figures/fig1.pdf` through `fig3.pdf`, plus `figS1.pdf` and `figS2.pdf`. File names and figure numbers agree.
 - Complete rebuilt paper: `<output>/source/memory_limits_prl.pdf`.
 - Provenance and commands: `<output>/manifest.json`.
 
-The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-12-v2.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
+The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-21-v2.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
 
-The README image is a rendering of the preserved `paper/prl-source/fig4.pdf`, produced with:
+The README image is a rendering of Fig. 4 of version 1, which the submitted snapshot preserves:
 
 ```bash
-pdftoppm -singlefile -scale-to 1800 -png paper/prl-source/fig4.pdf docs/assets/memory-scaling
+unzip -j -d work/version-1 paper/versions/2026-10-19-submitted/canonical-source.zip fig4.pdf
+pdftoppm -singlefile -scale-to 1800 -png work/version-1/fig4.pdf docs/assets/memory-scaling
+```
+
+## Data of the memories
+
+The checks above recompute small cases and compare them with the supplied data. To regenerate all data of the collective memory and of the noisy-gate memory, run these scripts in a copy of `paper/prl-source/`, because they overwrite the JSON files next to them:
+
+```bash
+cd paper/prl-source/sim
+python exact_rate.py           # about a second
+python noisy_gates.py          # two to three minutes on eight cores
+python collective_memory.py    # a few minutes
 ```
 
 ## Full simulation campaign

@@ -1,0 +1,47 @@
+{
+ "edition": "2026-12-21-v2",
+ "title": "Fresh Qubits Set the Memory Limit under Depolarizing Noise",
+ "previous_title": "Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems (revisions of 2026-12-11 and 2026-12-12); The Fundamental Memory Ceiling of Noisy Quantum Reservoirs (version 1; still the title on arXiv, at PRL, in CITATION.cff and of the repository)",
+ "status": "Working-tree revision on branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "13d9a4507259b29a0e23c5a598910e5831e6f4f0",
+ "previous_edition": "paper/versions/2026-12-12-v2",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "3474a34a48e81f5d719436fa73f000241d60eb123c5edb29eea5ecc5a695a243",
+ "bibliography_sha256": "0a10bda61bb4b8057a2704c6406c673030e05bdc25813a69857140617559e0cf",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-21-v2.pdf",
+ "complete_pdf_sha256": "00db16a068676f1f1897ee3fda15fe3bbeb0554b3782d07351c0a9151fa0eb41",
+ "canonical_source_snapshot": "paper/versions/2026-12-21-v2/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "f809526648000893b1c7279e7b3968c01ec5f6bbfe899b1abb1afa9ebfd8b71a",
+ "canonical_source_snapshot_files": 51,
+ "pages": {
+  "letter_with_references": 6,
+  "end_matter": 0,
+  "supplement": 12,
+  "combined": 18
+ },
+ "local_word_equivalent_estimate": 3628,
+ "length_breakdown": {
+  "typeset_words": 2830,
+  "display_rows": 7,
+  "display_words": 112,
+  "figure_words": 686,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 596,
+ "scope": "Revision of version 2 of 2026-12-12 with new results, 18 instead of 28 pages. Origin: two author-supplied reviews (one of version 1 on arXiv, one listing five required changes) and the request to fix every point, add the suggested improvements, and cut version 2 to at most 18 pages. New results: the exact rate of the longest memory, Lambda(q^2) = sum_j q^(2j)/(1-q^(2j)) doublings per fresh qubit at large k (Theorem 1; upper bound by Proposition S3 and Theorem S4, lower bound by the collective memory of the earlier revision, now Theorem S7); a memory exponential in k/(1-q) in which every gate is noisy (Theorem 2) with an upper bound that matches up to a constant and a doubly logarithmic factor (Proposition S14), and a logarithmic limit for 1-q > 1/2 (Sec. IV); the size limit (Eq. 5, Proposition S6); the information law kq^2/(1-q^2) with a shift register that holds 72 to 81 percent of it, and a memory capacity linear in k (Eq. 6, Sec. V); an explicit counterexample to Theorem 3 of arXiv:2505.10080v3 (Sec. IX). Title and abstract narrowed to depolarizing noise without feedback. The s-norm proof of the old upper bound and the comparison of three rates are replaced; the anisotropic-noise construction, the washout figures, two tables and the proposed reset experiment are dropped. All of it remains in the revision of 2026-12-12.",
+ "code_data_figures": "New: fig1.pdf, figures/fig1.tex, figures/fig1a.py, figures/fig2.py, figures/fig3c.py, sim/exact_rate.py and .json, sim/noisy_gates.py and .json, checks/verify_inequalities.py, tests/test_exact_rate.py, tests/test_noisy_gates.py. Redrawn or rewritten: fig2.pdf, fig3.pdf, figS1.pdf, figS2.pdf, figures/fig3.tex, figures/figS.py, checks/verify_constants.py, README.txt. Updated: sim/collective_memory.py (statement numbers) and its regenerated JSON file (all numbers unchanged; only run times and one label differ), sim/quoted_numbers.py (asserts the statements about standard reservoirs), scripts/reproduce_paper.py. Removed: checks/verify_simple_proof.py, checks/verify_rates.py, fig4.pdf, figS5.pdf, figS7.pdf and the old figure sources. File names and printed figure numbers now agree. The data of the standard reservoirs are unchanged; their simulation campaign was not rerun.",
+ "verification": {
+  "unit_tests": "PYTHONPATH=src python -m unittest discover -s tests: 60 tests OK with NumPy, SciPy and mpmath (Python 3.13.2); OK, 17 skipped, without mpmath (Python 3.13.7); OK, 39 skipped, without third-party packages (Python 3.14.3)",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success on the final source (local manifest results/local/paper-check-v2l/manifest.json, commit 13d9a45 plus the uncommitted changes of this revision)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; all 5 figures regenerated from the supplied data, paper compiled, 18 pages; text layer identical to the final PDF (local manifest results/local/paper-build-v2l/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2 from a clean copy of the source files: no undefined references or citations, no overfull boxes; the Supplemental Material starts on page 7; memory_limits_prl.bbl reproduced byte for byte",
+  "section_references": "Every hard-coded Supplemental section number in the Letter (II, III, IV, V, VI, VII, VIII, IX) matches the labels in the .aux file",
+  "abstract": "Rewritten; within the limit of 600 characters",
+  "content_check": "Numbers quoted in the text are asserted by the --check options of sim/exact_rate.py, sim/noisy_gates.py and sim/collective_memory.py and by sim/quoted_numbers.py. The full simulation of the noisy-gate memory was run once for the final data (144 s on 8 cores).",
+  "ai_proof_review": "Two separate Claude sessions, given only a frozen draft and asked to break it, re-derived all statements of Supplemental Secs. I-III and V and of Secs. IV, VI, VII and IX. Neither found an error in Theorem 1, Theorem 2, Eqs. (5) and (6) or a numbered statement; the defects they found in the wording, attributions, one estimator and some side remarks were corrected. They read a draft without the strong-noise bound of Sec. IV, which was checked by a second derivation and on random instances only. This is no substitute for a review by the authors.",
+  "python_for_figures": "Python 3.13.7, matplotlib 3.10.6"
+ },
+ "ai_assistance": "Claude Opus 5.6 (Anthropic) derived the upper bound of Theorem 1, Theorem 2 and the other new statements, wrote the simulations, checks and figures, rewrote the manuscript, and updated the documentation; the literature search and the checks of references were also done by Claude. The Acknowledgments and Supplemental Sec. X disclose this. The wording is to be confirmed by the authors.",
+ "verification_limits": "The authors have not yet reviewed the new proofs, and the manuscript does not claim that they have. Numerical checks of proof steps are not proofs. The exact rate is a statement about large k and ideal global gates; the number of qubits that suffices to reach it is open. The novelty search was limited to arXiv, OpenAlex and web searches. The statement about Theorem 3 of arXiv:2505.10080v3 has not been discussed with its authors. No APS or arXiv submission was made."
+}
