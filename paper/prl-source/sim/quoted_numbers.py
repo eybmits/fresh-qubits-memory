@@ -100,10 +100,10 @@ for m_, t_ in list(zip(E["washout_time"]["m"], E["washout_time"]["t"]))[::6]:
     assert low <= t_ <= high, (m_, low, t_, high)
 
 
-def vote_error(n, q=0.9, g=0.3):
-    """Error p_f of the cooling reservoir (Sec. IX) from exact binomial tails, for the best cooling time t_c."""
+def vote_error(n, q=0.9, g=0.3, longest=60):
+    """Error p_f of the cooling reservoir (Sec. IX) from exact binomial tails, for the best cooling time t_c < longest."""
     p, qg, best = (1 - q) / 2, q * (1 - g), 1.0
-    for tc in range(1, 60):
+    for tc in range(1, longest):
         mu, r = p / (1 - qg) + qg ** tc * (1 - p / (1 - qg)), (n - 2) // (tc + 1)
         if mu < 0.5 and r >= 1:
             cut = int(np.ceil((p + qg / 2) * r - 1e-12))
@@ -112,6 +112,7 @@ def vote_error(n, q=0.9, g=0.3):
 
 
 assert all(vote_error(n) > 1e-6 for n in range(4, 1010)) and vote_error(1010) < 1e-6      # the smallest register
+assert vote_error(17500, 0.99, 0.01, 800) > 1e-6 > vote_error(18500, 0.99, 0.01, 800)      # 1% damping: about 18 000 qubits
 p15 = binom.sf(7, 15, 0.05)                                                              # 32 qubits, 17 of them input qubits
 assert 1.8e-7 <= p15 < 1.85e-7, p15
 print("== all statements about standard reservoirs, the washout, and the cooling reservoir hold")

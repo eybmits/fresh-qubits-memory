@@ -1,8 +1,8 @@
 """Supplemental figures S1-S6. Same style and palette as the main-text figures:
 red = upper bounds and noise, blue = the constructions and lower bounds, purple = input, greys = standard
 reservoirs and references.
-  S1  exact response of the error-correcting reservoir   S2  the collective memory (finite registers)
-  S3  washout of a redundant initial state               S4  entropy budget at work
+  S1  exact response of the error-correcting reservoir   S2  the algorithmic-cooling reservoir (finite registers)
+  S3  washout of a redundant initial state               S4  where the limit does not apply
   S5  simulations: forgetting curves and robustness      S6  standard reservoirs versus input qubits
 Reads the JSON files of ../sim; S2 reads ../sim/collective_memory.json."""
 import sys, json; sys.path.insert(0, ".")
@@ -75,15 +75,15 @@ legend(b, loc="lower right", handlelength=1.6, borderaxespad=0.4)
 save(fig, "figS1.pdf")
 print("half-lives q=0.9:", dict(zip(ks.tolist(), T)))
 
-# ============================================================== Fig. S2: the collective memory
+# ============================================================== Fig. S2: the algorithmic-cooling reservoir
 fig = figure(TEXTWIDTH, 2.05)
 a, b, c = even_row(fig, 3, left=0.50, right=0.06, gap=0.62)   # left: two-digit exponents in a
 # a: stationary laws of the signed polarization y = (N - 2 nu)/sqrt(N) of the worst-case chain, relative to the
-# stored bit, right after compression and right after noise (bins of width 0.25 in y; probability per unit y)
+# stored bit (negative: wrong majority), right after compression and right after noise (bins of width 0.25 in y; probability per unit y)
 dist = CM["distribution"]
 edges = np.arange(-4.5, 12.01, 0.25)
-for ykey, pkey, col, lab, z in (("y_compressed", "log10p_compressed", BLUE_DARK, "after compression", 4),
-                                ("y_noise", "log10p_noise", RED, "after noise", 3)):
+for ykey, pkey, col, lab, z in (("y_compressed", "log10p_compressed", BLUE_DARK, "compression", 4),
+                                ("y_noise", "log10p_noise", RED, "noise", 3)):
     yv, pv = np.array(dist[ykey]), 10 ** np.array(dist[pkey])
     h, _ = np.histogram(yv, bins=edges, weights=pv)
     dens = h / 0.25
@@ -97,13 +97,13 @@ a.annotate(r"mass $%s\times10^{%d}$" % (_m, int(_e)), xy=(-1.0, 3e-24), xytext=(
            arrowprops=dict(arrowstyle="-", lw=0.6, color=RED_DARK, shrinkA=1, shrinkB=1))
 a.set_yscale("log"); a.set_xlim(-4.5, 11); a.set_ylim(1e-26, 10)
 a.set_yticks([1e-24, 1e-16, 1e-8, 1]); a.minorticks_off()
-legend(a, loc="center right", bbox_to_anchor=(1.0, 0.33), handlelength=1.2, borderaxespad=0.4)
+legend(a, loc="center right", bbox_to_anchor=(1.0, 0.36), handlelength=1.2, borderaxespad=0.4, title="after")
 xlabel(a, "Polarization", "y")
 ylabel(a, "Probability density")
 a.yaxis.labelpad = 1.5                       # two-digit exponents: keep the label inside the figure
-panel(a, "a", "Polarization", r"$N=6401$, $k=8$")
-# b: the crossing rate p_N of the worst-case chain versus N at q = 0.9 falls and saturates
-ks8 = [5, 6, 8, 10, 13]
+panel(a, "a", "Polarization", r"$N=6401$, $k=5$")
+# b: the bound p_N on the probability of a wrong majority versus N at q = 0.9 falls and saturates
+ks8 = [2, 3, 5, 7, 10]
 ramp8 = dict(zip(ks8, blues(len(ks8))))
 for k in ks8:
     rows = sorted((r for r in CM["finite_q09"] if r["k"] == k), key=lambda r: r["N"])
@@ -114,16 +114,16 @@ label(b, 9.5e3, 3e-3, r"$k$", ha="left", va="center")
 b.set_xscale("log"); b.set_yscale("log"); b.set_xlim(5, 2.2e4); b.set_ylim(1e-33, 1e-1)
 b.set_xticks([10, 1e2, 1e3, 1e4]); b.set_yticks([1e-30, 1e-20, 1e-10]); b.minorticks_off()
 xlabel(b, "Register size", "N")
-ylabel(b, "Crossing rate", "p_N")
+ylabel(b, "Error bound", "p_N")
 panel(b, "b", "Saturation", r"$q=0.9$")
 # c: validation of the worst-case chain against the true dynamics of all 2^N register strings (N <= 17)
 val = CM["validation"]
 c.plot([1e-7, 1], [1e-7, 1], color=INK, lw=0.8, ls=(0, (3, 2)), zorder=1)
 c.fill_between([1e-7, 1], [1e-7, 1], [1, 1], color=RED_FILL, lw=0, zorder=0)
-label(c, 1.7e-6, 0.4, "no rate above\nthe bound", color=RED_DARK, ha="left", va="top", linespacing=1.1)
+label(c, 1.7e-6, 0.4, "no error above\nthe bound", color=RED_DARK, ha="left", va="top", linespacing=1.1)
 for qv, col in zip((0.5, 0.7, 0.9), blues(3)):
     pts = [v for v in val if v["q"] == qv]
-    c.plot([v["bound"] for v in pts], [v["true_rate"] for v in pts], "o", ms=3.6, color=col, mec=darker(col, 0.6),
+    c.plot([v["bound"] for v in pts], [v["true_error"] for v in pts], "o", ms=3.6, color=col, mec=darker(col, 0.6),
            mew=0.6, zorder=3, label=r"$%s$" % qv)
 c.set_xscale("log"); c.set_yscale("log"); c.set_xlim(1e-6, 1); c.set_ylim(1e-6, 1)
 c.set_xticks([1e-6, 1e-4, 1e-2, 1]); c.set_yticks([1e-6, 1e-4, 1e-2, 1]); c.minorticks_off()
@@ -131,14 +131,14 @@ c.set_xticklabels([r"$10^{-6}$", r"$10^{-4}$", r"$10^{-2}$", r"$1$"])
 c.set_yticklabels([r"$10^{-6}$", r"$10^{-4}$", r"$10^{-2}$", r"$1$"])
 legend(c, loc="lower right", title=r"$q$", handlelength=1.0, borderaxespad=0.4)
 xlabel(c, "Bound", "p_N")
-ylabel(c, "True rate")
-panel(c, "c", "Validation", r"$N\le17$, $k\le6$")
+ylabel(c, "True probability")
+panel(c, "c", "Validation", r"$N\le17$, $k\le3$")
 fig.draw_without_rendering()
 for ax_ in (a, b, c):
     assert ax_.yaxis.label.get_window_extent().x0 >= 0, "y label outside the figure"
 save(fig, "figS2.pdf")
-print("Fig. S2: max bound/true =", max(v["bound"] / v["true_rate"] for v in val),
-      "min =", min(v["bound"] / v["true_rate"] for v in val))
+print("Fig. S2: max bound/true =", max(v["bound"] / v["true_error"] for v in val),
+      "min =", min(v["bound"] / v["true_error"] for v in val))
 
 # ============================================================== Fig. S3: washout of a redundant initial state
 fig = figure(TEXTWIDTH, 2.05)
@@ -167,7 +167,7 @@ ylabel(b, "Washout time")
 panel(b, "b", r"Washout grows as $\log m$", r"$\varepsilon=0.01$")
 save(fig, "figS3.pdf")
 
-# ============================================================== Fig. S4: entropy budget
+# ============================================================== Fig. S4: amplitude damping, and noise outside the model
 fig = figure(TEXTWIDTH, 2.05)
 a, b = even_row(fig, 2, left=0.47, right=0.06, gap=0.66)
 for g, col in zip(["0.1", "0.3", "0.5"], blues(3)):
@@ -181,21 +181,21 @@ a.set_yticks([1, 1e3, 1e6, 1e9])
 legend(a, loc="upper left", title=r"$k=2$, damping $\gamma$", handlelength=1.4, borderaxespad=0.4)
 xlabel(a, "Reservoir size", "n")
 ylabel(a, "Memory depth", r"W\,\geq")
-panel(a, "a", "Cooling noise adds memory", r"$q=0.9$")
+panel(a, "a", "Amplitude damping adds memory", r"$q=0.9$")
 t = np.arange(0, 21)
 qv = 0.9
 b.plot(t, np.ones_like(t, dtype=float), "s", ms=4.0, color=BLUE_DARK, mec=darker(BLUE_DARK, 0.6), mew=0.6,
        label=r"pure dephasing", zorder=4)
 frozen = np.where(t % 2 == 0, 1.0, qv)
 b.plot(t, frozen, "o-", ms=4.0, lw=0.8, color=BLUE_LIGHT, mec=darker(BLUE_LIGHT, 0.6), mew=0.6,
-       label=r"frozen Pauli error", zorder=3)
+       label=r"repeated Pauli error", zorder=3)
 b.plot(t, qv ** t, "D-", ms=3.6, lw=0.8, color=RED, mec=darker(RED, 0.65), mew=0.6, label=r"depolarizing, $q^t$",
        zorder=3)
 b.set_xlim(-0.5, 20.5); b.set_ylim(0, 1.12); b.set_xticks([0, 5, 10, 15, 20])
 legend(b, loc="lower left", handlelength=1.6, borderaxespad=0.4)
 xlabel(b, "Time steps since storage", "t")
 ylabel(b, "Readout", r"\langle Z\rangle_t")
-panel(b, "b", "Where the limit ends", r"$q=0.9$")
+panel(b, "b", "Noise outside the model", r"$q=0.9$")
 save(fig, "figS4.pdf")
 
 # ============================================================== Fig. S5: simulations

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The exact rate (Theorem 1): rate function, explicit ceiling at finite k, size limit, information law, and the
+"""The exact rate (Theorem 1): rate function, explicit upper bound (log2_ceiling) at finite k, size limit, information law, and the
 numbers that the Letter and the Supplemental Material quote about them.
 
-    python3 exact_rate.py            writes exact_rate.json (read by figures/fig2.py) and prints the numbers
+    python3 exact_rate.py            writes exact_rate.json (read by figures/fig3.py) and prints the numbers
     python3 exact_rate.py --check    recomputes everything, compares it with exact_rate.json, asserts the text
 
 Notation: r = q^2, nu = 1 - q, eps = accuracy, k = fresh qubits per time step.
@@ -10,12 +10,13 @@ Notation: r = q^2, nu = 1 - q, eps = accuracy, k = fresh qubits per time step.
   ceiling     W <= m ceil(2^E ln(1/eps)),  E = 1/eta + k Lambda_{m,eta} + a_m log2(P/eps),
               Lambda_{m,eta} = sum_{j<=m} r^j/(1-eta-r^j), a_m = 2 r^m/(1-eta-r^m), log2 P = k r/(1-r);
               every m >= 1 and 0 < eta < 1-r is allowed, and log2_ceiling minimizes over both
-  lower bound W >= (1-eps) exp(kappa_k Lambda(r)) - 1, kappa_k = y_k^2/2, PhiBar(y_k) = 2^-(k-2)
+  lower bound W >= (1-eps)/2 exp(kappa_k Lambda(r)) - 1, kappa_k = y_k^2/2, PhiBar(y_k) = 2^-(k+1)
   size        W <= ceil(nu^-(n-k) ln(1/eps)): n - k qubits are retained from one time step to the next
   information k r/(1-r) bits about the whole input history; a shift register holds sum_j [1 - h2((1+q^j)/2)] per k
 Precision: NumPy float64 in the log domain; no randomness.
 """
 import argparse
+import itertools
 import json
 import math
 from pathlib import Path
@@ -77,16 +78,23 @@ def log2_ceiling(k, q, eps=EPS):
 
 
 def kappa(k):
-    """kappa_k = y_k^2/2 with PhiBar(y_k) = 2^-(k-2), solved in the log domain."""
-    t = -(k - 2) * math.log(2)
+    """kappa_k = y_k^2/2 with PhiBar(y_k) = 2^-(k+1), solved in the log domain."""
+    t = -(k + 1) * math.log(2)
     y = brentq(lambda y: log_ndtr(-y) - t, 0, math.sqrt(-2 * t) + 1, xtol=1e-13)
     return y * y / 2
 
 
 def log2_lower(k, q, eps=EPS):
-    """log2 of (1-eps) exp(kappa_k Lambda) - 1."""
-    e = kappa(k) * rate(q) / math.log(2) + math.log2(1 - eps)
-    return e if e > 50 else (math.log2(2 ** e - 1) if e > 0 else -math.inf)
+    """log2 of (1-eps)/2 exp(kappa_k Lambda) - 1, or None if this is not positive."""
+    e = kappa(k) * rate(q) / math.log(2) + math.log2((1 - eps) / 2)
+    return e if e > 50 else (math.log2(2 ** e - 1) if e > 0 else None)
+
+
+# Table S1, for each q at k = 1, 2, 5, 10, 100: upper bound, leading term, lower bound, registers of 6401 qubits
+TABLE_S1 = {
+    "0.5": ((7.5, 8.4, 10.9, 14.3, 62.5), (0.4, 0.8, 2.1, 4.2, 42.1), (None, None, None, 1.9, 39.4), (0.0, 1.0, 3.0, 5.6, None)),
+    "0.9": ((33.5, 48.8, 89.7, 153, 1168), (10.4, 20.8, 51.9, 104, 1038), (2.0, 8.8, 33.7, 80.3, 996), (9.8, 20.0, 50.7, 101, None)),
+    "0.99": ((402, 678, 1452, 2686, 23655), (223, 447, 1117, 2233, 22334), (72.2, 212, 746, 1750, 21469), (171, 349, None, None, None))}
 
 
 def log2_size(retained, q, eps=EPS):
@@ -109,7 +117,7 @@ def shift_register(q):
 
 def log2_gate_ceiling(k, nu, eps=EPS):
     """Refined ceiling for one layer of two-qubit gates per step: backward step j costs at most
-    min{k r^j/(1-eta-r^j), 2k log2(1/nu)} bits (Proposition S15), optimized over eta at large m."""
+    min{k r^j/(1-eta-r^j), 2k log2(1/nu)} bits (Proposition S13), optimized over eta at large m."""
     r = (1 - nu) ** 2
     m = int(math.ceil(math.log(1e6 * k / nu) / -math.log(r)))
     y = r ** np.arange(1, m + 1)
@@ -178,7 +186,7 @@ def compute():
     for q in (0.5, 0.9, 0.99):
         up = [log2_ceiling(k, q) for k in ks]
         D["bounds"][str(q)] = dict(k=ks, log2_ceiling=[u[0] for u in up], m=[u[1] for u in up], eta=[u[2] for u in up],
-                                   log2_lower=[log2_lower(k, q) if k >= 4 else None for k in ks])
+                                   log2_lower=[log2_lower(k, q) for k in ks])
     D["gates"] = [dict(nu=nu, ceiling_per_k_nu=log2_gate_ceiling(1000, nu) * nu / 1000,
                        perfect_gate_rate_nu=rate(1 - nu) * nu) for nu in (1e-2, 1e-3, 1e-4, 1e-5)]
     D["counterexample"] = fading_counterexample()
@@ -209,16 +217,32 @@ def quoted(D):
     # Theorem 1: rate, factor per fresh qubit, rates of repaired copies, small k
     near(t[0.9]["rate"], 10.38, 2), near(2 ** t[0.9]["rate"] / 100, 13.3, 1), near(t[0.99]["rate"], 223, 0)
     near(t[0.9]["copies"], 1.2, 1), near(t[0.99]["copies"], 2.8, 1)
-    # Table S1: upper bounds rounded up, lower bounds rounded down
+    near(t[0.9]["copies"] / t[0.9]["rate"], 0.12, 2), near(t[0.99]["copies"] / t[0.99]["rate"], 0.013, 3)
+    # Theorem 2 in bits, 2.5e-5/ln 2 (Appendix C); unequal Pauli errors: the two rates agree only for p_X = p_Y
+    near(2.5 / math.log(2), 3.6, 1)
+    assert rate(1 - 2 * (0.01 + 0.01)) == rate(1 - 4 * 0.01) and rate(1 - 2 * (0.01 + 0.02)) < rate(1 - 4 * 0.01)
+    # reset schedules (Sec. IX): 2k qubits every second step lose 29% of the rate; for every periodic supply, the smallest
+    # exponent over the phases of the period is at most the average supply times the rate, with equality only if it is steady
+    near(1 - 2 * rate(0.9 ** 2) / t[0.9]["rate"], 0.29, 2)
+    for q in (0.5, 0.9):
+        y = powers(q * q)
+        cost = y / (1 - y)
+        for supply in itertools.product(range(4), repeat=3):
+            if any(supply):
+                phases = [sum(supply[(end - j) % 3] * cost[j::3].sum() for j in range(3)) for end in range(3)]
+                average = sum(supply) / 3 * rate(q)
+                assert math.isclose(sum(phases) / 3, average) and min(phases) <= average * (1 + 1e-12), (q, supply)
+                assert (min(phases) > average * (1 - 1e-9)) == (len(set(supply)) == 1), (q, supply)
+    # Table S1: upper bounds rounded up, lower bounds rounded down; last row: registers of 6401 qubits
+    registers = {q: {r["k"]: r for r in rows} for q, rows in json.load(open(HERE / "collective_memory.json"))["finite_6401"].items()}
     up_, down = (lambda a, d: math.ceil(a * 10 ** d) / 10 ** d), (lambda a, d: math.floor(a * 10 ** d) / 10 ** d)
-    for q, row in {"0.5": ((7.5, 8.4, 10.9, 16.3, 62.5), (0.4, 0.8, 2.1, 5.5, 42.1), (None, None, None, 3.1, 39.2)),
-                   "0.9": ((33.5, 48.8, 89.7, 189, 1168), (10.4, 20.8, 51.9, 135, 1038), (None, None, 9.8, 81.3, 966)),
-                   "0.99": ((402, 678, 1452, 3412, 23655), (223, 447, 1117, 2903, 22334), (None, None, 213, 1751, 20805))}.items():
-        for k, up, lead, low in zip((1, 2, 5, 13, 100), *row):
-            u, l = log2_ceiling(k, float(q))[0], log2_lower(k, float(q)) if k >= 4 else None
+    for q, row in TABLE_S1.items():
+        for k, up, lead, low, reg in zip((1, 2, 5, 10, 100), *row):
+            u, l, r = log2_ceiling(k, float(q))[0], log2_lower(k, float(q)), registers[q].get(k)
             assert up_(u, 1 if up < 100 else 0) == up, (q, k, u, up)
             near(k * rate(float(q)), lead, 1 if lead < 100 else 0)
-            assert low is None and (l is None or l < 0) or low is not None and down(l, 1 if low < 100 else 0) == low, (q, k, l)
+            assert l is None or l < 0 if low is None else down(l, 1 if low < 100 else 0) == low, (q, k, l, low)
+            assert r is None if reg is None else down(math.log2(r["W"]), 1 if reg < 100 else 0) == reg, (q, k, r, reg)
     near(log2_ceiling(100, 0.9)[0] / 100, 11.7, 1), near(log2_ceiling(1000, 0.9)[0] / 1000, 10.8, 1)
     near(b["0.9"][1000000][0] / 1e6, 10.39, 2)
     # size: retained qubits needed for the rate, 8 retained qubits, one idle qubit
@@ -239,8 +263,9 @@ def quoted(D):
     assert 1.85e6 < half(0.9, 17) < 1.95e6 and math.floor(half(0.99, 5)) == 4636 and 1.35e14 < half(0.99, 17) < 1.45e14
     near(half(0.9, 5) / half(0.9, 3), 7.2, 1), near(half(0.9, 17) / half(0.9, 15), 5.6, 1), near(1 / 0.19, 5.3, 1)     # Fig. S1(b)
     assert all(half(q, k) >= (1 - q * q) ** (-(k - 2) / 2) / 4 for q in (0.5, 0.9, 0.99) for k in range(3, 20, 2) if flip(k - 2, (1 - q) / 2) <= 0.25)
-    small = next(r for r in json.load(open(HERE / "collective_memory.json"))["finite_q09"] if r["N"] == 6401 and r["k"] == 4)
-    assert small["W"] == 989, small["W"]                                                     # Letter: k = 4 against 8 steps (Ising)
+    # Letter: registers of 6401 qubits reach at least 94% of the leading term for every k from 1 to 13
+    assert all(math.log2(registers["0.9"][k]["W"]) >= 0.94 * k * t[0.9]["rate"] for k in range(1, 14))
+    assert 9.8 <= math.log2(registers["0.9"][1]["W"]) < b["0.9"][1][0] < 33.6
     assert math.ceil(math.log(0.9 / EPS) / -math.log1p(-2 * flip(3, 0.05))) == 309    # Eq. (S11), one copy
     assert copies_depth_exact(3, 0.9, EPS) == 316                                            # all qubits read out
     deep = math.log(0.9 / EPS) / -math.log1p(-2 * flip(13, 0.05))
@@ -248,6 +273,9 @@ def quoted(D):
     unrepaired = lambda L: 0.5 * sum(math.comb(13, j) * abs(x ** j * y ** (13 - j) - y ** j * x ** (13 - j))
                                      for x, y in [((1 + 0.9 ** L) / 2, (1 - 0.9 ** L) / 2)] for j in range(14))
     assert next(L for L in range(1, 200) if unrepaired(L + 1) <= EPS) == 53, "copies without a vote"
+    # 1% amplitude damping on 120 qubits: bound b, and the largest decrease of the von Neumann entropy (Sec. IX)
+    decrease = max(h2(a) - h2(0.99 * a) for a in np.linspace(0.001, 0.999, 999))
+    assert 1.7 <= 120 * math.log2(1.01) < 1.75 and 0.48 < 120 * decrease < 0.49, decrease
 
 
 def check():
@@ -275,8 +303,8 @@ def check():
         for k, u, l in zip(v["k"], v["log2_ceiling"], v["log2_lower"]):
             assert u >= k * R and (l is None or l <= k * R), (q, k)
             if k >= 1000:
-                assert u - k * R <= 2 * math.sqrt(2 * k * S) + 40 and k * R - l <= R * (3 + math.log2(k)), (q, k)
-    # no register of the collective memory and no noisy-gate run lies above a bound
+                assert u - k * R <= 2 * math.sqrt(2 * k * S) + 40 and k * R - l <= R * (1 + math.log2(k)), (q, k)
+    # no register of the algorithmic-cooling reservoir and no noisy-gate run lies above a bound
     C = json.load(open(HERE / "collective_memory.json"))
     for q, rows in list(C["finite_6401"].items()) + [("0.9", C["finite_q09"])]:
         for x in rows:

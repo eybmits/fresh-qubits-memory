@@ -3,10 +3,10 @@ Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien
 Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universitaet Muenchen
 Project repository: https://github.com/eybmits/fresh-qubits-memory
 
-Status: not submitted. The PRL submission of October 19, 2026 and arXiv:2610.26228 carry version 1. This edition keeps
-the title, the structure, and most of the text of version 1 and replaces its scaling law by the exact rate of the revision
-of December 21. In the repository, docs/manuscript-2026-12-22-v2.md lists what changed, how it was checked, and what the
-authors still have to review. Earlier versions, with their own README files, figures, and checks, are preserved under
+Status: not submitted. The PRL submission of October 19, 2026 and arXiv:2610.26228 carry version 1. Version 2 keeps
+the title, the structure, and most of the results of version 1 and replaces its scaling law by an exact rate. In the
+repository, docs/manuscript-2026-12-22-v2e.md lists what changed, how it was checked, and what the authors still have to
+review. Earlier versions, with their own README files, figures, and checks, are preserved under
 paper/versions/ and in the git history.
 
 Manuscript (REVTeX 4.2, prl option): one file with the Letter, its End Matter, and the Supplemental Material
@@ -24,12 +24,13 @@ One command from the repository root checks all numbers, or rebuilds all figures
   python scripts/reproduce_paper.py build --output-dir results/local/paper-build
 
 Figures (final PDFs in this folder, sources in figures/; run the commands inside figures/)
-  Fig. 1       fig1.pdf        python3 fig1a.py && pdflatex fig1.tex     the task and the reservoir
-  Fig. 2       fig2.pdf        python3 fig2.py                           the memory limit: rate and size
-  Fig. 3       fig3.pdf        python3 fig3bc.py && pdflatex fig3.tex    reservoirs that attain the limit, standard ones
-  Fig. 4       fig4.pdf        python3 fig4c.py && pdflatex fig4.tex     memory built from noisy gates (End Matter)
-  Figs. S1-S6  figS1...S6.pdf  python3 figS.py                           error-correcting reservoir, collective memory,
-                                                                         washout, entropy budget, simulations, cold qubits
+  Fig. 1       fig1.pdf        pdflatex fig1.tex                         scope of the limit (schematic)
+  Fig. 2       fig2.pdf        python3 fig2a.py && pdflatex fig2.tex     the task and the reservoir
+  Fig. 3       fig3.pdf        python3 fig3.py                           the memory limit: rate and size
+  Fig. 4       fig4.pdf        python3 fig4bc.py && pdflatex fig4.tex    reservoirs that attain the limit, standard ones
+  Fig. 5       fig5.pdf        python3 fig5c.py && pdflatex fig5.tex     memory built from noisy gates (End Matter)
+  Figs. S1-S6  figS1...S6.pdf  python3 figS.py                           error-correcting and algorithmic-cooling reservoirs,
+                                                                         washout, amplitude damping, simulations, qubits reset to 0
   All figures are drawn at their printed size with 8 pt text; figures/figstyle.py and figures/tikzstyle.tex hold the
   shared style (blue = memory and lower bounds, red = noise and upper bounds, purple = input, greys = standard
   reservoirs). Matplotlib needs LaTeX with helvet and cm-super, and must not be version 3.11.0, which drops minus signs.
@@ -38,8 +39,9 @@ Numbers behind the theorems (Python 3 with numpy, scipy, mpmath); the first thre
   sim/exact_rate.py         rate Lambda(q^2), explicit bounds and Table S1, size limit, information law, bound for noisy
                             gates, counterexample to a memory rate independent of k; writes exact_rate.json; --check also
                             asserts the numbers quoted in the text
-  sim/collective_memory.py  exact bounds p_N for finite registers and their validation against the full register dynamics
-                            for N <= 17; writes collective_memory.json (a few minutes)
+  sim/collective_memory.py  algorithmic-cooling reservoir (Theorems S7 and S10): bounds p_N for finite registers, their
+                            validation against the full register dynamics for N <= 17, and exact memory depths of small
+                            reservoirs; writes collective_memory.json (one to three minutes)
   sim/noisy_gates.py        simulation of the memory of Theorem 2 for all register sizes with n <= 160, test of the
                             corruption rule under injected faults, constants of the proof; writes noisy_gates.json (two to
                             three minutes on 8 cores)
@@ -49,8 +51,8 @@ Numbers behind the theorems (Python 3 with numpy, scipy, mpmath); the first thre
 Tests of the proofs
   checks/verify_inequalities.py  the inequalities of Supplemental Secs. II, III, VII, and IX and the strong-noise bound of
                                  Sec. VI on random instances
-  checks/verify_constants.py     closed formulas, the lemmas on the collective memory, every step of the bound on the
-                                 register size (Theorem S12), and constants on parameter grids
+  checks/verify_constants.py     closed formulas, the lemmas on the algorithmic-cooling reservoir, every step of the bound on the
+                                 register size (Theorem S10), and constants on parameter grids
   These are numerical checks of stated steps, not proofs.
 
 Standard reservoirs (Supplemental Sec. X)

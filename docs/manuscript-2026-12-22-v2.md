@@ -1,5 +1,7 @@
 # Manuscript version 2, merged edition: 22 December 2026
 
+> **Superseded on the same day** by a second edition with a new introduction and conclusion and established terminology throughout: see [manuscript-2026-12-22-v2b.md](manuscript-2026-12-22-v2b.md). The theorems, proofs, and results below are unchanged there; the table of contradictions, the draft summary for the editor, and the open items still apply.
+
 **Title:** *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*, the title of version 1 again (21 December: *Fresh Qubits Set the Memory Limit under Depolarizing Noise*).
 
 **Status:** the current version 2, on the `v2` branch, not submitted. It replaces the revision of 21 December 2026, which stays in the repository. The `main` branch keeps version 1, and the PRL submission of 19 October 2026 (temporary ID es2026oct16_693) and [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) still carry version 1.

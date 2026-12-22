@@ -64,9 +64,11 @@ class ExactRateTests(unittest.TestCase):
         self.assertEqual(er.copies_depth_exact(3, 0.9, 0.01), 316)
 
     def test_collective_bound_equals_the_register_calculation_for_large_registers(self):
-        # Theorem S7 at k = 5: a finite register of 6401 qubits already exceeds the bound that holds for large registers
-        big = cm.worst_case_rate(6401, 2, 0.9)["pN"]
+        # Theorem S7 at k = 5: a finite register of 1601 qubits already exceeds the bound that holds for large registers
+        big = cm.worst_case_error(1601, 5, 0.9)["pN"]
         self.assertGreater(math.log2(0.99 / (2 * big)), er.log2_lower(5, 0.9))
+        self.assertLess(math.log2(0.99 / (2 * big)), 5 * er.rate(0.9))
+        self.assertIsNone(er.log2_lower(1, 0.5))                   # the bound is trivial there
 
     def test_noise_biased_toward_dephasing_acts_like_weaker_depolarizing_noise(self):
         # density matrix of the error-correcting reservoir (k = r + 2) under Pauli noise with p_X = p_Y < p_Z: a stored

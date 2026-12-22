@@ -23,7 +23,7 @@ Here r = q^2, which the paper calls x.
   strong_noise Sec. VI    distance after L common layers of two-qubit gates <= [2 ln 2 (2q)^L k r/(1-r)]^(1/2) for q < 1/2,
                           any number of qubits (absolute; plus the transient r^t n of the entropy after t = 8 steps)
   information  Eq. (6)    I(last 5 inputs : rho_t) <= k r/(1-r) for independent, unbiased input bits
-  capacity     Eq. (S22)  sum over delays of the largest squared correlation that any measurement on one copy reaches
+  capacity     Eq. (S21)  sum over delays of the largest squared correlation that any measurement on one copy reaches
                           <= 2 ln 2 k r/(1-r), for the same systems (absolute)
   choi         Sec. IX    T = [M - (1-q_M) D_0]/q_M has a Choi matrix >= 0 for random unital M (absolute)
   axis         Sec. IX    largest singular value s_M of the action of M on Bloch vectors <= q_M (absolute)

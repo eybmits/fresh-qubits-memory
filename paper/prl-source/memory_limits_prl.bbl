@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{66}%
+\begin{thebibliography}{65}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -50,6 +50,63 @@
 \providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
 \let\auto@bib@innerbib\@empty
 %</preamble>
+\bibitem [{\citenamefont {Aharonov}\ \emph {et~al.}(1996)\citenamefont
+  {Aharonov}, \citenamefont {Ben-Or}, \citenamefont {Impagliazzo},\ and\
+  \citenamefont {Nisan}}]{Aharonov1996}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Aharonov}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ben-Or}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Impagliazzo}},\ and\
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Nisan}},\ }\href@noop {}
+  {\bibinfo {title} {Limitations of noisy reversible computation}} (\bibinfo
+  {year} {1996}),\ \Eprint {https://arxiv.org/abs/quant-ph/9611028}
+  {arXiv:quant-ph/9611028} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ben-Or}\ \emph {et~al.}(2013)\citenamefont {Ben-Or},
+  \citenamefont {Gottesman},\ and\ \citenamefont {Hassidim}}]{BenOr2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Ben-Or}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Gottesman}},\
+  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Hassidim}},\
+  }\href@noop {} {\bibinfo {title} {Quantum refrigerator}} (\bibinfo {year}
+  {2013}),\ \Eprint {https://arxiv.org/abs/1301.1995} {arXiv:1301.1995
+  [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yasuda}\ \emph {et~al.}(2023)\citenamefont {Yasuda},
+  \citenamefont {Suzuki}, \citenamefont {Kubota}, \citenamefont {Nakajima},
+  \citenamefont {Gao}, \citenamefont {Zhang}, \citenamefont {Shimono},
+  \citenamefont {Matsuo}, \citenamefont {Ananthanarayanan}, \citenamefont
+  {Nurdin},\ and\ \citenamefont {Yamamoto}}]{Yasuda2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Yasuda}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Suzuki}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Kubota}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Nakajima}}, \bibinfo {author}
+  {\bibfnamefont {Q.}~\bibnamefont {Gao}}, \bibinfo {author} {\bibfnamefont
+  {W.}~\bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Shimono}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Matsuo}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Ananthanarayanan}}, \bibinfo {author} {\bibfnamefont
+  {H.~I.}\ \bibnamefont {Nurdin}},\ and\ \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Yamamoto}},\ }\href@noop {} {\bibinfo {title} {Quantum
+  reservoir computing with repeated measurements on superconducting devices}}
+  (\bibinfo {year} {2023}),\ \Eprint {https://arxiv.org/abs/2310.06706}
+  {arXiv:2310.06706 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hu}\ \emph {et~al.}(2024)\citenamefont {Hu},
+  \citenamefont {Khan}, \citenamefont {Bronn}, \citenamefont {Angelatos},
+  \citenamefont {Rowlands}, \citenamefont {Ribeill},\ and\ \citenamefont
+  {T\"ureci}}]{Hu2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Hu}}, \bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont {Khan}},
+  \bibinfo {author} {\bibfnamefont {N.~T.}\ \bibnamefont {Bronn}}, \bibinfo
+  {author} {\bibfnamefont {G.}~\bibnamefont {Angelatos}}, \bibinfo {author}
+  {\bibfnamefont {G.~E.}\ \bibnamefont {Rowlands}}, \bibinfo {author}
+  {\bibfnamefont {G.~J.}\ \bibnamefont {Ribeill}},\ and\ \bibinfo {author}
+  {\bibfnamefont {H.~E.}\ \bibnamefont {T\"ureci}},\ }\bibfield  {title}
+  {\bibinfo {title} {Overcoming the coherence time barrier in quantum machine
+  learning on temporal data},\ }\href
+  {https://doi.org/10.1038/s41467-024-51162-7} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Commun.}\ }\textbf {\bibinfo {volume} {15}},\ \bibinfo
+  {pages} {7491} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Jaeger}(2001)}]{Jaeger2001}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
@@ -175,43 +232,6 @@
   {journal} {\bibinfo  {journal} {Sci. Rep.}\ }\textbf {\bibinfo {volume}
   {12}},\ \bibinfo {pages} {1353} (\bibinfo {year} {2022})}\BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Yasuda}\ \emph {et~al.}(2023)\citenamefont {Yasuda},
-  \citenamefont {Suzuki}, \citenamefont {Kubota}, \citenamefont {Nakajima},
-  \citenamefont {Gao}, \citenamefont {Zhang}, \citenamefont {Shimono},
-  \citenamefont {Matsuo}, \citenamefont {Ananthanarayanan}, \citenamefont
-  {Nurdin},\ and\ \citenamefont {Yamamoto}}]{Yasuda2023}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
-  {Yasuda}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Suzuki}},
-  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Kubota}}, \bibinfo
-  {author} {\bibfnamefont {K.}~\bibnamefont {Nakajima}}, \bibinfo {author}
-  {\bibfnamefont {Q.}~\bibnamefont {Gao}}, \bibinfo {author} {\bibfnamefont
-  {W.}~\bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont
-  {S.}~\bibnamefont {Shimono}}, \bibinfo {author} {\bibfnamefont
-  {A.}~\bibnamefont {Matsuo}}, \bibinfo {author} {\bibfnamefont
-  {J.}~\bibnamefont {Ananthanarayanan}}, \bibinfo {author} {\bibfnamefont
-  {H.~I.}\ \bibnamefont {Nurdin}},\ and\ \bibinfo {author} {\bibfnamefont
-  {N.}~\bibnamefont {Yamamoto}},\ }\href@noop {} {\bibinfo {title} {Quantum
-  reservoir computing with repeated measurements on superconducting devices}}
-  (\bibinfo {year} {2023}),\ \Eprint {https://arxiv.org/abs/2310.06706}
-  {arXiv:2310.06706 [quant-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Hu}\ \emph {et~al.}(2024)\citenamefont {Hu},
-  \citenamefont {Khan}, \citenamefont {Bronn}, \citenamefont {Angelatos},
-  \citenamefont {Rowlands}, \citenamefont {Ribeill},\ and\ \citenamefont
-  {T\"ureci}}]{Hu2024}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
-  {Hu}}, \bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont {Khan}},
-  \bibinfo {author} {\bibfnamefont {N.~T.}\ \bibnamefont {Bronn}}, \bibinfo
-  {author} {\bibfnamefont {G.}~\bibnamefont {Angelatos}}, \bibinfo {author}
-  {\bibfnamefont {G.~E.}\ \bibnamefont {Rowlands}}, \bibinfo {author}
-  {\bibfnamefont {G.~J.}\ \bibnamefont {Ribeill}},\ and\ \bibinfo {author}
-  {\bibfnamefont {H.~E.}\ \bibnamefont {T\"ureci}},\ }\bibfield  {title}
-  {\bibinfo {title} {Overcoming the coherence time barrier in quantum machine
-  learning on temporal data},\ }\href
-  {https://doi.org/10.1038/s41467-024-51162-7} {\bibfield  {journal} {\bibinfo
-  {journal} {Nat. Commun.}\ }\textbf {\bibinfo {volume} {15}},\ \bibinfo
-  {pages} {7491} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Monzani}\ \emph {et~al.}(2024)\citenamefont
   {Monzani}, \citenamefont {Ricci}, \citenamefont {Nigro},\ and\ \citenamefont
   {Prati}}]{Monzani2024}%
@@ -305,26 +325,6 @@
   quantum reservoirs at the onset of information scrambling}} (\bibinfo {year}
   {2026}),\ \Eprint {https://arxiv.org/abs/2608.25511} {arXiv:2608.25511
   [quant-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Aharonov}\ \emph {et~al.}(1996)\citenamefont
-  {Aharonov}, \citenamefont {Ben-Or}, \citenamefont {Impagliazzo},\ and\
-  \citenamefont {Nisan}}]{Aharonov1996}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
-  {Aharonov}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ben-Or}},
-  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Impagliazzo}},\ and\
-  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Nisan}},\ }\href@noop {}
-  {\bibinfo {title} {Limitations of noisy reversible computation}} (\bibinfo
-  {year} {1996}),\ \Eprint {https://arxiv.org/abs/quant-ph/9611028}
-  {arXiv:quant-ph/9611028} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Ben-Or}\ \emph {et~al.}(2013)\citenamefont {Ben-Or},
-  \citenamefont {Gottesman},\ and\ \citenamefont {Hassidim}}]{BenOr2013}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Ben-Or}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Gottesman}},\
-  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Hassidim}},\
-  }\href@noop {} {\bibinfo {title} {Quantum refrigerator}} (\bibinfo {year}
-  {2013}),\ \Eprint {https://arxiv.org/abs/1301.1995} {arXiv:1301.1995
-  [quant-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Stilck~Fran\c{c}a}\ and\ \citenamefont
   {Garc\'ia-Patr\'on}(2021)}]{StilckFranca2021}%
   \BibitemOpen
@@ -351,17 +351,6 @@
   }\href {https://doi.org/10.1038/s41567-026-03245-z} {\bibfield  {journal}
   {\bibinfo  {journal} {Nat. Phys.}\ }\textbf {\bibinfo {volume} {22}},\
   \bibinfo {pages} {751} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {von Neumann}(1956)}]{vonNeumann1956}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {von
-  Neumann}},\ }\bibfield  {title} {\bibinfo {title} {Probabilistic logics and
-  the synthesis of reliable organisms from unreliable components},\ }in\ \href
-  {https://doi.org/10.1515/9781400882618-003} {\emph {\bibinfo {booktitle}
-  {Automata Studies}}},\ \bibinfo {editor} {edited by\ \bibinfo {editor}
-  {\bibfnamefont {C.~E.}\ \bibnamefont {Shannon}}\ and\ \bibinfo {editor}
-  {\bibfnamefont {J.}~\bibnamefont {McCarthy}}}\ (\bibinfo  {publisher}
-  {Princeton University Press},\ \bibinfo {address} {Princeton},\ \bibinfo
-  {year} {1956})\ pp.\ \bibinfo {pages} {43--98}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Fawzi}\ \emph {et~al.}(2022)\citenamefont {Fawzi},
   \citenamefont {M\"uller-Hermes},\ and\ \citenamefont {Shayeghi}}]{Fawzi2022}%
   \BibitemOpen
@@ -436,12 +425,23 @@
 \bibitem [{SM()}]{SM}%
   \BibitemOpen
   \href@noop {} {}\bibinfo {note} {See Supplemental Material at [URL will be
-  inserted by publisher] for complete proofs, the two memories that attain the
+  inserted by publisher] for complete proofs, the reservoirs that attain the
   exponential scaling and the exact rate, noisy gates, information limits,
-  washout, entropy budgets, simulations, the relation to earlier work, and the
+  washout, other noise, simulations, the relation to earlier work, and the
   Python code behind all numbers and data figures, which includes
-  Refs.~\cite{Mossel2006,Hoeffding1963,SchulmanMorWeinstein2005,ShakedShanthikumar2007,Gordon1941,Karr1975,Draper2000,Anshu2026,Narayanan2024,Tanabe2026,Ganguli2008,Toyoizumi2012,Xiong2025,Dao2026}.}\BibitemShut
+  Refs.~\cite{Mossel2006,Hoeffding1963,SchulmanMorWeinstein2005,Gordon1941,Karr1975,Draper2000,Anshu2026,Narayanan2024,Tanabe2026,Ganguli2008,Toyoizumi2012,Xiong2025,Dao2026}.}\BibitemShut
   {Stop}%
+\bibitem [{\citenamefont {von Neumann}(1956)}]{vonNeumann1956}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {von
+  Neumann}},\ }\bibfield  {title} {\bibinfo {title} {Probabilistic logics and
+  the synthesis of reliable organisms from unreliable components},\ }in\ \href
+  {https://doi.org/10.1515/9781400882618-003} {\emph {\bibinfo {booktitle}
+  {Automata Studies}}},\ \bibinfo {editor} {edited by\ \bibinfo {editor}
+  {\bibfnamefont {C.~E.}\ \bibnamefont {Shannon}}\ and\ \bibinfo {editor}
+  {\bibfnamefont {J.}~\bibnamefont {McCarthy}}}\ (\bibinfo  {publisher}
+  {Princeton University Press},\ \bibinfo {address} {Princeton},\ \bibinfo
+  {year} {1956})\ pp.\ \bibinfo {pages} {43--98}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Takaki}\ \emph {et~al.}(2021)\citenamefont {Takaki},
   \citenamefont {Mitarai}, \citenamefont {Negoro}, \citenamefont {Fujii},\ and\
   \citenamefont {Kitagawa}}]{Takaki2021}%
@@ -701,14 +701,6 @@
   {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
   {volume} {94}},\ \bibinfo {pages} {120501} (\bibinfo {year}
   {2005})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Shaked}\ and\ \citenamefont
-  {Shanthikumar}(2007)}]{ShakedShanthikumar2007}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Shaked}}\ and\ \bibinfo {author} {\bibfnamefont {J.~G.}\ \bibnamefont
-  {Shanthikumar}},\ }\href {https://doi.org/10.1007/978-0-387-34675-5} {\emph
-  {\bibinfo {title} {Stochastic Orders}}}\ (\bibinfo  {publisher} {Springer},\
-  \bibinfo {address} {New York},\ \bibinfo {year} {2007})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Gordon}(1941)}]{Gordon1941}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~D.}\ \bibnamefont

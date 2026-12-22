@@ -36,7 +36,7 @@ import time
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "paper" / "prl-source"
 # Since the revision of 21 December 2026, file names and figure numbers agree.
-MAIN_FIGURES = ["fig1.pdf", "fig2.pdf", "fig3.pdf", "fig4.pdf"]                 # Fig. 4 is in the End Matter
+MAIN_FIGURES = ["fig1.pdf", "fig2.pdf", "fig3.pdf", "fig4.pdf", "fig5.pdf"]     # Fig. 5 is in the End Matter
 SUPPLEMENTAL_FIGURES = [f"figS{number}.pdf" for number in range(1, 7)]
 FIGURES = MAIN_FIGURES + SUPPLEMENTAL_FIGURES
 MAIN = "memory_limits_prl"
@@ -156,7 +156,7 @@ np.testing.assert_allclose(d["depolarize_all"](np.diag([1., 0.]), 1, .9),
                            np.diag([.95, .05]), atol=1e-14)
 '''
     commands = [
-        # collective memory: recomputes the quoted numbers and the validation rows with N <= 13
+        # algorithmic-cooling reservoir: recomputes the quoted numbers and the validation rows with N <= 13
         ([sys.executable, "collective_memory.py", "--check"], sim),
         # the operator inequalities behind the upper bounds, on random instances
         ([sys.executable, "verify_inequalities.py"], checks),
@@ -186,15 +186,17 @@ def make_figures(runner, source):
         (figures / name).unlink(missing_ok=True)
     latex = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape"]
 
-    def tikz_figure(number, panel):                          # one matplotlib panel, the others drawn in TikZ
-        runner.run([sys.executable, f"{panel}.py"], figures, [f"{panel}.pdf"])
+    def tikz_figure(number, panel=None):                     # drawn in TikZ, with at most one matplotlib panel
+        if panel:
+            runner.run([sys.executable, f"{panel}.py"], figures, [f"{panel}.pdf"])
         runner.run([*latex, f"fig{number}.tex"], figures, [f"fig{number}.pdf"])
 
     run_parallel([
-        partial(tikz_figure, 1, "fig1a"),
-        partial(runner.run, [sys.executable, "fig2.py"], figures, ["fig2.pdf"]),
-        partial(tikz_figure, 3, "fig3bc"),
-        partial(tikz_figure, 4, "fig4c"),
+        partial(tikz_figure, 1),
+        partial(tikz_figure, 2, "fig2a"),
+        partial(runner.run, [sys.executable, "fig3.py"], figures, ["fig3.pdf"]),
+        partial(tikz_figure, 4, "fig4bc"),
+        partial(tikz_figure, 5, "fig5c"),
         partial(runner.run, [sys.executable, "figS.py"], figures, SUPPLEMENTAL_FIGURES),
     ])
     copied = {}

@@ -1,0 +1,48 @@
+{
+ "edition": "2026-12-22-v2d",
+ "title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs",
+ "previous_titles": "The title is that of version 1 again. Version 2 was titled Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems on 2026-12-11 and 2026-12-12 and Fresh Qubits Set the Memory Limit under Depolarizing Noise on 2026-12-21.",
+ "status": "Working-tree revision on branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "1f90961151771742bb87382187401cfe2bfe974d",
+ "previous_edition": "paper/versions/2026-12-22-v2c",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "ceeb4364869b420263ea1aca65aa9bf51007e609fe7461f118224d388f70a660",
+ "bibliography_sha256": "1b450edae1d99402f311f59b29d5ef013342d4e2341d6933c737dc1f85cd7931",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-22-v2d.pdf",
+ "complete_pdf_sha256": "9d57ea80fe1bce738863fc2211416974769a2b0996ca4f85832f8c76e9fc9ebc",
+ "canonical_source_snapshot": "paper/versions/2026-12-22-v2d/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "e86a66285cd932b03e674a0975a5ee3c713ef1458ab9ebdaa6950a5c8b5c99fb",
+ "canonical_source_snapshot_files": 61,
+ "pages": {
+  "letter_with_references": 6,
+  "end_matter": 1,
+  "supplement": 16,
+  "combined": 23
+ },
+ "local_word_equivalent_estimate": 3746,
+ "length_breakdown": {
+  "typeset_words": 2888,
+  "display_rows": 6,
+  "display_words": 96,
+  "figure_words": 762,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 581,
+ "scope": "Fourth edition of 22 December 2026. Three improvements after a review; title, structure and argument are unchanged at the request of the author. (1) Lower bound: all k fresh qubits now remove entropy, so Theorem 1(ii) holds for every k >= 1 with error O(1 + log k), and the finite registers give much longer memories at small k. (2) The statement that better devices obey the same law is replaced by the restriction that energy relaxation also removes entropy, with a number for 120 qubits. (3) The Letter calls the result a scaling law and says that the upper bound at small k is no practical limit. docs/manuscript-2026-12-22-v2d.md has the list.",
+ "code_data_figures": "sim/collective_memory.py and its JSON data rewritten for the new construction, with exact memory depths of small reservoirs; sim/exact_rate.py (Table S1) and checks/verify_constants.py adapted; Figs. 3, 4(b), 4(c) and S2 redrawn from these data. The simulations of the standard reservoirs and of the noisy-gate memory were not rerun, and their data are unchanged.",
+ "verification": {
+  "unit_tests": "64 tests pass with NumPy, SciPy and mpmath; 21 of them are skipped without mpmath and 43 without third-party packages",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success, seven independent checks (local manifest results/local/check-v2d-final/manifest.json)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; all eleven figures regenerated from the supplied data and sources, paper compiled, 23 pages; text layer identical to the final PDF (local manifest results/local/build-v2d-final/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2 from a clean copy of the source files: no undefined references or citations; the Supplemental Material starts on page 8; memory_limits_prl.bbl reproduced byte for byte",
+  "abstract": "581 characters by a local count, limit 600",
+  "length": "3746 words by a local count (text, displayed equations, figures), limit 3750; End Matter within page 7",
+  "content_check": "Numbers quoted in the text are asserted by the --check options of sim/exact_rate.py, sim/noisy_gates.py and sim/collective_memory.py and by sim/quoted_numbers.py. Recomputing sim/exact_numbers.json reproduces the stored entries to 7e-14.",
+  "ai_proof_review": "A separate Claude session tried to break the new proofs. It re-derived Proposition S8, Lemma S9, and Theorems S7 and S10 with all constants, reproduced the quoted numbers with its own code, and found no error in the proofs. It did find one false descriptive sentence (that nearly all register qubits are equal), an unstated rule for breaking ties, a few steps without a reason, and statements in the Letter that were too strong, above all on energy relaxation and present hardware. The accepted points were checked again and corrected; no separate session has read the corrected text. This does not replace a check by the authors.",
+  "python_for_figures": "Python 3.13.7, matplotlib 3.10.6",
+  "independent_reference_calculations": "Density matrices of all qubits, from a random pure initial state, reproduce the memory depths of small algorithmic-cooling reservoirs (n = 4, k = 1: 166 steps; n = 5, k = 2: 315 steps; q = 0.9, epsilon = 0.01); a dense linear solve reproduces the probability of a wrong majority."
+ },
+ "ai_assistance": "Claude Opus 5.6 (Anthropic) checked the three points of the review, found and proved the stronger lower bound (Theorems S7 and S10), rewrote the code, figures, tests and text, and updated the documentation at the request of the author. The proofs of Theorems 1, 2 and S10 were developed with Claude Opus 5.5 and 5.6; the provenance records of the earlier editions give the details. The AI Use Disclosure in the Letter and the last paragraph of Supplemental Sec. XI state the use of AI.",
+ "verification_limits": "The AI Use Disclosure again contains the sentence of version 1 that Markus Baumann reviewed the outputs, restored at the author's request. This record contains no evidence of a line-by-line review of the new proofs; the author has to confirm the sentence before submission. Numerical checks of proof steps are not proofs. The exact rate is a statement about large k and ideal global gates. The word count is a local estimate, not the APS length check. The statement about Theorem 3 of arXiv:2505.10080v3 has not been discussed with its authors. No APS or arXiv submission was made."
+}

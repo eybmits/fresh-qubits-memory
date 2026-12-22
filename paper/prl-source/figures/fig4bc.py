@@ -1,6 +1,8 @@
-"""Fig. 3, panels b, c: memory depth of the constructions that attain the limit (b) and of standard reservoirs (c)
-(q = 0.9, eps = 0.01). Panel a (circuit of the error-correcting reservoir) is drawn in fig3.tex.
-Panel b, versus the number k of input qubits: the collective memory (dark blue: the rigorous bound of a register of
+"""Fig. 4, panels b, c: memory depth of the constructions that attain the limit (b) and of standard reservoirs (c)
+(q = 0.9, eps = 0.01). Panel a (circuit of the error-correcting reservoir) is drawn in fig4.tex.
+Panel c, versus the number n of all qubits, at k = 1 (filled) and k = 2 (open): Ising and Haar reservoirs, an idle qubit, and
+algorithmic-cooling reservoirs (blue squares: exact echo states of two histories, a lower bound on the memory depth).
+Panel b, versus the number k of input qubits: the algorithmic-cooling reservoir (dark blue: the rigorous bound of a register of
 N = 6401 bits from the worst-case chain of ../sim/collective_memory.py, and the analytic bound of the Supplement,
 broken line), the error-correcting reservoir (blue: exact, and its analytic bound, broken line), and the same copies
 without repair: their r = k - 2 copies are written once and then only decay, and even the best readout of all r
@@ -57,9 +59,9 @@ fig = figure(4.40, 2.05)
 b, c = even_row(fig, 2, left=0.45, right=0.06, gap=0.60)
 
 # ---------------------------------------------------------------- b: memory depth versus input qubits
-YLO, YHI = 10 ** -2.4, 10 ** 36.5          # 1e0 .. 1e30 labelled; below 1e0 only the grey band (room for its label)
-b.set_yscale("log"); b.set_xlim(2, 16); b.set_ylim(YLO, YHI)
-b.set_xticks([3, 5, 7, 9, 11, 13, 15]); b.set_yticks([1, 1e10, 1e20, 1e30]); b.minorticks_off()
+YLO, YHI = 10 ** -2.8, 10.0 ** 42          # 1e0 .. 1e40 labelled; below 1e0 only the grey band (room for its label)
+b.set_yscale("log"); b.set_xlim(0, 16); b.set_ylim(YLO, YHI)
+b.set_xticks([1, 3, 5, 7, 9, 11, 13, 15]); b.set_yticks([1, 1e10, 1e20, 1e30, 1e40]); b.minorticks_off()
 kr = np.arange(3, 16, 2)
 Wrep = [log(q / eps) / -log(1 - 2 * float(p_r(k - 2))) for k in kr]      # exact, single-qubit readout
 k0 = 2 + log(4) / alpha                                                   # the bound applies for r = k - 2 >= ln 4/alpha
@@ -68,21 +70,19 @@ kk = np.linspace(k0, 15.6, 100)
 b.plot(kk, lb(kk), color=BLUE, lw=1.1, ls=(0, (1.6, 1.4)), zorder=2)
 Wnr = [W_norepair(k - 2) for k in kr]                                    # the same copies, without repair
 # grey: the region at or below the copies without repair (flat beyond the first and the last point)
-xg = np.linspace(2, 16, 300)
+xg = np.linspace(0, 16, 300)
 b.fill_between(xg, 1e-6, np.exp(np.interp(xg, kr, np.log(Wnr))), color=GREY_FILL, lw=0, zorder=0.4)
 b.plot(kr, Wnr, color=GREY, lw=1.0, zorder=2)
 b.plot(kr, Wnr, "o", ms=4.0, mfc="white", mec=GREY_DARK, mew=0.8, zorder=3)
 b.plot(kr, Wrep, color=BLUE_LIGHT, lw=1.0, zorder=2)
 b.plot(kr, Wrep, "o", ms=4.6, color=BLUE, mec=BLUE_DARK, mew=0.7, zorder=4)
-# collective memory: rigorous bound of a register of N = 6401 bits, and the analytic bound (real k, for the eye)
+# algorithmic-cooling reservoir: rigorous bound of a register of N = 6401 bits, and the analytic bound (real k, for the eye)
 f9 = sorted((r for r in CM["finite_q09"] if r["N"] == 6401), key=lambda r: r["k"])
 kcm, Wcm = [r["k"] for r in f9], [r["W"] for r in f9]
 tc = CM["theorem_curve"]["0.9"]
 kt, Wt = np.array(tc["k"]), 10 ** np.array(tc["log10W"])
 mt = kt <= 15.6
 b.plot(kt[mt], Wt[mt], color=BLUE_DARK, lw=1.1, ls=(0, (4, 2.2)), zorder=2)
-b.plot([], [], color=GREY_DARK, lw=1.1, ls=(0, (4, 2.2)), label="analytic bounds")
-handles, labels_ = b.get_legend_handles_labels()
 b.plot(kcm, Wcm, color=BLUE_DARK, lw=1.0, zorder=3)
 b.plot(kcm, Wcm, "s", ms=4.0, color=BLUE_DARK, mec=darker(BLUE_DARK, 0.6), mew=0.7, zorder=5)
 fig.draw_without_rendering()
@@ -100,46 +100,44 @@ def along(f, x, s, color, side=+1, gap=5.0):
 
 fcm = lambda x: np.exp(np.interp(x, kcm, np.log(Wcm)))
 ftc = lambda x: np.exp(np.interp(x, kt, np.log(Wt)))
-along(fcm, 8.55, "collective memory", BLUE_DARK, side=+1, gap=8.0)
-label(b, 15.75, 10 ** 7.4, "error-correcting", color=BLUE, ha="right", va="bottom")
-label(b, 15.75, 10 ** -0.95, "without repair", color=GREY_DARK, ha="right", va="center")
-# one entry for the two analytic lower bounds (broken lines), in the free upper-left corner
-legend(b, handles=handles[::-1], labels=labels_[::-1], loc="upper left", handlelength=1.9, borderaxespad=0.45, borderpad=0.35, labelspacing=0.25,
-       handletextpad=0.5)
+along(fcm, 7.6, "algorithmic cooling", BLUE_DARK, side=+1, gap=8.0)
+along(ftc, 9.6, "analytic bound", BLUE_DARK, side=-1, gap=8.5)
+label(b, 15.75, 10 ** 8.0, "error-correcting", color=BLUE, ha="right", va="bottom")
+label(b, 15.75, 10 ** -1.05, "without repair", color=GREY_DARK, ha="right", va="center")
 xlabel(b, "Input qubits", "k")
 ylabel(b, "Memory depth", r"W(\varepsilon)")
 panel(b, "b", "Gain from input qubits", r"$q=0.9$")
 
-# ---------------------------------------------------------------- c: memory depth versus reservoir size
+# ---------------------------------------------------------------- c: reservoirs of the same size with the same k
+c.set_yscale("log"); c.set_xlim(2.5, 10.9); c.set_ylim(1.8, 1.3e4)
 c.axhline(W_idle, zorder=1, **IDLE)
-label(c, 2.7, W_idle - 1.6, "idle qubit", ha="left", va="top")
+label(c, 2.7, W_idle * 1.12, "idle qubit", ha="left", va="bottom")
 for model, k, filled in (("ising", 1, True), ("ising", 2, False), ("haar", 1, True), ("haar", 2, False)):
     st = STY[model]
     ns = [n for n in sorted(e["n"] for e in R if e["model"] == model and e["k"] == k) if n >= k + 2]
     mu = np.array([np.mean(get(model, n, k)["W"]) for n in ns])
     sd = np.array([np.std(get(model, n, k)["W"]) for n in ns])
     x = np.array(ns) + (-0.1 if k == 1 else 0.1)
-    c.fill_between(x, mu - sd, mu + sd, color=st["color"], alpha=0.2, lw=0)
     c.errorbar(x, mu, yerr=sd, fmt=st["mk"], ms=st["ms"], color=st["color"],
                mfc=st["color"] if filled else "white", mec=darker(st["color"], 0.6), mew=0.8,
-               ecolor=darker(st["color"], 0.7), elinewidth=0.8, label=r"%s, $k{=}%d$" % (st["name"], k), zorder=3)
-c.set_xlim(2.5, 9.5); c.set_ylim(0, 50)
-c.set_xticks(range(3, 10))
-# legend centred in the free band between the data (W <= 20) and the idle-qubit label (W >= 38)
-legc = legend(c, loc="center", bbox_to_anchor=(0.5, 0.585), ncol=2, handlelength=0.9, handletextpad=0.3,
-              columnspacing=0.7, borderpad=0.35, markerscale=0.9)
+               ecolor=darker(st["color"], 0.7), elinewidth=0.8, zorder=3)
+for k, filled in ((1, True), (2, False)):
+    rows = [r for r in CM["exact"] if r["k"] == k and r["n"] <= 9]
+    c.plot([r["n"] for r in rows], [r["W"] for r in rows], "s-", ms=4.4, lw=1.0, color=BLUE_DARK,
+           mfc=BLUE_DARK if filled else "white", mec=darker(BLUE_DARK, 0.6), mew=0.8, zorder=4)
+    c.plot([], [], "s", ms=4.4, color=GREY, mfc=GREY if filled else "white", mec=GREY_DARK, mew=0.8, label=r"$k=%d$" % k)
+c.set_xticks(range(3, 10)); c.set_yticks([10, 100, 1000, 10000]); c.minorticks_off()
+label(c, 2.7, 2.6e3, "algorithmic\ncooling", color=BLUE_DARK, ha="left", va="center", linespacing=1.1)
+label(c, 9.5, 15, "Ising", color=GREY_DARK, ha="left", va="center")
+label(c, 9.5, 3.5, "Haar", color=GREY_DARK, ha="left", va="center")
+legend(c, loc="lower right", bbox_to_anchor=(1.0, 0.385), ncol=2, handlelength=0.8, handletextpad=0.35, columnspacing=0.9,
+       borderpad=0.3, borderaxespad=0.35)
 xlabel(c, "Reservoir size", "n")
 ylabel(c, "Memory depth", r"W(\varepsilon)")
-panel(c, "c", "Little gain from size", r"$\varepsilon=0.01$")
-fig.draw_without_rendering()
-_L = legc.get_window_extent(); _A = c.get_window_extent()
-_pt = 72.0 / fig.dpi
-print("legend c margins (pt): left %.1f right %.1f top-of-axes %.1f, bottom at W = %.1f, top at W = %.1f" % (
-    (_L.x0 - _A.x0) * _pt, (_A.x1 - _L.x1) * _pt, (_A.y1 - _L.y1) * _pt,
-    c.transData.inverted().transform((0, _L.y0))[1], c.transData.inverted().transform((0, _L.y1))[1]))
-save(fig, "fig3bc.pdf")
+panel(c, "c", "Same size, same $k$", r"$\varepsilon=0.01$")
+save(fig, "fig4bc.pdf")
 print("Wrep:", dict(zip(kr.tolist(), [round(w, 1) for w in Wrep])), "k0 = %.2f" % k0)
-print("collective memory, N = 6401:", {k: "%.3g" % w for k, w in zip(kcm, Wcm)})
+print("algorithmic-cooling reservoir, N = 6401:", {k: "%.3g" % w for k, w in zip(kcm, Wcm)})
 print("without repair:", dict(zip(kr.tolist(), [round(w, 1) for w in Wnr])))
 W_int = lambda r: 1 + max(l for l in range(400) if td_copies(r, q ** (l + 1)) > eps)   # integer convention, as W_idle
 print("without repair, integer memory depth (quoted in the text):", {k: W_int(k - 2) for k in kr.tolist()})
