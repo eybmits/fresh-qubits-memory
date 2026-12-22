@@ -39,13 +39,13 @@ python scripts/reproduce_paper.py figures --output-dir results/local/paper-figur
 python scripts/reproduce_paper.py build --output-dir results/local/paper-build
 ```
 
-- `figures` regenerates the five figures of the Letter and its End Matter and the six supplemental figures of version 2 from the supplied data.
-- `build` regenerates all eleven figures, copies them into the staged manuscript directory, and compiles the paper there (one to two minutes).
-- Figure outputs: `<output>/source/figures/fig1.pdf` through `fig5.pdf`, plus `figS1.pdf` through `figS6.pdf`. File names and figure numbers agree.
+- `figures` regenerates the four figures of the Letter and the eight supplemental figures of version 2 from the supplied data.
+- `build` regenerates all seven figures, copies them into the staged manuscript directory, and compiles the paper there (one to two minutes).
+- Figure outputs: `<output>/source/figures/fig1.pdf` through `fig4.pdf`, plus `figS1.pdf` through `figS3.pdf`. File names and figure numbers agree.
 - Complete rebuilt paper: `<output>/source/memory_limits_prl.pdf`.
 - Provenance and commands: `<output>/manifest.json`.
 
-The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-22-v2e.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
+The manuscript build uses the figures from that run. It must not silently fall back to the original root-level PDFs if figure generation fails. The reference PDFs are the [version-2 PDF](../paper/memory_limits_prl_2026-12-22-v2i.pdf) and the [submitted version-1 PDF](../paper/memory_limits_prl_2026-10-19-concise.pdf); rebuilt PDFs may differ in metadata or font rendering across software environments.
 
 The image in the main README is a rendering of Fig. 3 of version 2, and the one in the paper overview shows Fig. 4 of version 1, which the submitted snapshot preserves:
 

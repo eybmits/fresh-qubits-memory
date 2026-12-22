@@ -1,0 +1,50 @@
+{
+ "status": "draft, not submitted",
+ "edition": "2026-12-22-v2i",
+ "files": {
+  "Abstract.txt": {
+   "sha256": "b0fedbad50838ed8b370dba75222273cbe2a3ecb42d978e35a04db58ac4c8616",
+   "bytes": 597
+  },
+  "Complete Manuscript with Supplemental Material.pdf": {
+   "sha256": "92ca813ab39ae8873d7cd5e38c660bd16526aaf20916bc62a62cc06e68ac68a8",
+   "bytes": 1188054
+  },
+  "Cover Letter (draft).txt": {
+   "sha256": "18c3c72d2cb63e4b0ce57b55bf366d5f9377bcc5876968ce7b77eb9238047560",
+   "bytes": 2603
+  },
+  "Manuscript Source Files for Production.zip": {
+   "sha256": "7cc5c3dd5931eb2c667102378f923e3f0234cc240ff529c32d0fcbd8e4d97588",
+   "bytes": 923477
+  },
+  "Material Description.txt": {
+   "sha256": "b3259b512528468946e6861080c7ba867092b386afd6d9f26c0e3e97bd31dae8",
+   "bytes": 1056
+  },
+  "PRL Significance Statement (draft).txt": {
+   "sha256": "b6af0a4abd6c9b826ed040c665db517ad69371527283fddbd4fc830c062bc260",
+   "bytes": 615
+  },
+  "README.md": {
+   "sha256": "ae173c2b9bfed0750fc2a51ee9167bc786f7c5c8a381ab3c68b957bb6a97ded1",
+   "bytes": 2071
+  },
+  "Source Code and Data.zip": {
+   "sha256": "93daf53128c34bf8937461b7e87ccdc7ccfc9b86a39bdda4f5fac1a3275edf8e",
+   "bytes": 3769545
+  },
+  "Summary of Changes (draft).txt": {
+   "sha256": "18ed7eca8c054ad1781cdf59fcab5de85ae17d40892612020483282ee9b61c82",
+   "bytes": 2214
+  },
+  "Supplemental Material.pdf": {
+   "sha256": "9ec88bde6d6b2ae3bfd1aa42ff3604bfdbd9a698cb8ccef9a2fcb50026a390c0",
+   "bytes": 844797
+  },
+  "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs.pdf": {
+   "sha256": "67b79579518a41f9bb40068104272b55f29b372e1b588ce1b4dd4c6b8752c507",
+   "bytes": 752984
+  }
+ }
+}

@@ -1,0 +1,24 @@
+DRAFT. Summary of changes from version 1 (submitted 19 October 2026, arXiv:2610.26228v1) to version 2.
+
+Main results
+- Theorem 1 gives the exact rate of the longest memory at large k. It replaces two bounds with different exponents.
+- Theorem 2 is new: with noisy two-qubit gates, memory can still grow exponentially with k at weak noise.
+- New limits: how many qubits a reservoir needs, and how much information it can hold about all past inputs. Both now appear in the introduction.
+- Two consequences are new. If the qubits are refreshed only every P steps, the exact rate holds with q^P in place of q. In a noisy circuit with k resets per layer and no feedback, only the last O(log n) + 2^(Λk) layers affect the final state, to leading order in the exponent.
+
+Proofs
+- Steps 1 and 2 of the upper bound are those of version 1. Step 3 is new and gives the exact rate.
+- The reservoir that attains the rate compresses the errors of many copies. Senge (arXiv:2612.01141) introduced this idea and proved the first term of the rate; the other terms and the matching upper bound are new. The error-correcting reservoir of version 1 is kept as the simpler example.
+
+Corrected or narrowed claims
+- The abstract of version 1 extended the bound to any Markovian noisy dynamics without feedback. The bound needs noise with a depolarizing component. Under energy relaxation, the limit can grow with the number of qubits.
+- The reservoir unitary may depend on time and on the current input. Version 1 kept it fixed.
+- The exponential bound on the memory capacity is replaced by a linear one.
+- The text now says where size is the limit, that tasks with many inputs can be bound by the information limit instead, and that the exact rate is proven for a classical bit.
+
+Earlier work
+- We discuss earlier bounds on noisy quantum memories and the disagreement with a published statement that memory fades at a rate independent of k [38].
+
+Figures and Supplemental Material
+- Figs. 1, 3, and 4 show the exact rate; Fig. 3(a) shows the proven bounds instead of a sketch.
+- The Supplemental Material has 12 instead of 19 pages. It contains the complete proofs, the simulations of standard reservoirs, and a list of open problems.

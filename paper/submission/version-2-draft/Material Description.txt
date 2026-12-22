@@ -1,0 +1,14 @@
+Title: The Fundamental Memory Ceiling of Noisy Quantum Reservoirs
+Authors: Markus Baumann, Jonas Stein, Claudia Linnhoff-Popien
+Affiliation: Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universität München, Oettingenstraße 67, 80538 München, Germany
+Contact: markus.baumann@campus.lmu.de
+
+Description: Supplemental Material with the complete proofs, the analysis of both reservoirs, the simulation methods, and the source, code, and data of the article.
+
+Files:
+Supplemental Material.pdf: pages S1-S12. Equations, figures, tables, and statements carry the prefix S; numbers without it refer to the Letter.
+Source Code and Data.zip: LaTeX source of the Letter and the Supplemental Material, bibliography, figures with their sources, simulation programs, data, and checks. Unpack it and follow README.txt.
+
+Requirements: a PDF reader; Python 3 with numpy, scipy, mpmath, and matplotlib for the programs; pdfLaTeX and BibTeX with REVTeX 4.2 for the documents.
+
+Code repository: https://github.com/eybmits/fresh-qubits-memory

@@ -1,0 +1,30 @@
+DRAFT. Not sent. Fill in the brackets, and send only after all authors have checked the new proofs.
+Written for a revision at Physical Review Letters. For another journal, keep the numbered points and rewrite the rest.
+
+[Date]
+
+To the Editors of Physical Review Letters
+
+Dear Editors,
+
+We submit a revised version of "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs" [manuscript number], together with a summary of changes [and a response to the reports].
+
+The question, the model, and the error-correcting reservoir are those of the submitted version. That version ended with four open problems. This revision solves the first two and adds a result on noisy gates:
+
+1. An exact rate. The exponents of our upper and lower bounds differed by a factor of about 70 at q = 0.9. They are now equal at large k: each further fresh qubit multiplies the longest memory by the same factor, which we determine exactly, whatever the size and the dynamics of the reservoir.
+
+   After our submission, S. Senge (arXiv:2612.01141, result dated 11 November 2026) improved the lower bound of our first version with the compression that our new reservoir also uses. That proof gives the first term of the rate. We cite it; the other terms and the matching upper bound are new.
+
+2. No quantum advantage in the rate. A classical reservoir attains this rate, and the upper bound holds for every quantum reservoir. No quantum code can therefore exceed it.
+
+3. Consequences beyond reservoir computing. In a noisy circuit with k resets per layer and no feedback, only the last O(log n) + 2^(Λk) layers affect the final state, to leading order in the exponent. If resets are rare, noise accumulates between them and the same law gives a much lower limit.
+
+4. Noisy gates. At weak noise, memory can still grow exponentially with the number of fresh qubits when every two-qubit gate is noisy.
+
+Two points deserve your attention. First, the last step of the upper-bound proof and the reservoir that attains the rate are new, so the main proof is not the one that was submitted. Second, we have narrowed a claim. The submitted abstract extended the bound to any Markovian noisy dynamics without feedback. The bound needs noise with a depolarizing component, and energy relaxation can raise the limit; both the abstract and the text now say so.
+
+The Supplemental Material is shorter than before (12 instead of 19 pages) and contains the complete proofs. Code and data accompany the manuscript. The use of AI tools is disclosed in the Letter.
+
+Sincerely,
+Markus Baumann
+on behalf of Jonas Stein and Claudia Linnhoff-Popien
