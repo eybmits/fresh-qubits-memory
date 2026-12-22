@@ -48,7 +48,7 @@ Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unch
 \date{December 22, 2026}
 
 \begin{abstract}
-Fresh qubits, not size, set how long a quantum system under depolarizing noise can remember. With $k$ input qubits refreshed per step, no reservoir without feedback remembers longer than $2^{\Lambda k}$ steps at large $k$, to leading order in the exponent, whatever its size, dynamics, or encoding. We find the rate $\Lambda$ exactly; algorithmic cooling with ideal gates attains it. With weakly noisy two-qubit gates, memory can grow exponentially with $k$. The bound depends on the dynamics only via the entropy removed per step; it covers measurement-free error correction. Under energy relaxation, size counts too.
+Fresh qubits set how long a large quantum system under depolarizing noise can remember. With $k$ input qubits refreshed per step, no reservoir without feedback retains an input longer than $2^{\Lambda k}$ steps at large $k$, to leading order in the exponent, whatever its size, dynamics, or encoding. We find $\Lambda$ exactly; for one bit, algorithmic cooling with ideal gates attains it. Information about all inputs is at most linear in $k$. With weakly noisy two-qubit gates, memory can still grow exponentially with $k$. The limits cover measurement-free error correction; under energy relaxation, size counts too.
 \end{abstract}
 
 \maketitle
@@ -61,9 +61,9 @@ Fresh qubits, not size, set how long a quantum system under depolarizing noise c
 \centering
 \includegraphics{fig1.pdf}
 \caption{\textbf{Scope of the memory limit} (schematic).
-(a)~The upper bound of Theorem~\ref{thm:main} holds for every system in $\mathcal N$ (no classical memory or feedback), whatever its size and dynamics.
-(b)~One of them (star), an algorithmic-cooling reservoir, attains it to leading order in $k$.
-(c)~The longest memory of an input thus grows at rate $\Lambda=\Lambda(q^2)$ in all three sets [Fig.~\ref{fig:limit}(a)].}
+(a)~The upper bound of Theorem~\ref{thm:main} holds for every system in $\mathcal N$ (no other cooling, classical memory, or feedback) of any size.
+(b)~One of them (star), algorithmic cooling with ideal gates, attains it for one classical bit, to leading order in $k$.
+(c)~The longest memory of a bit (dashed) thus grows at rate $\Lambda=\Lambda(q^2)$ in all three sets. For a logical qubit, only the upper bound is proven.}
 \label{fig:scope}
 \end{figure}
 
@@ -78,36 +78,36 @@ Fresh qubits, not size, set how long a quantum system under depolarizing noise c
 \label{fig:overview}
 \end{figure*}
 
-The question is central to quantum reservoir computing (QRC). Reservoir computing processes time series by feeding inputs into a fixed physical system and training only a linear readout~\cite{Jaeger2001,Maass2002,JaegerHaas2004,Lukosevicius2009,Tanaka2019}; QRC uses interacting qubits~\cite{Fujii2017,Nakajima2019,Mujal2021} and has been realized on superconducting processors with up to 120 qubits~\cite{Chen2020,Suzuki2022,Yasuda2023,Hu2024,Monzani2024}. A reservoir can use a past input only as long as this input still influences its state. Noise weakens this influence at every time step, whereas reinitializing the input qubits removes entropy [Fig.~\ref{fig:overview}(b)]. A larger reservoir can spread information over more degrees of freedom, so one might expect size to compensate for noise.
+The question is central to quantum reservoir computing (QRC). Reservoir computing processes time series by feeding inputs into a fixed physical system and training only a linear readout~\cite{Jaeger2001,Maass2002,JaegerHaas2004,Lukosevicius2009,Tanaka2019}; QRC uses interacting qubits~\cite{Fujii2017,Nakajima2019,Mujal2021} and has been realized on superconducting processors with up to 120 qubits~\cite{Chen2020,Suzuki2022,Yasuda2023,Hu2024,Monzani2024}. A reservoir can use a past input only as long as that input influences the state. Noise weakens this influence at every time step, whereas reinitializing the input qubits removes entropy [Fig.~\ref{fig:overview}(b)].
 
-Old inputs eventually lose their influence~\cite{Jaeger2001,Boyd1985,MartinezPena2023,MorguiSancho2026}, and Markovian reservoirs forget exponentially fast~\cite{Sannia2026}, but how long memory can last has remained open. Dissipation and resets are recognized resources for QRC~\cite{Chen2020,Kubota2023,Sannia2024,Monzani2024,Freiheit2026}, and without fresh qubits, depolarizing noise permits only logarithmically deep computations~\cite{Aharonov1996,BenOr2013,StilckFranca2021,Mele2026}. Other bounds constrain the total number of qubits~\cite{Fawzi2022,Bharti2026}, the storage rate~\cite{Nayak2024}, Clifford circuits~\cite{Nelson2026}, or other resources~\cite{Pastawski2009,SinghDatta2026}, but not the number of fresh qubits per time step~\cite[Sec.~XI]{SM}.
+Old inputs eventually lose their influence~\cite{Jaeger2001,Boyd1985,MartinezPena2023,MorguiSancho2026}, and Markovian reservoirs forget exponentially fast~\cite{Sannia2026}, but how long memory can last has remained open. Dissipation and resets are recognized resources for QRC~\cite{Chen2020,Kubota2023,Sannia2024,Monzani2024,Freiheit2026}, and without fresh qubits, depolarizing noise permits only logarithmically deep computations~\cite{Aharonov1996,BenOr2013,StilckFranca2021,Mele2026}. Other bounds constrain the total number of qubits~\cite{Fawzi2022,Bharti2026}, the storage rate~\cite{Nayak2024}, Clifford circuits~\cite{Nelson2026}, or other resources~\cite{Pastawski2009,SinghDatta2026}, but not the number of fresh qubits per time step~\cite[Sec.~X]{SM}.
 
-Here we answer the question for depolarizing noise. Let $k$ input qubits be reinitialized at each time step, and let the noise keep the state of each qubit with probability $q$. The memory depth is the number of past inputs that still change the reservoir state by more than $\varepsilon$. Its maximum over reservoirs of any size is finite and grows exponentially with $k$ [Figs.~\ref{fig:scope}(c) and~\ref{fig:limit}(a)],
+Here we answer the question for depolarizing noise. Let $k$ input qubits be reinitialized at each time step, and let the noise keep the state of each qubit with probability $q$. The memory depth is how many steps back inputs can still change the reservoir state by more than $\varepsilon$. Its maximum over reservoirs of any size is finite and grows exponentially with $k$ [Figs.~\ref{fig:scope}(c) and~\ref{fig:limit}(a)],
 \begin{equation}
 W_{q,k}(\varepsilon)=2^{[1+o(1)]\Lambda(q^2)k}\quad\text{as }k\to\infty,
 \label{eq:main}
 \end{equation}
-with a rate $\Lambda(q^2)$ that we determine exactly. Retaining an input for $T\gg1$ time steps thus takes ${[1+o(1)]}\log_2T/\Lambda(q^2)$ reinitialized qubits per time step. That $O(\log T)$ suffice follows from von Neumann's majority votes~\cite{vonNeumann1956}; new are the necessity and the exact rate.
+with a rate $\Lambda(q^2)$ that we determine exactly. With ideal gates, retaining an input for $T$ steps thus takes about $\log_2T/\Lambda(q^2)$ reinitialized qubits per step, if this is large, and at least about $\log_2T/\log_2[1/(1-q)]$ retained ones [Eq.~\eqref{eq:size}]: 3.1 per reinitialized qubit at $q=0.9$ and 34 at $q=0.99$. In smaller systems, size is the limit. That $O(\log T)$ reinitialized qubits suffice follows from von Neumann's majority votes~\cite{vonNeumann1956}, and Ref.~\cite{Senge2026} improved the achievable rate; new are the necessity and the exact rate. The information about all inputs is at most linear in $k$ [Eq.~\eqref{eq:info}].
 
-Two properties make this limit relevant beyond QRC [Fig.~\ref{fig:scope}]. First, it is general: no unitary, encoding, entanglement, or size circumvents it. It covers Markovian dynamics with a local depolarizing component and no classical memory or feedback, provided all entropy removal is counted; examples are variational quantum recurrent neural networks~\cite{Takaki2021}, repeated-interaction models~\cite{Cattaneo2021}, and dynamic circuits with resets~\cite{Yasuda2023,Hu2024}, including measurement-free error correction~\cite{Heussen2024}. Second, it identifies the decisive resource: at fixed noise, only more fresh qubits per time step raise the limit.
+The limit is relevant beyond QRC [Fig.~\ref{fig:scope}]: no unitary, encoding, entanglement, or size circumvents it. It covers Markovian dynamics with a local depolarizing component and no classical memory or feedback, provided all entropy removal is counted; examples are recurrent and repeated-interaction circuits~\cite{Takaki2021,Cattaneo2021} and dynamic circuits with resets~\cite{Yasuda2023,Hu2024}, including measurement-free error correction~\cite{Heussen2024}. With $k$ resets per layer, the final state of such a circuit depends, within $\varepsilon$, only on its last $O_q(\log n)+2^{[1+o(1)]\Lambda(q^2)k}$ layers~\cite[Sec.~III]{SM}.
 
 \runin{Model.}A reservoir of $n$ qubits receives one classical input $u_t$ per time step $t$ [Fig.~\ref{fig:overview}(a),(b)]. At each step, the $k$ input qubits are reinitialized in the encoding state $\sigma(u_t)$, a unitary $U$ acts on all qubits, and every qubit undergoes depolarizing noise $\cD_q(\rho)=q\rho+(1-q)\tr(\rho)I/2$:
 \begin{equation}
 \rho_t=\cD_q^{\otimes n}\Bigl(U\bigl[\sigma(u_t)\otimes\tr_{\mathrm{in}}\rho_{t-1}\bigr]U^\dagger\Bigr),
 \label{eq:model}
 \end{equation}
-where $\tr_{\mathrm{in}}$ is the partial trace over the input register. A trained linear readout predicts $\hat y_{t+1}=\sum_iw_i\tr(O_i\rho_t)=\tr(F\rho_t)$. Both $\sigma(u)$ and $U$ are arbitrary, and $U$ may depend on the time step and the input, and even be a perfect gate on all $n$ qubits. This strengthens the upper bound but weakens the lower ones; Theorem~\ref{thm:gates} treats noisy gates.
+where $\tr_{\mathrm{in}}$ is the partial trace over the input register. A trained linear readout predicts $\hat y_{t+1}=\sum_iw_i\tr(O_i\rho_t)=\tr(F\rho_t)$. Both $\sigma(u)$ and $U$ are arbitrary; $U$ may depend on the time step and input and be a perfect gate on all $n$ qubits. This strengthens the upper bound but weakens the lower ones; Theorem~\ref{thm:gates} treats noisy gates.
 
 The input qubits enter our analysis only through the entropy that they remove. A channel $\cE$ with $\cE(I)\le2^bI$, where $I$ is the identity, lowers the entropy of any state by at most $b$ bits~\cite[Sec.~II]{SM}. Because $\sigma(u)\le I$, injecting the $k$ input qubits obeys this with $b=k$.
 
-Noise erases the initial state~\cite[Sec.~VIII]{SM}, so the reservoir eventually reaches a state that depends only on the input history $h=(\dots,u_{t-1},u_t)$, its \emph{echo state} $\rho(h)$~\cite{Jaeger2001,MartinezPena2023}. The \emph{memory depth} $W(\varepsilon)$ is the smallest number $L$ of time steps such that, at every time, any two input histories that agree on their last $L$ inputs lead to echo states with $\tfrac12\Norm{\rho(h)-\rho(h')}_1\le\varepsilon$. Inputs older than $W(\varepsilon)$ change every linear readout by at most $2\varepsilon\Norm F$, so the memory depth, unlike the memory capacity~\cite{Jaeger2002}, limits all readouts at once. We write $W_{q,k}(\varepsilon)$ for its maximum over $n$, $U$, and $\sigma$.
+Noise erases the initial state~\cite[Sec.~III]{SM}, so the reservoir eventually reaches a state that depends only on the input history $h=(\dots,u_{t-1},u_t)$, its \emph{echo state} $\rho(h)$~\cite{Jaeger2001,MartinezPena2023}. The \emph{memory depth} $W(\varepsilon)$ is the smallest number $L$ of time steps such that, at every time, any two input histories that agree on their last $L$ inputs lead to echo states with $\tfrac12\Norm{\rho(h)-\rho(h')}_1\le\varepsilon$. Inputs older than $W(\varepsilon)$ change every linear readout by at most $2\varepsilon\Norm F$, so the memory depth, unlike the memory capacity~\cite{Jaeger2002}, limits all readouts at once. We write $W_{q,k}(\varepsilon)$ for its maximum over $n$, $U$, and $\sigma$.
 
 \begin{figure*}[t]
 \centering
 \includegraphics{fig3.pdf}
 \caption{\textbf{The memory limit} at $q=0.9$ and $\varepsilon=0.01$.
-(a)~Rate, the exponent of the longest memory per input qubit. Explicit bounds~\cite{SM} converge to the exact rate (dashed). Squares: algorithmic-cooling reservoir with 6401 register qubits.
-(b)~Memory depth versus retained qubits. Algorithmic-cooling reservoirs (dots) gain less and less from size. No reservoir enters the red region [Eq.~\eqref{eq:size}] or exceeds the red mark for its $k$. Squares and dots are rigorous lower bounds.}
+(a)~The longest memory $W_{q,k}$ lies in the hatched band, between the upper bound for every $n$ and the memory guaranteed by 6401 register qubits~\cite{SM}. Boxes: best bounds at large $k$ (Theorem~\ref{thm:main}), $\Lambda=\Lambda(q^2)$.
+(b)~One input stream drives three reservoirs. Inputs older than $W_{q,k}$ (red) are out of reach for every reservoir with this $k$: A and B share the limit; C's is higher [see (a)]. Newer inputs (blue) can be within reach at large enough $n$, but not all at once [Eq.~\eqref{eq:info}]. At $q=0.99$, size would be the limit for A and C [Eq.~\eqref{eq:size}].}
 \label{fig:limit}
 \end{figure*}
 
@@ -121,45 +121,45 @@ $\log_2W(\varepsilon)\le k\Lambda(q^2)+O_{q,\varepsilon}(\sqrt k)$.\\[2pt]
 $\log_2[1+W(\varepsilon)]\ge k\Lambda(q^2)-O_{q,\varepsilon}(1+\log k)$.
 \end{theorem}
 
-Both bounds have the same leading term, so the rate is exact. At large $k$, each further input qubit multiplies the longest memory by $2^{\Lambda(q^2)}$ on average, or about 1300 at $q=0.9$, where $\Lambda=10.4$. The bounds are close only at large $k$: at $q=0.9$ and $\varepsilon=0.01$, $\log_2W_{q,k}$ lies between 996 and 1168 for $k=100$, but between 50 and 90 for $k=5$, and at $q=0.99$, the upper bound for $k=1$ is already $2^{402}$ steps~\cite{SM}.
+Both bounds have the same leading term, so the rate is exact. At large $k$, each further input qubit multiplies the longest memory by $2^{\Lambda(q^2)}$ on average, about 1300 at $q=0.9$, where $\Lambda=10.4$. The bounds are close only at large $k$: at $q=0.9$ and $\varepsilon=0.01$, $\log_2W_{q,k}$ lies between 996 and 1168 for $k=100$, but between 50 and 90 for $k=5$~\cite{SM}. At $q=0.99$, the upper bound for $k=1$ is already $2^{402}$ steps. The limit matters when refreshes are rare: if they come only every $P$ steps, $\Lambda(q^{2P})$ replaces $\Lambda(q^2)$, again exactly~\cite[Sec.~IX]{SM}. At $q=0.99$ and $P=100$, a memory of $10^6$ steps needs $k\ge24$.
 
-Theorem~\ref{thm:main}(ii) contradicts Ref.~\cite[Theorem~3]{Xiong2025scrambling}, which states that memory fades at a rate independent of $k$ under local Pauli noise; one step of its proof fails for general states~\cite[Sec.~XI]{SM}.
+Theorem~\ref{thm:main}(ii) contradicts Ref.~\cite[Theorem~3]{Xiong2025scrambling}, which states that memory fades at a rate independent of $k$ under local Pauli noise; one step of its proof fails for general states~\cite[Sec.~X]{SM}.
 
-\runin{Why no reservoir can remember longer.}A proof must exclude every way of protecting information: spreading it over many qubits, entangling it, or repairing it with the input qubits. We compare two reservoir states with different input histories and ask how distinguishable they are and how concentrated their difference is. Two properties of depolarizing noise~\cite{King2014,Cubitt2015} yield the bound.
+\runin{Why no reservoir can remember longer.}A proof must exclude every way of protecting information: spreading it over many qubits, entangling it, or repairing it with the input qubits. We compare two reservoir states with different input histories and ask how distinguishable they are and how concentrated their difference is.
 
 \emph{Step 1: Noise limits the purity.} We measure purity by $n-S_2(\rho)$, where $S_2$ is the R\'enyi-2 entropy; it is 0 for the completely mixed state and $n$ for a pure state. By hypercontractivity~\cite{King2014}, noise multiplies this quantity at every time step by at most $\theta=2q^2/(1+q^2)<1$, while the input qubits add at most $\theta k$. In every echo state, it is therefore at most $2kq^2/(1-q^2)$, whatever the size.
 
 \emph{Step 2: Noise erases differences that are not concentrated.} Low purity alone does not imply forgetting: $\ketbra00\otimes I/2^{n-1}$ and $\ketbra11\otimes I/2^{n-1}$ are almost completely mixed, yet perfectly distinguishable. By reverse hypercontractivity~\cite{Cubitt2015}, however, noise forces two states to overlap unless their difference is concentrated on a small part of the Hilbert space. If a measurement outcome has probability at least $\frac12$ in the completely mixed state, then after a layer of noise it has, for every state $\rho$, a probability of at least $c_p\nrm{2^n\rho}p$, for every $0<p<1-q^2$. Here $c_p>0$ depends only on $p$ and $q$, and $\nrm{2^n\rho}p=\{2^{-n}\tr[(2^n\rho)^p]\}^{1/p}$ is small if $\rho$ is concentrated, but the closer $p$ is to 1, the less concentration matters.
 
-\emph{Step 3: Concentration requires fresh qubits.} We follow the optimal measurement backward in time, starting with $p$ just below $1-q^2$. Each step back has two effects. The $k$ fresh qubits may have concentrated the state, which lowers the bound by at most a factor $2^{k(1-p)/p}$, and the layer of noise before them multiplies $1-p$ by $q^2$. Fresh qubits injected $j$ steps before the end thus lower the bound by at most a factor of about $2^{kq^{2j}/(1-q^{2j})}$, and the exponents sum to $k\Lambda(q^2)$. After $m\sim\log k$ steps, only the purity of the initial difference is left, which Step~1 limits while the trace distance exceeds $\varepsilon$. The two error probabilities of any measurement that distinguishes the states therefore have a sum
+\emph{Step 3: Concentration requires fresh qubits.} We follow the optimal measurement backward in time, starting with $p$ just below $1-q^2$. The $k$ fresh qubits may have concentrated the state, which lowers the bound by at most a factor $2^{k(1-p)/p}$, and the layer of noise before them multiplies $1-p$ by $q^2$. Fresh qubits injected $j$ steps before the end thus lower the bound by at most a factor of about $2^{kq^{2j}/(1-q^{2j})}$, and the exponents sum to $k\Lambda(q^2)$. After $m\sim\log k$ steps, only the purity of the initial difference is left, which Step~1 limits while the trace distance exceeds $\varepsilon$. The two error probabilities of any measurement that distinguishes the states therefore have a sum
 \begin{equation}
 e\ge2^{-k\Lambda(q^2)-O_{q,\varepsilon}(\sqrt k)},
 \label{eq:overlap}
 \end{equation}
-so every block of $m$ steps erases at least a fraction $e$ of the trace distance until it falls to $\varepsilon$. Repeating this gives Theorem~\ref{thm:main}(i) (End Matter)~\cite[Sec.~III]{SM}.
+so every block of $m$ steps erases at least a fraction $e$ of the trace distance until it falls to $\varepsilon$. Repeating this gives Theorem~\ref{thm:main}(i)~\cite[Sec.~III]{SM}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics{fig4.pdf}
 \caption{\textbf{Approaching the limit.}
 (a)~Error-correcting reservoir with stored copies $v$ ($r=3$, $k=5$).
-(b)~Memory depth of the error-correcting reservoir (exact single-qubit readout, $n=2k-2$) and of the algorithmic-cooling reservoir ($N=6401$, rigorous lower bounds). Broken lines: analytic lower bounds~\cite{SM}; gray: copies without repair.
+(b)~Memory depth of the error-correcting reservoir (exact single-qubit readout, $n=2k-2$) and of the algorithmic-cooling reservoir ($N=6401$, rigorous lower bounds). Broken lines: analytic lower bounds; gray: copies without repair.
 (c)~Reservoirs with $k=1$ (filled) or $k=2$ (open): algorithmic cooling (lower bounds, input-dependent $U$) and standard reservoirs (mean $\pm$ s.d., six realizations). (b),~(c)~$q=0.9$, $\varepsilon=0.01$.}
 \label{fig:attain}
 \end{figure*}
 
-\runin{A reservoir that attains the limit.}With classical reversible logic, the \emph{error-correcting reservoir}~\cite[Sec.~IV]{SM} already attains the exponential scaling. It stores a bit in $r$ copies and corrects it by majority vote~\cite{vonNeumann1956} [Fig.~\ref{fig:attain}(a)]: at every step, its unitary writes the majority into $r$ fresh ancillas and swaps them into the memory. The old copies are discarded at the next injection and carry the entropy out. Two further input qubits signal whether to store a new bit, so $k=r+2$. The bit is lost only if most copies flip within one time step. At $q=0.9$ and $\varepsilon=0.01$, the memory depth exceeds 300 steps for $k=5$ and two million for $k=15$ [Fig.~\ref{fig:attain}(b)].
+\runin{A reservoir that attains the limit.}With classical reversible logic, the \emph{error-correcting reservoir}~\cite[Sec.~IV]{SM} attains the exponential scaling [Fig.~\ref{fig:attain}(b)]. It stores a bit in $r$ copies and corrects it by majority vote~\cite{vonNeumann1956} [Fig.~\ref{fig:attain}(a)]: at every step, its unitary writes the majority into $r$ fresh ancillas and swaps them into the memory. The old copies are discarded at the next injection and carry the entropy out. Two further input qubits signal whether to store a new bit, so $k=r+2$.
 
-This reservoir replaces whole copies, which limits its rate to $\frac12\log_2[1/(1-q^2)]$, or 1.2 at $q=0.9$: 12\% of the exact rate, and only 1.3\% at $q=0.99$. At large $k$, the ratio $\log_2W/[k\Lambda(q^2)]$ grades any design. An \emph{algorithmic-cooling reservoir}, which stores the bit in the majority of a register of $N$ qubits, attains the full rate. At every step, as in algorithmic cooling~\cite{SchulmanVazirani1999,Boykin2002}, a reversible compression that depends on the input enlarges the majority, and all $k$ input qubits, reset to $\ket0$, carry the removed entropy out; one fixed $U$ attains the same rate. Until a new bit is stored, only noise can reverse the majority. A compression $j$ steps before the reversal lowers its probability by a factor of about $2^{kq^{2j}/(1-q^{2j})}$, just as fresh qubits do in Step~3. The bounds thus agree term by term, and no quantum code exceeds this classical rate~\cite[Secs.~III and~V]{SM}. At $q=0.9$, a register of 6401 qubits has $W\ge915$ for $k=1$ and $W\ge10^6$ for $k=2$ [Fig.~\ref{fig:attain}(b)], and $\log_2W\ge0.94\,k\Lambda(q^2)$ up to $k=13$ [Fig.~\ref{fig:limit}(a)].
+This reservoir replaces whole copies, which limits its rate to $\frac12\log_2[1/(1-q^2)]$, 12\% of the exact rate at $q=0.9$. Senge~\cite{Senge2026} instead keeps a register of $N\gg k$ copies, uses the fresh qubits only to compress their errors, and proves the rate $q^2/(1-q^2)$, or 41\% here, with numerical evidence for more. We show that such an \emph{algorithmic-cooling reservoir} attains the full rate. At every step, as in algorithmic cooling~\cite{SchulmanVazirani1999,Boykin2002}, an input-dependent reversible compression of the whole register enlarges the majority, and all $k$ input qubits, reset to $\ket0$, carry the removed entropy out; a fixed $U$ controlled by two input qubits attains the same rate. Until a new bit is stored, only noise can reverse the majority. A compression $j$ steps before the reversal lowers its probability by a factor of about $2^{kq^{2j}/(1-q^{2j})}$, just as fresh qubits do in Step~3. The proof in Ref.~\cite{Senge2026} counts only the last compression, $j=1$; together, all of them match the upper bound term by term, and no quantum code exceeds this classical rate~\cite[Secs.~III and~V]{SM}. At $q=0.9$, a register of 6401 qubits reaches $\log_2W\ge0.94\,k\Lambda(q^2)$ up to $k=13$ [Fig.~\ref{fig:attain}(b)]~\cite[Fig.~S1]{SM}.
 
-Size cannot raise the limit, but it is needed to reach it. Noise replaces all $n-k$ retained qubits by random ones at once with probability $(1-q)^{n-k}$, so~\cite[Sec.~III]{SM}
+Size cannot raise the limit [Fig.~\ref{fig:limit}(b)], but it is needed to reach it. Noise randomizes all $n-k$ retained qubits at once with probability $(1-q)^{n-k}$, so~\cite[Sec.~III]{SM}
 \begin{equation}
 W(\varepsilon)\le\Bigl\lceil(1-q)^{-(n-k)}\ln\frac1\varepsilon\Bigr\rceil.
 \label{eq:size}
 \end{equation}
-The full rate thus requires at least about $k\Lambda(q^2)/\log_2[1/(1-q)]$ retained qubits, $3.1k$ at $q=0.9$, and an algorithmic-cooling reservoir whose register grows faster than $k$ attains it~\cite[Sec.~V]{SM} [Fig.~\ref{fig:limit}(b)].
+At weak noise, the full rate thus needs at least about $0.35\,k/(1-q)$ retained qubits. With algorithmic cooling, any register that grows faster than $k$ attains the rate~\cite[Secs.~III and~V]{SM}.
 
-\runin{Noisy gates.}With noisy gates, a single fault in the majority vote can flip every copy, so each new copy needs a vote of its own~\cite{vonNeumann1956,Taylor1968,Kuznetsov1973}. Randomly wired layers of such votes preserve a bit even at logarithmic size~\cite{Makur2020}.
+\runin{Noisy gates.}With noisy gates, a single fault in the majority vote can flip every copy, so each new copy needs its own vote~\cite{vonNeumann1956,Taylor1968,Kuznetsov1973}.
 
 \begin{theorem}[Noisy gates]\label{thm:gates}
 Let every time step reinitialize $k$ qubits, apply one layer of two-qubit gates to disjoint pairs of qubits, and depolarize every qubit by $\cD_q$. For $1-q\le10^{-4}$, every $k\ge1$, and $0<\varepsilon<1$, there is such a reservoir with $n\le0.0075\,k/(1-q)$ qubits and
@@ -169,24 +169,22 @@ W(\varepsilon)\ge\frac{1-\varepsilon}4\exp\Bigl[2.5\times10^{-5}\,\frac k{1-q}\B
 \end{equation}
 \end{theorem}
 
-Our construction repeatedly replaces each of $N$ data qubits by the majority of three randomly chosen old ones, computed with its own pair of fresh qubits (End Matter). Collecting these takes about $2N/k$ steps, so noise allows $N\sim k/(1-q)$, and the bit is lost only if a finite fraction of the data qubits is corrupted at once. A refined upper bound shows that the exponent in Eq.~\eqref{eq:gates} is optimal at weak noise up to a large constant and a doubly logarithmic factor (Appendix~C); such gates then cannot reach the rate of Theorem~\ref{thm:main}~\cite[Sec.~VI]{SM}.
+Our construction repeatedly replaces each of $N$ data qubits by the majority of three randomly chosen old ones~\cite{Makur2020}, computed with its own pair of fresh qubits~\cite[Fig.~S2]{SM}. Collecting these takes about $2N/k$ steps, which must stay well below $1/(1-q)$, so $N\sim k/(1-q)$; the bit is lost only if a finite fraction of the data qubits is corrupted at once. A refined upper bound shows that the exponent in Eq.~\eqref{eq:gates} is optimal at weak noise up to a large constant and a doubly logarithmic factor; such gates cannot reach the rate of Theorem~\ref{thm:main}~\cite[Sec.~VI]{SM}. At $1-q=10^{-4}$ and $\varepsilon=0.01$, Eq.~\eqref{eq:gates} exceeds the memory of an idle qubit only for $k\ge49$. In simulations, 40 qubits exceed it 3.9-fold at $1-q=0.004$ and $k=1$.
 
-\runin{How much information a reservoir can hold.}The memories above hold one bit; real tasks require many inputs at once. One layer of noise multiplies $n-S(\rho)$, where $S$ is the von Neumann entropy, by at most $q^2$~\cite{King2014,Kastoryano2013,MullerHermes2016}, and the input qubits add at most $k$ bits. The mutual information between input history and echo state thus obeys, at any size,
+\runin{How much information a reservoir can hold.}The memories above keep one bit; real tasks require many inputs at once, where a second limit can be tighter. One layer of noise multiplies $n-S(\rho)$, where $S$ is the von Neumann entropy, by at most $q^2$~\cite{King2014,Kastoryano2013,MullerHermes2016}, and the input qubits add at most $k$ bits. The mutual information between input history and echo state thus obeys, at any size,
 \begin{equation}
 I\bigl(h:\rho(h)\bigr)\le\frac{kq^2}{1-q^2}\ \text{bits},
 \label{eq:info}
 \end{equation}
-or $4.3k$ at $q=0.9$, of which a shift register reaches about 80\%~\cite[Sec.~VII]{SM}. If the inputs of Fig.~\ref{fig:overview}(a) are independent random bits, each read with 1\% error from one copy of the state, the forecast needs $k\ge22$.
+or $4.3k$ at $q=0.9$, of which a shift register reaches about 80\%~\cite[Sec.~VII]{SM}. If the inputs of Fig.~\ref{fig:overview}(a) are independent random bits, each read with 1\% error from one copy of the state, the forecast needs $k\ge22$, whereas $k=2$ suffices to keep one bit.
 
-\runin{Standard reservoirs operate far below the limit.}We simulated transverse-field Ising reservoirs with random all-to-all couplings~\cite{Fujii2017,Nakajima2019,MartinezPena2021} and Haar-random unitaries~\cite[Sec.~X]{SM}. Size barely extends their memory [Fig.~\ref{fig:attain}(c)]: with one input qubit, the Ising reservoir remembers 16 to 18 steps on average for $n=3$ to $9$, whereas algorithmic cooling with the same $k$ reaches 680 at $n=8$. More input qubits even shorten the Ising memory, because reinitialization erases what they stored: at $n=8$, it falls from 18 steps for $k=1$ to 13 for $k=2$, where a large algorithmic-cooling reservoir reaches $10^6$.
+\runin{Standard reservoirs operate far below the limit.}We simulated transverse-field Ising reservoirs with random all-to-all couplings~\cite{Fujii2017,Nakajima2019,MartinezPena2021} and Haar-random unitaries~\cite[Sec.~VIII]{SM}. Size barely extends their memory [Fig.~\ref{fig:attain}(c)]: with $k=1$, Ising reservoirs remember 16 to 18 steps on average for $n=3$ to $9$, whereas algorithmic cooling with input-dependent $U$ reaches 680 at $n=8$.
 
-\runin{Other noise and error correction.}Theorem~\ref{thm:main}(i) also covers other noise and other ways of removing entropy: with a fixed local depolarizing component, additional channels with $\cE(I)\le2^bI$ per time step replace $k$ by $k+b$, or by its average if the supply varies periodically~\cite[Sec.~IX]{SM}. A steady supply is best: refreshing $2k$ qubits every second step lowers the rate by 29\% at $q=0.9$. Unital processes, such as Pauli and coherent errors and projective measurements whose outcomes enter only the readout of the same time step~\cite{Mujal2023}, have $b=0$. For Pauli errors biased toward dephasing, $0<p_X=p_Y\le p_Z<p_I$, all of Theorem~\ref{thm:main} holds unchanged with $q=1-4p_X$. In contrast, every qubit reset adds 1 to $b$, and amplitude damping with probability $0<\gamma<1$ adds $n\log_2(1+\gamma)$. With ideal gates, relaxing idle qubits can then act as a refrigerator~\cite{BenOr2013}, and a reservoir with two input qubits can remember for a time exponential in $n$. This extends two of the three noise classes of Ref.~\cite{BenOr2013} to a finite supply of fresh qubits: under generic unital noise, $k$ and not $n$ limits the memory of inputs; under noise that also cools, it can grow with $n$. Measurement-free error correction with $k$ fresh ancillas per round protects a logical bit for at most $O_q(\log n)+2^{[1+o(1)]\Lambda(q^2)k}$ rounds. Memory can exceed the limit with classical syndrome feedback, non-Markovian noise~\cite{Sannia2026}, or no depolarizing component.
+\runin{Other noise and error correction.}Theorem~\ref{thm:main}(i) also covers other noise and entropy removal: with a fixed local depolarizing component, additional channels with $\cE(I)\le2^bI$ per time step replace $k$ by $k+b$~\cite[Sec.~IX]{SM}. Unital processes, such as Pauli and coherent errors and projective measurements whose outcomes enter only the readout of the same time step~\cite{Mujal2023}, have $b=0$. For Pauli errors biased toward dephasing, $0<p_X=p_Y\le p_Z<p_I$, Theorem~\ref{thm:main} holds unchanged with $q=1-4p_X$. Every qubit reset adds 1 to $b$, and amplitude damping with probability $0<\gamma<1$ adds $n\log_2(1+\gamma)$. With ideal gates, relaxing idle qubits can then act as a refrigerator~\cite{BenOr2013}, and memory can be exponential in $n$ at $k=2$. Measurement-free error correction with $k$ fresh ancillas per round obeys Corollary~S5~\cite{SM}. Memory can exceed the limit with classical syndrome feedback, non-Markovian noise~\cite{Sannia2026}, or no depolarizing component.
 
-\runin{Conclusion.}Under depolarizing noise without classical memory or feedback, how long a quantum system can at best remember its inputs is decided not by how many qubits it has, but by how many it can refresh. We have found the exact rate: like the capacity of a communication channel, $\Lambda(q^2)$ is a sharp threshold set by the noise alone. At large $k$, ideal gates achieve memories of $2^{Rk}$ time steps for every $R<\Lambda(q^2)$, and no dynamics does for $R>\Lambda(q^2)$. Better devices increase $q$ and with it this rate, but noisy gates lower what is attainable, and under energy relaxation, size can count too.
+\runin{Conclusion.}Under depolarizing noise without classical memory or feedback, how long a large quantum system can at best remember an input is decided by how many qubits it can refresh. We have found the exact rate: like the capacity of a communication channel, $\Lambda(q^2)$ is a sharp threshold set by the noise alone. With ideal gates, one bit can be kept for $2^{Rk}$ steps for every $R<\Lambda(q^2)$ at large $k$, and no dynamics does this for $R>\Lambda(q^2)$. The same holds for reversible classical memories with independent bit flips.
 
-Because classical logic attains it, the limit is also exact for reversible classical memories with ideal gates and independent bit flips. It concerns how far back a task can reach, not how well a reservoir processes its inputs~\cite{Cao2026}. Appendix~C lists open problems.
-
-The limit is a scaling law, not a forecast for small devices. It tells how much memory each further fresh qubit can provide, and how far a design falls short.
+Later work can use this in three ways. The bound needs only the entropy that a protocol removes, so it covers any new feedback-free scheme for reset, cooling, or error correction. Following a measurement backward in time also limits how many layers of a noisy circuit affect its final state. The exact rate is a benchmark for ideal gates: the error-correcting reservoir reaches 12\% of it at $q=0.9$. The main open questions are the best rate with noisy gates, whether a code attains the limit for a logical qubit, and how long many inputs can be kept at once~\cite[Sec.~XI]{SM}.
 
 \begin{acknowledgments}
 \runin{Data availability.}Code and data behind all numbers and data figures are provided with the Supplemental Material~\cite{SM} and in the code repository~\cite{CodeRepository}.
@@ -194,65 +192,9 @@ The limit is a scaling law, not a forecast for small devices. It tells how much 
 \runin{AI Use Disclosure.}Claude Opus 5.5 and 5.6 (Anthropic) assisted with derivations and proofs, manuscript preparation, checks of references, and simulation and plotting code. Markus Baumann reviewed the outputs and takes responsibility for the final content.
 \end{acknowledgments}
 
-% References cited only in the End Matter, then those cited only in the Supplemental Material (through the note of
-% Ref. SM); the \nocite lets a single BibTeX run of the Letter alone find them, with the same numbering.
-\nocite{HansenPedersen2003,Razborov2004}
-\nocite{Mossel2006,Hoeffding1963,SchulmanMorWeinstein2005,Gordon1941,Karr1975,Draper2000,Anshu2026,Narayanan2024,Tanabe2026,Ganguli2008,Toyoizumi2012,Xiong2025,Dao2026}
+% References cited only in the Supplemental Material (through the note of Ref. SM); the \nocite lets a single BibTeX run of the Letter alone find them, with the same numbering.
+\nocite{Cao2026,HansenPedersen2003,Mossel2006,Hoeffding1963,SchulmanMorWeinstein2005,Gordon1941,Karr1975,Draper2000,Tanabe2026,Ganguli2008,Toyoizumi2012}
 \bibliography{refs}
-
-%======================================================================
-% END MATTER
-%======================================================================
-\onecolumngrid
-\begin{center}
-\rule{0pt}{2.5ex}\textbf{\large End Matter}
-\end{center}
-\twocolumngrid
-\setcounter{equation}{0}
-\renewcommand{\theequation}{A\arabic{equation}}
-\renewcommand{\theHequation}{A\arabic{equation}}
-
-\runin{Appendix A: Proof of the upper bound.}Let $\tau(X)=2^{-n}\tr X$, $\nrm Gp=(\tau G^p)^{1/p}$ for $G\ge0$, $x=q^2$, and $\Nq=\cD_q^{\otimes n}$. Two echo states with trace distance $D$ obey $2^n(\rho-\rho')=D(G_+-G_-)$ with orthogonal $G_\pm\ge0$ and $\tau G_\pm=1$. After a common block $\Psi$ of $m$ time steps, their distance is $D(1-e)$, where $e$ is the smallest possible sum $\tau[(I-M)\Psi G_+]+\tau[M\Psi G_-]$ of the two error probabilities of a two-outcome measurement $\{M,I-M\}$. Since $\tau M$ or $\tau(I-M)$ is at least $\frac12$, $e\ge\tau[M\Psi G]$ for some $0\le M\le I$ with $\tau M\ge\frac12$ and $G=G_+$ or $G_-$. Three inequalities for $G\ge0$, $\tau M\ge\frac12$, and $0<\eta,p<1$ bound this:
-\begin{align}
-\tau[M\Nq(G)]&\ge2^{-1/\eta}\,\nrm Gp\quad\text{if }(1-\eta)(1-p)=x,\label{eq:A-test}\\
-\nrm{\cE G}p&\ge2^{-k(1-p)/p}\,\nrm Gp,\label{eq:A-budget}\\
-\nrm{\Nq G}p&\ge\nrm G{p'}\quad\text{if }1-p'=x(1-p).\label{eq:A-noise}
-\end{align}
-The first and the last are reverse hypercontractivity~\cite{Cubitt2015}; the second follows from $\cE(I)\le2^kI$ and Jensen's operator inequality~\cite{HansenPedersen2003}. Equation~\eqref{eq:A-test} removes the measurement and the last layer of noise; Eqs.~\eqref{eq:A-budget} and~\eqref{eq:A-noise} then remove injections and noise layers in turn, with $1-p_j=x^j/(1-\eta)$ at injection $j$ from the end:
-\begin{equation}
-e\ge2^{-1/\eta-k\sum_{j=1}^mx^j/(1-\eta-x^j)}\,\nrm G{p_m}.
-\label{eq:A-block}
-\end{equation}
-Because $\ln\tau G^p$ is convex in $p$, $\nrm G{p_m}\ge\nrm G2^{-a}$ with $a=2x^m/(1-\eta-x^m)$, and Step~1 gives $\nrm G2\le2^{kx/(1-x)}/D$. With $\eta\sim k^{-1/2}$ and $m\sim\log k$, Eq.~\eqref{eq:A-block} becomes Eq.~\eqref{eq:overlap} for every $D>\varepsilon$. If $\delta$ is this bound on $e$, $\lceil\delta^{-1}\ln(1/\varepsilon)\rceil$ blocks reduce $D$ to $\varepsilon$, which proves Theorem~\ref{thm:main}(i).
-
-\emph{Why the bounds match.} In the algorithmic-cooling reservoir, let $y\sqrt N$ be the excess of majority over minority bits. Compression raises $y^2$ by about $2k\ln2$, and $j$ layers of noise reverse the majority with probability about $e^{-q^{2j}y^2/[2(1-q^{2j})]}$. This gives the factor of Step~3.
-
-\runin{Appendix B: Memory built from noisy gates.}The vote of each new data qubit uses its own pair of fresh qubits [Fig.~\ref{fig:gates}(a)]; the old data leave through the input register. Random wiring makes it rare that two corrupted qubits enter the same vote, so faults seldom spread [Fig.~\ref{fig:gates}(b)].
-
-The constants of Theorem~\ref{thm:gates} are far from optimal: at $1-q=10^{-4}$, Eq.~\eqref{eq:gates} beats an idle qubit only for $k\ge49$. In simulations, memory grows exponentially at much stronger noise [Fig.~\ref{fig:gates}(c)]: at $1-q=0.004$ and $k=1$, 40 qubits remember 3.9 times as long as an idle one, and each further fresh qubit adds a factor of about four. Devices with parallel gates, long-range connectivity, and mid-circuit resets could test this. For $1-q>\frac12$, memory lasts only $O(\log k)$ layers~\cite{Razborov2004,SM}.
-
-\runin{Appendix C: Open problems.}Rates are $\log_2W/k$ at large $k$; the bounds are the best known to us.
-(i)~\emph{Unequal Pauli errors.} For $0<p_X<p_Y\le p_Z\le p_I$, the rate lies between $\Lambda([1-2(p_X+p_Y)]^2)$ and $\Lambda([1-4p_X]^2)$.
-(ii)~\emph{Noisy two-qubit gates.} At weak noise, it lies between $3.6\times10^{-5}/(1-q)$ and $\{\ln\log_2\frac1{1-q}+O_\varepsilon(1)\}/[2(1-q)]$. Is it $c/(1-q)$?
-(iii)~\emph{A logical qubit.} For recovery with fidelity above $\frac56$, the rate is at most $\Lambda(q^2)$, and zero for $q\le\frac23$ (no cloning~\cite{SM}). What is it at weak noise?
-(iv)~\emph{Many bits.} One bit lasts up to $2^{[1+o(1)]\Lambda(q^2)k}$ steps, and no state holds more than $kq^2/(1-q^2)$ bits. What lies between?
-(v)~\emph{Energy relaxation.} With damping $\gamma$, $\log_2W\le\Lambda(q^2)[k+n\log_2(1+\gamma)]$ to leading order, and Eq.~\eqref{eq:size} still holds. What is attainable?
-(vi)~\emph{Feedback.} A measured bit that is as noisy as a qubit counts as at most one fresh qubit~\cite{SM}. What does a less noisy one add?
-
-% Fig. 5 is set in place, across both columns, below the appendices
-\onecolumngrid
-\vspace{8pt}
-\noindent\begin{minipage}{\textwidth}
-\makeatletter\def\@captype{figure}\makeatother
-\setlength{\abovecaptionskip}{4pt}
-\centering
-\includegraphics{fig5.pdf}
-\caption{\textbf{Memory built from noisy gates.}
-(a)~Renewal of one data qubit: controlled phases add three old data qubits to a counter of two fresh qubits, and an inverse Fourier transform $F^\dagger$ writes the majority into one of these, the new data qubit.
-(b)~A new data qubit is corrupted (red) only by a fault of its own or by two corrupted inputs.
-(c)~Simulated memory depth in gate layers ($\varepsilon=0.01$, best size with $n\le160$); short lines on the left mark an idle qubit.}
-\label{fig:gates}
-\end{minipage}
 
 %======================================================================
 % SUPPLEMENTAL MATERIAL
@@ -291,34 +233,25 @@ Markus Baumann\,\orcidlink{0009-0007-3575-1006}, Jonas Stein\,\orcidlink{0000-00
 Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
 \end{center}
 
-Section~\ref{sm:overview} explains the idea of the proof in words. Sections~\ref{sm:tools} and~\ref{sm:upper} prove Theorem~\ref{thm:main}(i) and the size limit. Section~\ref{sm:rep} analyzes the error-correcting reservoir, and Sec.~\ref{sm:collective} proves Theorem~\ref{thm:main}(ii) and bounds the register size. Section~\ref{sm:gates} proves Theorem~\ref{thm:gates}, and Sec.~\ref{sm:info} the limits on information and memory capacity. Section~\ref{sm:washoutlogn} treats the washout, Sec.~\ref{sm:budget} other noise and other ways of removing entropy, Sec.~\ref{sm:numerics} the simulations, and Sec.~\ref{sm:prior} earlier work. Equations, figures, tables, and statements carry the prefix S; numbers without it refer to the main text.
+Sections~\ref{sm:overview}--\ref{sm:upper} prove Theorem~\ref{thm:main}(i) and the size limit, Secs.~\ref{sm:rep} and~\ref{sm:collective} analyze the two reservoirs and prove Theorem~\ref{thm:main}(ii), and Sec.~\ref{sm:gates} proves Theorem~\ref{thm:gates}. Sections~\ref{sm:info}--\ref{sm:open} treat information limits, simulations, other noise, earlier work, and open problems. Equations, figures, tables, and statements carry the prefix S; numbers without it, and all reference numbers, refer to the main text.
 
 %======================================================================
-\section{How the proof works}
+\section{Idea of the proof}
 \label{sm:overview}
 %======================================================================
 
-The upper bound of Theorem~\ref{thm:main} rests on a single statement: as long as two echo states are more than $\varepsilon$ apart in trace distance, every block of about $\log k$ time steps shrinks this distance by at least a fixed fraction, for any reservoir dynamics. The difficulty is that neither of the two obvious ways to measure a difference shrinks on its own.
-\begin{itemize}\setlength\itemsep{0pt}
-\item The \emph{trace distance}, which says how well two states can be distinguished, can barely change in one time step: a bit stored in many redundant copies passes a layer of noise almost intact.
-\item The \emph{2-norm}, which is large when a difference is concentrated on a small part of the Hilbert space, can even grow, because the fresh input qubits make the state purer.
-\end{itemize}
-The proof combines the two in the three steps of the main text.
-\begin{enumerate}\setlength\itemsep{0pt}
-\item \emph{Noise limits the purity} of every echo state (Lemma~\ref{lem:caps}).
-\item \emph{One layer of noise erases a fixed fraction of every difference that is not concentrated}, because it forces every measurement that distinguishes the states to err [Eq.~\eqref{eq:S-rhc2}].
-\item \emph{Concentration requires fresh qubits.} We follow the optimal measurement backward through a block (Heisenberg picture) and bound how much concentration every fresh qubit may have created; the total is $k\Lambda(q^2)$ bits (Proposition~\ref{prop:block}). What is left at the start of the block is the purity of the difference, normalized by the trace distance; Step~1 limits it as long as this distance exceeds $\varepsilon$ (Theorem~\ref{thm:explicit}).
-\end{enumerate}
-The proof rests on two known inequalities for depolarizing noise, hypercontractivity~\cite{King2014} in Step~1 and reverse hypercontractivity~\cite{Cubitt2015} in Steps 2 and~3, and on Jensen's operator inequality~\cite{HansenPedersen2003}; the rest is elementary. The algorithmic-cooling reservoir of Sec.~\ref{sm:collective} matches this bound: the compression $j$ steps before the end makes the loss of its bit less likely by the same factor that Step~3 assigns to the fresh qubits injected then.
+The upper bound rests on one statement: as long as two echo states are more than $\varepsilon$ apart in trace distance, every block of about $\log k$ time steps shrinks this distance by at least a fraction that depends on neither the size nor the dynamics of the reservoir. The difficulty is that neither of the two obvious ways to measure a difference shrinks on its own. The \emph{trace distance}, which says how well two states can be distinguished, can barely change in one time step: a bit stored in many copies passes a layer of noise almost intact. The \emph{2-norm}, which is large when a difference is concentrated on a small part of the Hilbert space, can even grow, because the fresh input qubits make the state purer.
+
+The proof combines the two. Noise limits the purity of every echo state (Step~1 of the main text, Lemma~\ref{lem:caps}) and erases a fixed fraction of every difference that is not concentrated [Step~2, Eq.~\eqref{eq:S-rhc2}], and concentration requires fresh qubits (Step~3, Proposition~\ref{prop:block}). The only outside results are the hypercontractivity and reverse hypercontractivity of depolarizing noise~\cite{King2014,Cubitt2015} and Jensen's operator inequality~\cite{HansenPedersen2003}.
 
 %======================================================================
 \section{Tools}
 \label{sm:tools}
 %======================================================================
 
-\paragraph*{Notation.} For an operator $X$ on $n$ qubits, let $d=2^n$, $\tau(X)=\tr(X)/d$, and $\nrm Xp=(\tau|X|^p)^{1/p}$, so that $\nrm Ip=1$. For $0<p<1$, we use the same formula for positive operators, although it is not a norm. For $G\ge0$, the function $p\mapsto\ln\tau G^p$ is convex; we call this log-convexity. We write $x=q^2$ and $\Nq=\cD_q^{\otimes n}$. A state $\rho$ enters as $d\rho$, with $\tau(d\rho)=1$, and $\log_2\tau(d\rho)^p=(p-1)[n-S_p(\rho)]$ with the R\'enyi entropy $S_p$. All logarithms without a base are natural.
+\paragraph*{Notation.} For an operator $X$ on $n$ qubits, let $d=2^n$, $\tau(X)=\tr(X)/d$, and $\nrm Xp=(\tau|X|^p)^{1/p}$, so that $\nrm Ip=1$. For $0<p<1$, we use the same formula for positive operators, although it is not a norm. For $G\ge0$, the function $p\mapsto\ln\tau G^p$ is convex; we call this log-convexity. We write $x=q^2$ and $\Nq=\cD_q^{\otimes n}$. A state $\rho$ enters as $d\rho$, with $\tau(d\rho)=1$, and $\log_2\tau(d\rho)^p=(p-1)[n-S_p(\rho)]$ with the R\'enyi entropy $S_p$. All logarithms without a base are natural, and $D(\alpha\Vert\beta)=\alpha\ln\frac\alpha\beta+(1-\alpha)\ln\frac{1-\alpha}{1-\beta}$.
 
-\paragraph*{Entropy removal.} We say that a channel $\cE$ \emph{removes at most $b$ bits of entropy} if $\cE(I)\le2^bI$, that is, if the max-relative entropy of $\cE(I/d)$ with respect to $I/d$ is at most $b$. By the following lemma, $\cE$ then lowers the entropy of any state by at most $b$ bits. The injection $\cE(X)=U[\sigma(u)\otimes\tr_{\mathrm{in}}X]U^\dagger$ has $b=k$, because $\sigma(u)\le I$, and unital channels have $b=0$. A time step is $\Nq\circ\cE$, where $\cE$ may differ from step to step.
+\paragraph*{Entropy removal.} We say that a channel $\cE$ \emph{removes at most $b$ bits of entropy} if $\cE(I)\le2^bI$; by the following lemma, it then lowers the entropy of any state by at most $b$ bits. The injection $\cE(X)=U[\sigma(u)\otimes\tr_{\mathrm{in}}X]U^\dagger$ has $b=k$, because $\sigma(u)\le I$, and unital channels have $b=0$. A time step is $\Nq\circ\cE$, where $\cE$ may differ from step to step.
 
 \begin{lemma}[Entropy removal]\label{lem:budget}
 Let $\cE$ remove at most $b$ bits of entropy, and let $G\ge0$. Then $\tau(\cE G)^p\ge2^{-b(1-p)}\,\tau G^p$ for $0<p<1$, and $\tau(\cE G)^p\le2^{b(p-1)}\,\tau G^p$ for $1\le p\le2$. Hence $S_p(\cE\rho)\ge S_p(\rho)-b$ for every state $\rho$ and $0<p\le2$.
@@ -328,7 +261,7 @@ Let $\cE$ remove at most $b$ bits of entropy, and let $G\ge0$. Then $\tau(\cE G)
 The map $\cF=2^{-b}\cE$ is completely positive with $\cF(I)\le I$. The function $t^p$ vanishes at $t=0$ and is operator concave for $0<p<1$ and operator convex for $1\le p\le2$, so Jensen's operator inequality~\cite[Corollary~2.3]{HansenPedersen2003} gives $\cF(G)^p\ge\cF(G^p)$ in the first case and $\cF(G)^p\le\cF(G^p)$ in the second. Take $\tau$, which $\cE$ preserves, and multiply by $2^{bp}$. For $G=d\rho$, dividing the logarithm by $p-1$ gives the last claim; the case $p=1$ follows as a limit.
 \end{proof}
 
-\paragraph*{Two properties of depolarizing noise.} For $G,M\ge0$, the layer $\Nq$ obeys
+\paragraph*{Hypercontractivity of depolarizing noise.} For $G,M\ge0$, the layer $\Nq$ obeys
 \begin{align}
 \nrm{\Nq G}s&\le\nrm G{1+x(s-1)}&&(s\ge1),\label{eq:S-king}\\
 \nrm{\Nq G}a&\ge\nrm Gc&&(0<a<c<1,\ 1-c=x(1-a)),\label{eq:S-rhc}\\
@@ -345,7 +278,7 @@ If every time step removes at most $b$ bits of entropy, every state that the sys
 \end{lemma}
 
 \begin{proof}
-For $G=d\rho$ and $c=1+x(s-1)$, Eq.~\eqref{eq:S-king} reads $n-S_s(\Nq\rho)\le(sx/c)[n-S_c(\rho)]$. By Lemma~\ref{lem:budget}, $\cE$ adds at most $b$ bits to $n-S_c$. For $s=2$, $S_c\ge S_2$ gives $a_t\le\theta(a_{t-1}+b)$ for $a_t=n-S_2(\rho_t)=\log_2\nrm{d\rho_t}2^2$, with $\theta=2x/(1+x)<1$. After $t$ steps,
+For $G=d\rho$ and $c=1+x(s-1)$, Eq.~\eqref{eq:S-king} reads $n-S_s(\Nq\rho)\le(sx/c)[n-S_c(\rho)]$. By Lemma~\ref{lem:budget}, $\cE$ adds at most $b$ bits to $n-S_c$. For $s=2$, $S_c\ge S_2$ gives $\phi_t\le\theta(\phi_{t-1}+b)$ for $\phi_t=n-S_2(\rho_t)=\log_2\nrm{d\rho_t}2^2$, with $\theta=2x/(1+x)<1$. After $t$ steps,
 \begin{equation}
 n-S_2(\rho_t)\le\frac{2bx}{1-x}+\theta^t\,n ,
 \label{eq:S-washout}
@@ -358,9 +291,11 @@ since $\theta b/(1-\theta)=2bx/(1-x)$, and $t\to\infty$ gives the first bound. F
 \label{sm:upper}
 %======================================================================
 
-\paragraph*{Echo states.} With probability $(1-q)^n$, one layer of noise replaces all $n$ qubits by completely mixed ones, so every step multiplies the trace distance of two states by at most $1-(1-q)^n$. States started at earlier and earlier times therefore converge to a limit that depends only on the input history, the echo state. Lemma~\ref{lem:caps} applies to echo states.
+\paragraph*{Echo states.} With probability $(1-q)^n$, one layer of noise replaces all $n$ qubits by completely mixed ones, so every step multiplies the trace distance of two states by at most $1-(1-q)^n$. States started at earlier and earlier times therefore converge to the echo state, which depends only on the input history and obeys Lemma~\ref{lem:caps}.
 
 \subsection{A measurement followed backward in time}
+
+We start from the measurement that best distinguishes two states at the end of a block of $m$ steps and undo the steps one by one; the index $j$ counts backward from the end. The free parameter $\eta$ balances two costs. For small $\eta$, the exponent $p_1$ below approaches the best value $1-q^2$, but the measurement costs $1/\eta$ bits.
 
 \begin{proposition}[Overlap after a block]\label{prop:block}
 Let $\Psi=\Nq\cE_1\,\Nq\cE_2\cdots\Nq\cE_m$ be a block of $m$ time steps, where $\cE_j$ acts $j$ steps before the end and removes at most $b_j$ bits of entropy. Let $0<\eta<1-x$ and $p_j=1-x^j/(1-\eta)$. For every $G\ge0$ and every $0\le M\le I$ with $\tau M\ge\frac12$,
@@ -371,26 +306,21 @@ Let $\Psi=\Nq\cE_1\,\Nq\cE_2\cdots\Nq\cE_m$ be a block of $m$ time steps, where 
 \end{proposition}
 
 \begin{proof}
-All $p_j$ lie in $(0,1)$. Let $G_j$ be the operator on which $\cE_j$ acts, so $G_m=G$ and $G_{j-1}=\Nq\cE_jG_j$. Since $(1-\eta)(1-p_1)=x$, Eq.~\eqref{eq:S-rhc2} gives $\tau[M\,\Nq\cE_1G_1]\ge\nrm M\eta\,\nrm{\cE_1G_1}{p_1}$, and $\nrm M\eta\ge(\tau M)^{1/\eta}\ge2^{-1/\eta}$ because $M^\eta\ge M$. Lemma~\ref{lem:budget} removes an injection,
+All $p_j$ lie in $(0,1)$. Let $G_j$ be the operator on which $\cE_j$ acts, so $G_m=G$ and $G_{j-1}=\Nq\cE_jG_j$. Since $(1-\eta)(1-p_1)=x$, Eq.~\eqref{eq:S-rhc2} gives $\tau[M\,\Nq\cE_1G_1]\ge\nrm M\eta\,\nrm{\cE_1G_1}{p_1}$, and $\nrm M\eta\ge(\tau M)^{1/\eta}\ge2^{-1/\eta}$ because $M^\eta\ge M$. Lemma~\ref{lem:budget} bounds the effect of $\cE_j$,
 \[
 \nrm{\cE_jG_j}{p_j}\ge2^{-b_j(1-p_j)/p_j}\,\nrm{G_j}{p_j},\qquad\frac{1-p_j}{p_j}=\frac{x^j}{1-\eta-x^j},
 \]
 and Eq.~\eqref{eq:S-rhc}, with $1-p_{j+1}=x(1-p_j)$, removes the layer of noise before it, $\nrm{G_j}{p_j}=\nrm{\Nq\cE_{j+1}G_{j+1}}{p_j}\ge\nrm{\cE_{j+1}G_{j+1}}{p_{j+1}}$. Alternate the two from $j=1$ to $j=m$.
 \end{proof}
 
-The measurement contributes the factor $2^{-1/\eta}$ once, and each fresh qubit injected $j$ steps before the end lowers the bound by at most $x^j/(1-\eta-x^j)$ bits. If every $b_j\le b$, then $C\le b\Lambda_{m,\eta}$ with $\Lambda_{m,\eta}=\sum_{j=1}^mx^j/(1-\eta-x^j)$.
+Each bit of entropy removed $j$ steps before the end thus lowers the bound by $x^j/(1-\eta-x^j)$ bits. If every $b_j\le b$, then $C\le b\Lambda_{m,\eta}$ with $\Lambda_{m,\eta}=\sum_{j=1}^mx^j/(1-\eta-x^j)$.
 
 \begin{stheorem}[Explicit upper bound]\label{thm:explicit}
-Let every time step remove at most $b\ge1$ bits of entropy, and let $0<\varepsilon<1$. For every integer $m\ge1$ and $0<\eta<1-x$,
+Let every time step remove at most $b\ge1$ bits of entropy, and let $m\ge1$, $0<\eta<1-x$, and $0<\varepsilon<1$. While the trace distance of two echo states with the same subsequent inputs exceeds $\varepsilon$, every block of $m$ steps reduces it by at least the fraction $\delta$ given below, so
 \begin{equation}
 W(\varepsilon)\le m\Bigl\lceil\delta^{-1}\ln\frac1\varepsilon\Bigr\rceil,\qquad
 \log_2\delta^{-1}=\frac1\eta+b\Lambda_{m,\eta}+a_m\log_2\frac P\varepsilon,\qquad a_m=\frac{2x^m}{1-\eta-x^m}.
 \label{eq:S-explicit}
-\end{equation}
-In particular, with $\Sigma=\sum_{j\ge1}x^j/(1-x^j)^2$, some $\eta$ and $m=\lceil\ln[4b/(1-x)^2]/\ln(1/x)\rceil$ give
-\begin{equation}
-\log_2\delta^{-1}\le b\,\Lambda(x)+2\sqrt{2\Sigma b}+\frac2{1-x}+1+\frac1b\log_2\frac1\varepsilon .
-\label{eq:S-closed}
 \end{equation}
 \end{stheorem}
 
@@ -400,23 +330,21 @@ Let $\rho$ and $\rho'$ be echo states with trace distance $D>\varepsilon$, and $
 D'=\max_{0\le M\le I}\tau[M\Psi X]=D\Bigl(1-\min_M e(M)\Bigr),\qquad e(M)=\tau[(I-M)\Psi G_+]+\tau[M\Psi G_-].
 \]
 One of $M$ and $I-M$ has $\tau\ge\frac12$, so Proposition~\ref{prop:block} gives $e(M)\ge2^{-1/\eta-b\Lambda_{m,\eta}}\nrm G{p_m}$ for $G=G_-$ or $G=G_+$. Log-convexity at $p_m<1<2$ with $\tau G=1$ gives $\tau G^{p_m}\ge(\tau G^2)^{-(1-p_m)}$, that is, $\nrm G{p_m}\ge\nrm G2^{-a_m}\ge(\varepsilon/P)^{a_m}$. Hence $D'\le(1-\delta)D$. The states after the block are again echo states, so the argument can be repeated, and after $\lceil\delta^{-1}\ln(1/\varepsilon)\rceil$ blocks the distance is at most $\varepsilon$. Further steps do not increase it, which proves Eq.~\eqref{eq:S-explicit}.
-
-For $\eta\le(1-x)/2$, $1-\eta-x^j\ge\frac12(1-x^j)$, so $\Lambda_{m,\eta}\le\Lambda(x)+\sum_j\eta x^j/[(1-x^j)(1-\eta-x^j)]\le\Lambda(x)+2\eta\Sigma$. With $\eta=\min\{(1-x)/2,(2\Sigma b)^{-1/2}\}$, $1/\eta+2\eta\Sigma b\le2\sqrt{2\Sigma b}+2/(1-x)$. The stated $m$ gives $x^m\le(1-x)^2/(4b)$, so $a_m\le4x^m/(1-x)\le(1-x)/b$ and $a_m\log_2(P/\varepsilon)\le x+(1-x)\log_2(1/\varepsilon)/b$.
 \end{proof}
 
-\paragraph*{Upper bound of Theorem~\ref{thm:main}.} Set $b=k$. The theorem uses $n$, $U$, and $\sigma$ only through $b$, so it holds for every system, and Eq.~\eqref{eq:S-closed} with $\log_2m=O_q(\log\log k)$ gives $\log_2W_{q,k}(\varepsilon)\le k\Lambda(q^2)+O_{q,\varepsilon}(\sqrt k)$. \hfill$\square$
+\paragraph*{Proof of Theorem~\ref{thm:main}(i).} Set $b=k$, $\eta=\min\{(1-x)/2,k^{-1/2}\}$, and $m=\lceil\ln[4k/(1-x)^2]/\ln(1/x)\rceil$. Then $1-\eta-x^j\ge\frac12(1-x^j)$, so $\Lambda_{m,\eta}\le\Lambda(x)+2\eta\sum_{j\ge1}x^j/(1-x^j)^2$ and $a_m\le4x^m/(1-x)\le(1-x)/k$. The exponent in Eq.~\eqref{eq:S-explicit} is therefore at most $k\Lambda(x)+O_q(\sqrt k)+1+\log_2(1/\varepsilon)$, and $\log_2m=O_q(\sqrt k)$; rounding up costs $O_\varepsilon(1)$. Since Theorem~\ref{thm:explicit} uses $n$, $U$, and $\sigma$ only through $b$, this proves part~(i) for every system. \hfill$\square$
 
-\subsection{Arbitrary initial states, size, and numbers}
+\subsection{Arbitrary initial states and size}
 
-\begin{corollary}[Memories without echo states]\label{cor:code}
-Let a system start in one of two arbitrary states, and set $t_0=\lceil\ln n/\ln(1/\theta)\rceil$ with $\theta=2x/(1+x)$. After $t_0+m\lceil\delta^{-1}\ln(1/\varepsilon)\rceil$ common time steps, the two states are within trace distance $\varepsilon$, where $\delta$ is given by Eq.~\eqref{eq:S-explicit} with $P$ replaced by $\sqrt2P$.
+\begin{corollary}[Arbitrary initial states]\label{cor:code}
+Let every time step remove at most $b\ge1$ bits of entropy, let a system start in one of two arbitrary states, and set $t_0=\lceil\ln n/\ln(1/\theta)\rceil$ with $\theta=2x/(1+x)$. After $t_0+m\lceil\delta^{-1}\ln(1/\varepsilon)\rceil$ common time steps, the two states are within trace distance $\varepsilon$, where $\delta$ is given by Eq.~\eqref{eq:S-explicit} with $P$ replaced by $\sqrt2P$.
 \end{corollary}
 
 \begin{proof}
 By Eq.~\eqref{eq:S-washout}, both states have $\nrm{d\rho}2\le\sqrt2P$ at all times $t\ge t_0$. The proof of Theorem~\ref{thm:explicit} then applies.
 \end{proof}
 
-A code state may thus outlive the bound of Theorem~\ref{thm:main} by a transient of $O_q(\log n)$ steps, but not by more. Since a logical qubit contains a classical bit, a quantum memory without feedback that lasts $T\gg\log n$ rounds needs $k\ge[1-o(1)]\log_2T/\Lambda(q^2)$ fresh qubits per round.
+Any initial state, including a code state, is thus forgotten after $O_q(\log n)$ steps plus the time allowed by Theorem~\ref{thm:main}. In a circuit with $k$ resets per layer, noise $\cD_q$ on every qubit after each layer, and no classical memory or feedback, this applies to the state before the last $L$ layers: once $L$ exceeds $O_q(\log n)+2^{[1+o(1)]k\Lambda(q^2)}$, the earlier layers change the final state by at most $\varepsilon$ in trace distance. The logarithmic term is necessary: $n$ idle qubits that start in $\ket0^{\otimes n}$ or $\ket1^{\otimes n}$ have $Z$ outcomes whose sum after $L$ steps has mean $\pm nq^L$ and variance at most $n$, so by Chebyshev's inequality, their majority still reveals the initial state for $L$ up to order $\log n$. Since a logical qubit contains a classical bit, measurement-free error correction that lasts $T\gg\log n$ rounds needs $k\ge[1-o(1)]\log_2T/\Lambda(q^2)$ fresh qubits per round.
 
 \begin{proposition}[Size]\label{prop:size}
 Every system with $n$ qubits, of which $k$ are reinitialized per time step, obeys \mbox{$W(\varepsilon)\le\lceil(1-q)^{-(n-k)}\ln(1/\varepsilon)\rceil$}.
@@ -426,12 +354,136 @@ Every system with $n$ qubits, of which $k$ are reinitialized per time step, obey
 A time step depends on the previous state only through the $n-k$ retained qubits. With probability $w=(1-q)^{n-k}$, the noise replaces all of them by completely mixed qubits, so each layer of noise multiplies the trace distance of their reduced states by at most $1-w$. The last differing input enters $L$ steps before the present one, so the retained qubits pass $L$ such layers before the last step begins. The trace distance is thus at most $(1-w)^L\le e^{-wL}$.
 \end{proof}
 
-At $q=0.9$, a system with 8 retained qubits remembers for at most $4.7\times10^8$ steps at $\varepsilon=0.01$, whatever $k$ is. For a single idle qubit, the bound gives 47 steps, close to the exact value of 43.
+The rate of Theorem~\ref{thm:main} thus requires at least $[1-o(1)]k\Lambda(q^2)/\log_2[1/(1-q)]$ retained qubits as $k\to\infty$. At weak noise, $\Lambda(q^2)\simeq\frac1{2(1-q)}\ln\frac1{2(1-q)}$, because $\Lambda(e^{-t})=\sum_j(e^{jt}-1)^{-1}\simeq\frac1t\ln\frac1t$ as $t\to0$, so this is about $\frac{\ln2}2\,k/(1-q)\approx0.35\,k/(1-q)$ qubits. At $q=0.99$, $k=2$, and $\varepsilon=0.01$, Proposition~\ref{prop:size} allows fewer steps for every $n\le54$ than the $2^{349}$ guaranteed by 6401 register qubits (Table~\ref{tabS:ceiling}), so size is the limit there.
 
-\paragraph*{Numbers.} Table~\ref{tabS:ceiling} lists Eq.~\eqref{eq:S-explicit}, minimized over $\eta$ and $m$. At small $k$, the terms beyond $k\Lambda(q^2)$ dominate, and the bound lies far above any experiment. It becomes sharp only for large $k$: at $q=0.9$, the upper bound on $\log_2W/k$ is 11.7, 10.8, and 10.39 at $k=10^2$, $10^3$, and $10^6$, against $\Lambda=10.38$. The registers of 6401 qubits analyzed in Sec.~\ref{sm:collective} come much closer to $k\Lambda(q^2)$ at small $k$.
+%======================================================================
+\section{The error-correcting reservoir}
+\label{sm:rep}
+%======================================================================
 
-\begin{table}[t]
-\caption{Explicit bounds on $\log_2W_{q,k}(\varepsilon)$ at $\varepsilon=0.01$: upper bound~\eqref{eq:S-explicit}, minimized over $\eta$ and $m$; leading term $k\Lambda(q^2)$; lower bound~\eqref{eq:S-lower}; and lower bound for algorithmic-cooling reservoirs with 6401 register qubits (Sec.~\ref{sm:collective}). Upper bounds are rounded up and lower bounds down; dashes mark entries that are trivial or not computed.}
+\paragraph*{Construction.} The reservoir has $n=2r+2$ qubits with $r$ odd: an input register of $k=r+2$ qubits, which consists of a control qubit $c$, a qubit $b$ that carries the bit to be stored (for the reservoirs, $b$ is this bit, not the removed entropy), and $r$ ancillas, and $r$ memory qubits. A blank input, which asks the reservoir to keep its memory, injects $\ket{c,b}=\ket{0,0}$; a store input for the bit $b$ injects $\ket{1,b}$; the ancillas are always reinitialized in $\ket0$. The reservoir unitary is the permutation of basis states
+\begin{equation}
+U\ket{z,c,b,v}=\ket{v,\,c,\,b,\,z\oplus F_{c,b}(v)(1,\dots,1)},\qquad F_{0,b}(v)=\mathrm{maj}(v),\quad F_{1,b}(v)=b,
+\label{eq:S-repU}
+\end{equation}
+where $z$ and $v$ are the contents of the ancillas and of the memory qubits. It writes the majority of the stored copies, or the new bit, into the fresh ancillas and swaps ancillas and memory qubits. The map is invertible, because its output reveals $v$, $c$, and $b$, hence $F_{c,b}(v)$, and hence $z$. This is error correction of a repetition code by majority vote~\cite{vonNeumann1956}, without measurements or feedback~\cite{Heussen2024}. The vote must be nearly perfect: it is computed once and written into all $r$ ancillas, so a single fault can flip every copy. Section~\ref{sm:gates} therefore gives every copy a vote of its own.
+
+\paragraph*{Response and memory depth.} Under depolarizing noise, a qubit in $\ket0$ or $\ket1$ flips with probability $p=(1-q)/2$ and is otherwise left alone, so every qubit behaves as a classical bit. During a blank step, the written bit changes if most of the $r$ copies have flipped, which has probability $p_r=\Pr[\mathrm{Bin}(r,p)>\frac r2]$. A bit $b$ stored $t$ steps ago therefore leaves every memory qubit with
+\begin{equation}
+\langle Z\rangle_t=(-1)^b\,q\,\lambda_r^{\,t},\qquad\lambda_r=1-2p_r .
+\label{eq:S-response}
+\end{equation}
+Two histories that differ only in the bit stored $L$ steps ago, followed by blanks, agree on their last $L$ inputs, and their echo states have a trace distance of at least $q\lambda_r^L$. Hence, for $\varepsilon<q$,
+\begin{equation}
+W(\varepsilon)\ge\frac{\ln(q/\varepsilon)}{-\ln\lambda_r}\ge\frac14(1-q^2)^{-r/2}\ln\frac q\varepsilon ,
+\label{eq:S-rep}
+\end{equation}
+where the second bound holds if $(1-q^2)^{r/2}\le\frac14$: the Chernoff bound gives $p_r\le(1-q^2)^{r/2}$, and $-\ln(1-2p_r)\le4p_r$ for $p_r\le\frac14$. Since $p_{r+2}/p_r\to1-q^2$, this exponent is exact, and the rate is $\frac12\log_2[1/(1-q^2)]$ bits per fresh qubit. At $q=0.9$ and $\varepsilon=0.01$, Eq.~\eqref{eq:S-rep} gives 309 steps for $k=5$ and $2.2\times10^6$ for $k=15$ [Fig.~\ref{fig:attain}(b)]; a readout of all qubits gains little (316 steps for $k=5$).
+
+Without the vote, the trace distance of $r$ idle copies after $t$ further steps is $\frac12\sum_j\binom rj|a_+^ja_-^{r-j}-a_-^ja_+^{r-j}|$ with $a_\pm=(1\pm q^{t+1})/2$. At $q=0.9$ and $\varepsilon=0.01$, the memory depth then grows only from 43 steps for $r=1$ to 53 for $r=13$ [gray in Fig.~\ref{fig:attain}(b)].
+
+%======================================================================
+\section{The algorithmic-cooling reservoir: lower bound of Theorem 1}
+\label{sm:collective}
+%======================================================================
+
+The error-correcting reservoir uses its fresh qubits to replace whole copies. The algorithmic-cooling reservoir stores the bit in the majority of a register of $N\gg k$ qubits and uses the fresh qubits only to compress the pattern of errors. Senge~\cite{Senge2026} introduced this idea and proved the rate $q^2/(1-q^2)$ from the errors left by a single compression. Following the register over many steps gives the full rate and matches the upper bound term by term. Let $y\sqrt N$ be the excess of right over wrong bits in the register. One compression of the register by the fresh qubits raises $y^2$ by about $2k\ln2$, and $j$ layers of noise reverse the majority with probability about $e^{-q^{2j}y^2/[2(1-q^{2j})]}$. The fresh qubits used $j$ steps before the end thus make the loss of the bit less likely by a factor of about $2^{kq^{2j}/(1-q^{2j})}$, the same factor that Proposition~\ref{prop:block} assigns to them.
+
+\begin{stheorem}[Algorithmic-cooling reservoir]\label{thm:collective}
+Let $k\ge1$, and define $\kappa_k>0$ by $\bar\Phi(\sqrt{2\kappa_k})=2^{-(k+1)}$ with the standard Gaussian tail $\bar\Phi$. For all $0<q<1$ and $0<\varepsilon<1$, an algorithmic-cooling reservoir with a large enough register has
+\begin{equation}
+W(\varepsilon)\ge\tfrac12(1-\varepsilon)\,e^{\kappa_k\Lambda(q^2)}-1 .
+\label{eq:S-lower}
+\end{equation}
+\end{stheorem}
+
+Since $\bar\Phi(y)\simeq e^{-y^2/2}/(y\sqrt{2\pi})$ for large $y$, $\kappa_k=k\ln2-\frac12\ln(\pi k\ln2)+o(1)$, and Eq.~\eqref{eq:S-lower} gives Theorem~\ref{thm:main}(ii).
+
+\subsection{Construction}
+
+The register has $N$ qubits, $N$ odd. All $k$ input qubits start in $\ket0$ at every step, and the unitary depends on the input, as Eq.~\eqref{eq:model} allows. For a bit $b$, call a bit of a register string $v\in\{0,1\}^N$ \emph{wrong} if it differs from $b$. Sort the $2^N$ strings by their number of wrong bits, with ties broken in a fixed way, and let $j_b(v)\in\{0,\dots,2^N-1\}$ be the index of $v$ in this order. The strings with $w$ wrong bits have the indices $R(w)\le j<R(w+1)$, $R(w)=\sum_{i<w}\binom Ni$, and those with the majority $b$ form the first half, $j<2^{N-1}$. \emph{Compression toward} $b$ writes $j_b(v)=2^kj'+j''$ with $0\le j''<2^k$, moves the register to the string with the index $j'$, which has no more wrong bits than $v$, and stores $j''$ in the $k$ input qubits, which the next step resets.
+
+To store $b$, the unitary compresses toward $b$, whatever the register contains. For a blank input, it compresses toward the majority of $v$, which leaves the majority unchanged. All three maps are injective on the states $\ket v\ket{0^k}$, because $j_b(v)$, and for a blank input also the majority, can be read off the result. An injective map between basis states extends to a permutation, which is a unitary. This compression, used in Ref.~\cite{Senge2026} with $k-2$ qubits for blank inputs, is that of algorithmic cooling~\cite{SchulmanVazirani1999,Boykin2002}, applied against the noise at every step; since the fresh qubits are pure, the polarization is limited by the noise and not, as in Ref.~\cite{SchulmanMorWeinstein2005}, by the temperature of a heat bath. If a single unitary has to serve all inputs, two input qubits can carry the input and control it, as in Sec.~\ref{sm:rep}. The other $k-2$ then compress, and Eq.~\eqref{eq:S-lower} holds with $\kappa_{k-2}$ for $k\ge3$, which has the same leading term.
+
+\subsection{Reduction to a Markov chain}
+
+Echo states do not depend on the initial state, so let the reservoir start in a basis state. The register then performs a classical Markov chain on strings, in which depolarizing noise flips every bit independently with probability $p=(1-q)/2$ per step. Among the strings with $w$ wrong bits, the one with the largest index, $R(w+1)-1$, keeps the most wrong bits under compression toward $b$; let $\omega(w)$ be how many it keeps. The function $\omega$ is nondecreasing, and $\omega(w)\le H=(N-1)/2$, because $\lfloor[R(w+1)-1]/2^k\rfloor<2^{N-k}\le2^{N-1}$. From $a$ wrong bits, noise leads to $\xi_a\sim\mathrm{Bin}(a,1-p)+\mathrm{Bin}(N-a,p)$ wrong bits. Since a wrong bit stays wrong with probability $1-p>p$, $\xi_a$ increases stochastically with $a$.
+
+The \emph{worst-case chain} moves from $w$ to $\xi_{\omega(w)}$ wrong bits. Let $p_{N,M}$ be the probability that this chain, started with all $N$ bits wrong, has a wrong majority, that is, more than $H$ wrong bits, after $M$ steps. It starts from the worst state and is monotone, so $p_{N,M}$ does not increase with $M$.
+
+\begin{proposition}[Storage errors; cf.\ Ref.~\cite{Senge2026}]\label{prop:cross}
+The algorithmic-cooling reservoir has $W(\varepsilon)\ge\lceil(1-\varepsilon)/(2p_{N,M})\rceil-1$ for every $M\ge1$.
+\end{proposition}
+
+\begin{proof}
+First let every input store $b$. From $w$ wrong bits, one step leads to a number of wrong bits that is stochastically at most $\xi_{\omega(w)}$. We couple the register to a worst-case chain that started $M$ steps earlier by drawing both from the same uniform random number at every step (quantile coupling). The register then never has more wrong bits than this chain, so at every time its majority is wrong with probability at most $p_{N,M}$.
+
+Now let the last $L$ inputs be blank and all earlier ones store $b$. Compare with a run that has the same noise but stores $b$ at every step. As long as the majority is $b$, a blank input acts exactly like one that stores $b$. If the majority in the second run is right at each of the last $L+1$ times, both runs therefore agree, and the final majority is $b$. This fails with probability at most $(L+1)p_{N,M}$. Reading the majority thus shows that the echo states for $b=0$ and $b=1$ have a trace distance of at least $1-2(L+1)p_{N,M}$, which exceeds $\varepsilon$ as long as $L+1<(1-\varepsilon)/(2p_{N,M})$.
+\end{proof}
+
+\subsection{Large registers}
+
+It remains to bound $p_{N,M}$; we first let $N\to\infty$ at fixed $M$. A string with $w$ wrong bits has the polarization $y=(N-2w)/\sqrt N$, which is negative if its majority is wrong. As $N\to\infty$, $2^{-N}R(w)=\Pr[\mathrm{Bin}(N,\frac12)<w]\to\bar\Phi(y)$ uniformly in $w$, and compression divides indices by $2^k$, so in the limit it maps $y$ to $T(y)\ge0$ with $\bar\Phi(T(y))=2^{-k}\bar\Phi(y)$. Give every bit the sign $+1$ if it equals $b$ and $-1$ if it is wrong. Noise multiplies these signs by independent random signs with mean $q$, so the polarization becomes $qz+sg$ in law, where $z$ is the polarization after compression, $s=\sqrt{1-q^2}$, and $g$ is a standard Gaussian variable. The limit of the worst-case chain is therefore
+\begin{equation}
+y_0=-\infty,\qquad z_t=T(y_{t-1}),\qquad y_t=qz_t+sg_t\qquad(t\ge1).
+\label{eq:S-gauss}
+\end{equation}
+If the polarization before a step converges as $N\to\infty$, so does its law after the step; hence the law after $M$ steps converges as well~\cite{Karr1975}. Since $y_M$ has no atom at zero, $p_{N,M}\to\beta_M:=\Pr[y_M<0]$.
+
+\begin{lemma}[One time step]\label{lem:compress}
+Let $y_+=\max(y,0)$.\\
+(i)~Compression: $T(y)^2\ge y^2+2\kappa_k$ for every $y\ge0$.\\
+(ii)~Noise: $\mathbb E\,e^{-A(qz+sg)_+^2}\le\exp[-Aq^2z^2/(1+2As^2)]$ for all $A>0$ and $z\ge0$.
+\end{lemma}
+
+\begin{proof}
+(i)~The function $f(u)=-\ln\bar\Phi(\sqrt u)$ is increasing. It is concave for $u\ge0$, because $f'(u)=h(\sqrt u)/(2\sqrt u)$ with $h=-\bar\Phi'/\bar\Phi$, and $\frac{d}{dy}\frac{h(y)}y=h(yh-y^2-1)/y^2\le0$ by Gordon's inequality $h(y)\le y+1/y$~\cite{Gordon1941}. Since $\bar\Phi(T(0))=2^{-(k+1)}$, $T(0)^2=2\kappa_k$. Hence $f(T(y)^2)-f(y^2)=k\ln2=f(2\kappa_k)-f(0)\ge f(y^2+2\kappa_k)-f(y^2)$ by concavity, and $f$ is increasing.
+
+(ii)~For every $\lambda\ge0$ and every real $y$, $-Ay_+^2\le\lambda^2/(4A)-\lambda y$. With $y=qz+sg$, the expectation is thus at most $\exp[\lambda^2/(4A)+\frac12\lambda^2s^2-\lambda qz]$, which is smallest at $\lambda=2Aqz/(1+2As^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:collective}]
+Let $2A_j=q^{2j}/(1-q^{2j})$, so that $e^{-A_jy^2}$ bounds the probability that $j$ layers of noise reverse the polarization $y$, and $A_jq^2/(1+2A_js^2)=A_{j+1}$. Because the chain starts from the worst state, $y_t$ and $z_t$ increase stochastically with $t$, and the limits $\beta=\lim_t\beta_t$ and $m_j=\lim_t\mathbb E\,e^{-A_jz_t^2}\le1$ exist. Bound $e^{-A_jz_t^2}$ by 1 if $y_{t-1}<0$, and by $e^{-2\kappa_kA_j-A_jy_{t-1}^2}$ otherwise (Lemma~\ref{lem:compress}). Since $e^{-A_jy_+^2}=1$ for $y<0$,
+\[
+\mathbb E\,e^{-A_jz_t^2}\le \beta_{t-1}+e^{-2\kappa_kA_j}\bigl[\mathbb E\,e^{-A_j(y_{t-1})_+^2}-\beta_{t-1}\bigr]
+\le \beta_{t-1}+e^{-2\kappa_kA_j}\bigl[\mathbb E\,e^{-A_{j+1}z_{t-1}^2}-\beta_{t-1}\bigr].
+\]
+In the limit, $m_j-\beta\le e^{-2\kappa_kA_j}(m_{j+1}-\beta)$, and iterating over $j$ gives $m_1-\beta\le F(1-\beta)$ with $F=\exp(-2\kappa_k\sum_jA_j)=e^{-\kappa_k\Lambda(q^2)}$. Conversely, given $z_t$, $y_t$ is negative with probability $\bar\Phi(qz_t/s)\le\frac12e^{-A_1z_t^2}$, so $2\beta\le m_1$. Together, $\beta\le F/(1+F)<F$. Hence $p_{N,M}<F$ for a large enough $M$ and then a large enough finite $N$, and by Proposition~\ref{prop:cross}, this reservoir has $W(\varepsilon)\ge(1-\varepsilon)/(2F)-1$, which is Eq.~\eqref{eq:S-lower}.
+\end{proof}
+
+\subsection{How many register qubits are needed}
+
+\begin{stheorem}[Register size]\label{thm:register}
+For all $k\ge2$ and $N\ge16k/(1-q^2)$, an algorithmic-cooling reservoir with $k$ input qubits and at most $N$ register qubits has $\log_2[1+W(\varepsilon)]\ge k\Lambda(q^2)-O_{q,\varepsilon}(k^2/N+\log k)$. Every register that grows faster than $k$ thus attains the exact rate, and $O_q(k/\delta)$ register qubits attain a fraction $1-\delta$ of it at large $k$.
+\end{stheorem}
+
+\begin{proof}
+The left-hand side is nonnegative and the constants may depend on $q$ and $\varepsilon$, so let $k$ be large. Since surplus qubits can stay idle and $k^2/N<1$ for $N>k^3$, let $N$ be odd and at most $k^3$; then $\ln N=O(\log k)$. Let $s^2=1-q^2$, and let $z_{\max}$ be the smallest positive polarization with $s^2z_{\max}^2\ge2k\ln2$; then $z_{\max}^2=O_q(k)$ and $z_{\max}\le\sqrt N/2$. We replace every polarization $z>z_{\max}$ after a compression by $z_{\max}$. This keeps the corrections in~(i) and~(ii) small and, because $\xi_a$ increases stochastically with $a$, can only make a wrong majority more likely. We show that both parts of Lemma~\ref{lem:compress} then hold up to small corrections, and repeat the previous proof step by step.
+
+(i)~\emph{Compression.} Let a compression lead from $w$ to $a=\omega(w)$ wrong bits, that is, from the polarization $y$ to $z\le z_{\max}$. By the definition of $\omega$ and Hoeffding's inequality~\cite{Hoeffding1963}, $R(a)\le2^{-k}R(w+1)\le2^{N-k}e^{-y_+^2/2}$. Conversely, $R(a)\ge\binom N{a-1}\ge2^Ne^{-ND}/(N+1)$ with $D=D(\frac{a-1}N\Vert\frac12)$, because $\mathrm{Bin}(N,\frac{a-1}N)$ takes its most likely value, $a-1$, with probability at least $1/(N+1)$. Since $D(\frac{1-u}2\Vert\frac12)\le\frac12u^2+u^4$ and here $u\sqrt N=z+2/\sqrt N$, $2ND\le z^2+O_q(1+k^2/N)$. Comparing the two bounds on $R(a)$ gives $z^2\ge y_+^2+2\kappa$ with $2\kappa=2k\ln2-O_q(k^2/N+\log k)$.
+
+(ii)~\emph{Noise.} From the polarization $z\le z_{\max}$, noise leads to a polarization $y$ that is $N^{-1/2}$ times a sum of $N$ independent signs, whose means $\pm q$ add up to $qz\sqrt N$. The logarithm of the moment-generating function of such a sign has the first three derivatives $\pm q$, $s^2$, and $\mp2qs^2$ at zero, and its fourth derivative is at most $\frac23$. For $0\le\lambda\le qz/s^2$, Taylor's formula thus gives
+\[
+\ln\mathbb E\,e^{-\lambda y}\le-q\lambda z+\frac{s^2\lambda^2}2+\frac{qs^2z\lambda^3}{3N}+\frac{\lambda^4}{36N}\le-q\lambda z+\frac{s^2}2(1+\zeta)\lambda^2,\qquad\zeta=\frac{q^2z_{\max}^2}N\Bigl(\frac2{3s^2}+\frac1{18s^6}\Bigr)=O_q\Bigl(\frac kN\Bigr).
+\]
+As in Lemma~\ref{lem:compress}(ii), $\mathbb E\,e^{-Ay_+^2}\le\exp\{-Aq^2z^2/[1+2As^2(1+\zeta)]\}$ for all $A>0$. Let $2A_j=(1+\zeta)^{-1}q^{2j}/(1-q^{2j})$. For $A=A_j$, the right-hand side is $e^{-A_{j+1}z^2}$; for $A\to\infty$, the inequality bounds the probability of a wrong majority, $y<0$, by $e^{-A_1z^2}$.
+
+\emph{Several steps.} Let $z_t$ and $y_t$ be the polarizations of the worst-case chain after its $t$th compression and the noise that follows. If compression $t+1$ needs no replacement, $z_{t+1}^2\ge(y_t)_+^2+2\kappa$ by~(i). If it does, $z_{t+1}=z_{\max}$ and, since $s^2+q^2=1$, $z_{t+1}^2=s^2z_{\max}^2+q^2z_{\max}^2\ge2\kappa+q^2z_t^2$, so $A_jz_{t+1}^2\ge2\kappa A_j+A_{j+1}z_t^2$, because $A_{j+1}\le q^2A_j$. Each case contributes at most $e^{-2\kappa A_j}\,\mathbb E\,e^{-A_{j+1}z_t^2}$ to $\mathbb E\,e^{-A_jz_{t+1}^2}$. Since also $z_1^2\ge2\kappa$,
+\begin{equation}
+p_{N,M}\le\mathbb E\,e^{-A_1z_M^2}\le2e^{-2\kappa A_1}\,\mathbb E\,e^{-A_2z_{M-1}^2}\le\dots\le2^{M-1}e^{-2\kappa(A_1+\dots+A_M)}.
+\label{eq:S-finite}
+\end{equation}
+For $M=\lceil\ln k/\ln(1/q^2)\rceil$, $2(A_1+\dots+A_M)=\Lambda(q^2)-O_q(1/k+k/N)$, so $\log_2(1/p_{N,M})\ge k\Lambda(q^2)-O_q(k^2/N+\log k)$, and Proposition~\ref{prop:cross} completes the proof.
+\end{proof}
+
+\subsection{Finite registers and numbers}
+
+For finite $N$, we compute $p_{N,M}$ exactly. The chain has $N+1$ states, all sums contain only positive terms, and every iterate is a valid bound; we iterate to a relative change below $10^{-13}$. Proposition~\ref{prop:cross} then gives rigorous lower bounds on $W$, which are far sharper than Eq.~\eqref{eq:S-finite}. Table~\ref{tabS:ceiling} and Fig.~\ref{figS:rate}(a) compare them with the analytic bounds; additional register qubits help less and less [Fig.~\ref{figS:rate}(b)]. At $q=0.9$ and $\varepsilon=0.01$, a register of 6401 qubits has a memory depth of at least 915 steps for $k=1$, $1.0\times10^6$ for $k=2$, and $1.8\times10^{15}$ for $k=5$, and for every $k$ from 1 to 13, its $\log_2W$ is at least 94\% of $k\Lambda(q^2)$. The analytic bounds~\eqref{eq:S-explicit} and~\eqref{eq:S-lower} meet only at large $k$: at $q=0.9$, the upper bound on $\log_2W/k$ is 11.7, 10.8, and 10.39 at $k=10^2$, $10^3$, and $10^6$, against $\Lambda=10.38$.
+
+For $N\le17$, we compared $p_{N,M}$ with the exact Markov chain on all $2^N$ strings: in all 54 cases (odd $N\ge7$, $k\le3$, and $q=0.5$, 0.7, 0.9), $p_{N,M}$ was never below the exact probability of a wrong majority and at most 24 times as large. For the small reservoirs of Fig.~\ref{fig:attain}(c), we followed the two histories of Proposition~\ref{prop:cross} on all $n=N+k$ qubits, with ties broken by the binary value of the string of wrong bits. At $q=0.9$ and $\varepsilon=0.01$, this gives at least 166, 357, and 680 steps for $k=1$ and $n=4$, 6, and 8, and 315, 928, and 2804 steps for $k=2$ and $n=5$, 7, and 9.
+
+\begin{table}[b]
+\caption{Explicit bounds on $\log_2W_{q,k}(\varepsilon)$ at $\varepsilon=0.01$: upper bound~\eqref{eq:S-explicit}, minimized over $\eta$ and $m$; leading term $k\Lambda(q^2)$; lower bound~\eqref{eq:S-lower}; and lower bound from Proposition~\ref{prop:cross} for registers of 6401 qubits. Upper bounds are rounded up and lower bounds down; dashes: trivial (third row) or not computed (last row).}
 \label{tabS:ceiling}
 \begin{ruledtabular}
 \begin{tabular}{lccccccccccccccc}
@@ -445,196 +497,14 @@ lower bound & -- & -- & -- & 1.9 & 39.4 & 2.0 & 8.8 & 33.7 & 80.3 & 996 & 72.2 &
 \end{ruledtabular}
 \end{table}
 
-\paragraph*{Weak noise.} With $t=\ln(1/q^2)$, $\Lambda(q^2)=\sum_j(e^{jt}-1)^{-1}=[\ln(1/t)+\gamma_{\mathrm E}]/t+\frac14+O(t)$, where $\gamma_{\mathrm E}$ is Euler's constant, and $t\simeq1-q^2\simeq2(1-q)$. For fixed $k$ and $q\to1$, the terms beyond $k\Lambda(q^2)$ in Eq.~\eqref{eq:S-closed} are of order $1/t$ and $\sqrt\Sigma=O(1/t)$, hence of lower order. Together with Sec.~\ref{sm:collective}, this fixes the scaling at every $k$: $\log W_{q,k}=\Theta_k\bigl(\frac1{1-q}\ln\frac1{1-q}\bigr)$, and the ratio of the upper and the lower constant tends to 1 as $k\to\infty$. By Proposition~\ref{prop:size}, the rate of Theorem~\ref{thm:main} requires at least $[1-o(1)]k\Lambda(q^2)/\log_2[1/(1-q)]$ retained qubits as $k\to\infty$, which is close to $\frac{\ln2}2\,k/(1-q)$ at weak noise. By Theorem~\ref{thm:register}, every register that grows faster than $k$ attains this rate.
-
-%======================================================================
-\section{The error-correcting reservoir}
-\label{sm:rep}
-%======================================================================
-
-\paragraph*{Construction.} The reservoir has $n=2r+2$ qubits with $r$ odd: an input register of $k=r+2$ qubits, which consists of a control qubit $c$, a data qubit $b$, and $r$ ancillas, and $r$ memory qubits. A blank input, which asks the reservoir to keep its memory, injects $\ket{c,b}=\ket{0,0}$; a store input for the bit $b$ injects $\ket{1,b}$; the ancillas are always reinitialized in $\ket0$. The reservoir unitary is the permutation of basis states
-\begin{equation}
-U\ket{z,c,b,v}=\ket{v,\,c,\,b,\,z\oplus F_{c,b}(v)(1,\dots,1)},\qquad F_{0,b}(v)=\mathrm{maj}(v),\quad F_{1,b}(v)=b,
-\label{eq:S-repU}
-\end{equation}
-where $z$ and $v$ are the contents of the ancillas and of the memory qubits. It writes the majority of the stored copies, or the new bit, into the fresh ancillas and swaps ancillas and memory qubits. The map is invertible, because its output reveals $v$, $c$, and $b$, hence $F_{c,b}(v)$, and hence $z$. This is majority-vote error correction of a repetition code~\cite{vonNeumann1956} without measurements or feedback, the simplest form of measurement-free error correction~\cite{Heussen2024}.
-
-\paragraph*{Exact response.} Under depolarizing noise, a qubit in $\ket0$ or $\ket1$ flips with probability $p=(1-q)/2$ and is otherwise left alone, so every qubit behaves as a classical bit. During a blank step, the written bit changes if most of the $r$ copies have flipped, which has probability $p_r=\Pr[\mathrm{Bin}(r,p)>\frac r2]$ for either value of the bit. A bit $b$ stored $t$ steps ago therefore leaves every memory qubit with
-\begin{equation}
-\langle Z\rangle_t=(-1)^b\,q\,\lambda_r^{\,t},\qquad\lambda_r=1-2p_r .
-\label{eq:S-response}
-\end{equation}
-The Chernoff bound $p_r\le[\frac{1+q}2e^{-\zeta}+\frac{1-q}2e^{\zeta}]^r$ with $e^{2\zeta}=(1+q)/(1-q)$ gives $p_r\le(1-q^2)^{r/2}$, and $p_{r+2}/p_r\to1-q^2$ shows that this exponent is exact. The rate is thus $\frac12\log_2[1/(1-q^2)]$ bits per fresh qubit, 1.2 at $q=0.9$ and 2.8 at $q=0.99$, where $\Lambda(q^2)=10.4$ and 223.
-
-\paragraph*{Memory depth.} Two histories that differ only in the bit stored $L$ steps ago, followed by blanks, agree on their last $L$ inputs. A stored bit overwrites the memory whatever it contained, so both lead to valid echo states, whose trace distance is at least $q\lambda_r^L$ by Eq.~\eqref{eq:S-response}. Hence
-\begin{equation}
-W(\varepsilon)\ge\frac{\ln(q/\varepsilon)}{-\ln\lambda_r},
-\label{eq:S-rep}
-\end{equation}
-which is at least $\frac14(1-q^2)^{-r/2}\ln(q/\varepsilon)$ if $\varepsilon<q$ and $(1-q^2)^{r/2}\le\frac14$, because $-\ln(1-2p_r)\le(4\ln2)\,p_r\le4p_r$ for $p_r\le\frac14$; likewise, $\lambda_r^{\,t}\ge\frac12$ for $t\le\frac14(1-q^2)^{-r/2}$. Figure~\ref{fig:attain}(b) shows both bounds, and Fig.~\ref{figS:rep} the decay and the half-life. At $q=0.9$, the half-life of a stored bit, the largest $t$ with $\lambda_r^{\,t}\ge\frac12$, is 6, 47, 1790, 59\,739, and $1.9\times10^6$ steps for $k=3$, 5, 9, 13, and 17, and at $q=0.99$ it is 4636 steps for $k=5$ and $1.4\times10^{14}$ for $k=17$. A readout of all qubits gains little over that of a single one: for $k=5$, $q=0.9$, and $\varepsilon=0.01$, the memory depth is 316 instead of 309 steps.
-
 \begin{figure}[t]
 \centering
 \includegraphics{figS1.pdf}
-\caption{\textbf{Exact response of the error-correcting reservoir} at $q=0.9$.
-(a)~Decay of a stored bit, $\langle Z\rangle_t/q=\lambda_r^{\,t}$; dots mark the half-lives.
-(b)~Half-life versus the number of input qubits (dots) and the bound $(1-q^2)^{-r/2}/4$ (dashed). Two further input qubits multiply it by a factor that falls from 7.2 to 5.6 and tends to $1/(1-q^2)=5.3$.}
-\label{figS:rep}
+\caption{\textbf{Rate and size} at $q=0.9$ and $\varepsilon=0.01$.
+(a)~Rate $(\log_2W)/k$ versus $k$. The bounds~\eqref{eq:S-explicit} and~\eqref{eq:S-lower} converge to the exact rate $\Lambda(q^2)$ (dashed). Squares: algorithmic-cooling reservoirs with 6401 register qubits.
+(b)~Memory depth versus retained qubits. Algorithmic-cooling reservoirs (dots) gain less and less from size. No reservoir enters the red region [Eq.~\eqref{eq:size}] or exceeds the red mark for its $k$. Squares and dots are rigorous lower bounds.}
+\label{figS:rate}
 \end{figure}
-
-\paragraph*{Without repair.} Without the vote, the reservoir writes the bit into its $r$ memory qubits and leaves them alone. After $t$ further steps, the trace distance between the two echo states is $\frac12\sum_j\binom rj|a_+^ja_-^{r-j}-a_-^ja_+^{r-j}|$ with $a_\pm=(1\pm q^{t+1})/2$, which no readout can beat. At $q=0.9$ and $\varepsilon=0.01$, the memory depth then grows only from 43 steps for $r=1$ to 53 for $r=13$ [Fig.~\ref{fig:attain}(b)].
-
-\paragraph*{The vote must be perfect.} The unitary computes one majority and writes it into all $r$ ancillas. If gates are noisy, a single fault in this computation flips all copies at once, with a probability that does not decrease with $r$, and the lifetime saturates. An experiment with mid-circuit resets~\cite{Yasuda2023,Hu2024} would therefore see the exponential growth only while the error of the vote stays far below $p_r$. To go further, every copy needs a vote of its own, as in Sec.~\ref{sm:gates}.
-
-%======================================================================
-\section{The algorithmic-cooling reservoir: lower bound of Theorem 1}
-\label{sm:collective}
-%======================================================================
-
-The error-correcting reservoir uses its fresh qubits to replace whole copies. The algorithmic-cooling reservoir uses them to remove entropy: it stores the bit in the majority of a register of $N$ qubits, and its fresh qubits maintain a small but stable majority.
-
-\begin{stheorem}[Algorithmic-cooling reservoir]\label{thm:collective}
-Let $k\ge1$, and define $\kappa_k>0$ by $\bar\Phi(\sqrt{2\kappa_k})=2^{-(k+1)}$ with the standard Gaussian tail $\bar\Phi$. For all $0<q<1$ and $0<\varepsilon<1$, algorithmic-cooling reservoirs with large registers show that
-\begin{equation}
-W_{q,k}(\varepsilon)\ge\tfrac12(1-\varepsilon)\,e^{\kappa_k\Lambda(q^2)}-1 .
-\label{eq:S-lower}
-\end{equation}
-\end{stheorem}
-
-Since $\bar\Phi(y)\simeq e^{-y^2/2}/(y\sqrt{2\pi})$ for large $y$, $\kappa_k=k\ln2-\frac12\ln(\pi k\ln2)+o(1)$, and Eq.~\eqref{eq:S-lower} gives Theorem~\ref{thm:main}(ii). Theorem~\ref{thm:register} below gives a second proof, with a register of explicit size.
-
-\subsection{Construction}
-
-The register has $N$ qubits, $N$ odd. All $k$ input qubits start in $\ket0$ at every step, and the unitary depends on the input, as Eq.~\eqref{eq:model} allows. For a bit $b$, call the bits of a register string $v\in\{0,1\}^N$ that differ from $b$ wrong, order the $2^N$ strings by their number of wrong bits, with ties broken in a fixed way, and let $j_b(v)\in\{0,\dots,2^N-1\}$ be the position of $v$. The strings with $w$ wrong bits have the positions $R(w)\le j<R(w+1)$, $R(w)=\sum_{i<w}\binom Ni$, and those with the majority $b$ form the first half, $j<2^{N-1}$. \emph{Compression toward} $b$ maps $\ket v\ket{0^k}$ to $\ket{v'}\ket{j_b(v)\bmod2^k}$, where $v'$ has the position $\lfloor j_b(v)/2^k\rfloor$.
-
-To store $b$, the unitary compresses toward $b$, whatever the register contains. For a blank input, it compresses toward the majority of $v$, which leaves the majority unchanged. All three maps are injective on the states $\ket v\ket{0^k}$, because $j_b(v)$, and for a blank input also the majority, can be read off the result. An injective map between basis states extends to a permutation, which is a unitary. This is the reversible compression of algorithmic cooling~\cite{SchulmanVazirani1999,Boykin2002}, applied against the noise at every step; since the fresh qubits are pure, noise limits the polarization, not the temperature of a heat bath as in Ref.~\cite{SchulmanMorWeinstein2005}. If a single unitary has to serve all inputs, two input qubits can carry the input and control it, as in Sec.~\ref{sm:rep}. The other $k-2$ then compress, and Eq.~\eqref{eq:S-lower} holds with $\kappa_{k-2}$ for $k\ge3$, which has the same leading term.
-
-\subsection{Reduction to a Markov chain}
-
-Echo states do not depend on the initial state, so let the reservoir start in a basis state. The register then performs a classical Markov chain on strings, in which depolarizing noise flips every bit independently with probability $p=(1-q)/2$ per step. Compression toward $b$ turns a string with $w$ wrong bits into one with at most $\omega(w)$ wrong bits, the number at the position $\lfloor[R(w+1)-1]/2^k\rfloor$. The function $\omega$ is nondecreasing, and $\omega(w)\le H=(N-1)/2$, because this position is smaller than $2^{N-k}\le2^{N-1}$. From $a$ wrong bits, noise leads to $\nu_a\sim\mathrm{Bin}(a,1-p)+\mathrm{Bin}(N-a,p)$ wrong bits. Since a wrong bit stays wrong with probability $1-p>p$, $\nu_a$ increases stochastically with $a$.
-
-The \emph{worst-case chain} moves from $w$ to $\nu_{\omega(w)}$ wrong bits. Let $p_{N,M}$ be the probability that this chain, started with all $N$ bits wrong, has a wrong majority, that is, more than $H$ wrong bits, after $M$ steps. It starts from the worst state and is monotone, so $p_{N,M}$ does not increase with $M$.
-
-\begin{proposition}[Storage errors]\label{prop:cross}
-The algorithmic-cooling reservoir has $W(\varepsilon)\ge\lceil(1-\varepsilon)/(2p_{N,M})\rceil-1$ for every $M\ge1$.
-\end{proposition}
-
-\begin{proof}
-First let every input store $b$. From $w$ wrong bits, one step leads to a number of wrong bits that is stochastically at most $\nu_{\omega(w)}$. Drawing both numbers from the same uniform random number, through their quantile functions, keeps the register at or below a worst-case chain that started $M$ steps earlier with all bits wrong. At every time, the majority is therefore wrong with probability at most $p_{N,M}$.
-
-Now let the last $L$ inputs be blank and all earlier ones store $b$. As long as the majority is $b$, a blank input acts exactly like one that stores $b$. The final majority is thus $b$ unless, with the same noise and only inputs that store $b$, the majority is wrong at one of the last $L+1$ times. This has probability at most $(L+1)p_{N,M}$. The histories with $b=0$ and $b=1$ agree on their last $L$ inputs, and reading the majority shows that the trace distance of their echo states is at least $1-2(L+1)p_{N,M}$, which exceeds $\varepsilon$ as long as $L+1<(1-\varepsilon)/(2p_{N,M})$.
-\end{proof}
-
-\subsection{Large registers}
-
-A string with $w$ wrong bits has the polarization $y=(N-2w)/\sqrt N$, which is negative if its majority is wrong. As $N\to\infty$, $2^{-N}R(w)=\Pr[\mathrm{Bin}(N,\frac12)<w]\to\bar\Phi(y)$ uniformly in $w$, and compression divides positions by $2^k$, so in the limit it maps $y$ to $T(y)\ge0$ with $\bar\Phi(T(y))=2^{-k}\bar\Phi(y)$. Give every bit the sign $+1$ if it equals $b$ and $-1$ if it is wrong. Noise multiplies these signs by independent random signs with mean $q$, so the polarization becomes $qz+sg$ in law, where $z$ is the polarization after compression, $s=\sqrt{1-q^2}$, and $g$ is a standard Gaussian variable. The limit of the worst-case chain is therefore
-\begin{equation}
-y_0=-\infty,\qquad z_t=T(y_{t-1}),\qquad y_t=qz_t+sg_t\qquad(t\ge1).
-\label{eq:S-gauss}
-\end{equation}
-The transition laws converge whenever the polarizations do, so the law after $M$ steps converges as well~\cite{Karr1975}. Since $y_M$ has no atom at zero, $p_{N,M}\to P_M:=\Pr[y_M<0]$.
-
-\begin{lemma}[One time step]\label{lem:compress}
-Let $y_+=\max(y,0)$.\\
-(i)~Compression: $T(y)^2\ge y^2+2\kappa_k$ for every $y\ge0$.\\
-(ii)~Noise: $\mathbb E\,e^{-A(qz+sg)_+^2}\le\exp[-Aq^2z^2/(1+2As^2)]$ for all $A>0$ and $z\ge0$.
-\end{lemma}
-
-\begin{proof}
-(i)~The function $f(u)=-\ln\bar\Phi(\sqrt u)$ is increasing. It is concave for $u\ge0$, because $f'(u)=\lambda(\sqrt u)/(2\sqrt u)$ with the inverse Mills ratio $\lambda=-\bar\Phi'/\bar\Phi$, and $\frac{d}{dy}\frac{\lambda(y)}y=\lambda(y\lambda-y^2-1)/y^2\le0$ by Gordon's inequality $\lambda(y)\le y+1/y$~\cite{Gordon1941}. Since $\bar\Phi(T(0))=2^{-(k+1)}$, $T(0)^2=2\kappa_k$. Hence $f(T(y)^2)-f(y^2)=k\ln2=f(2\kappa_k)-f(0)\ge f(y^2+2\kappa_k)-f(y^2)$ by concavity, and $f$ is increasing.
-
-(ii)~For every $\lambda\ge0$ and every real $y$, $-Ay_+^2\le\lambda^2/(4A)-\lambda y$. With $y=qz+sg$, the expectation is thus at most $\exp[\lambda^2/(4A)+\frac12\lambda^2s^2-\lambda qz]$, which is smallest at $\lambda=2Aqz/(1+2As^2)$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:collective}]
-Let $2A_j=q^{2j}/(1-q^{2j})$, so that $A_jq^2/(1+2A_js^2)=A_{j+1}$. Because the chain starts from the worst state, $y_t$ and $z_t$ increase stochastically with $t$, and the limits $P=\lim_tP_t$ and $m_j=\lim_t\mathbb E\,e^{-A_jz_t^2}\le1$ exist. Bound $e^{-A_jz_t^2}$ by 1 if $y_{t-1}<0$, and by $e^{-2\kappa_kA_j-A_jy_{t-1}^2}$ otherwise (Lemma~\ref{lem:compress}). Since $e^{-A_jy_+^2}=1$ for $y<0$,
-\[
-\mathbb E\,e^{-A_jz_t^2}\le P_{t-1}+e^{-2\kappa_kA_j}\bigl[\mathbb E\,e^{-A_j(y_{t-1})_+^2}-P_{t-1}\bigr]
-\le P_{t-1}+e^{-2\kappa_kA_j}\bigl[\mathbb E\,e^{-A_{j+1}z_{t-1}^2}-P_{t-1}\bigr].
-\]
-In the limit, $m_j-P\le e^{-2\kappa_kA_j}(m_{j+1}-P)$, and iterating over $j$ gives $m_1-P\le F(1-P)$ with $F=\exp(-2\kappa_k\sum_jA_j)=e^{-\kappa_k\Lambda(q^2)}$. Conversely, given $z_t$, $y_t$ is negative with probability $\bar\Phi(qz_t/s)\le\frac12e^{-A_1z_t^2}$, so $2P\le m_1$. Together, $P\le F/(1+F)<F$. Hence $p_{N,M}<F$ for a large enough $M$ and then a large enough finite $N$, and by Proposition~\ref{prop:cross}, this reservoir has $W(\varepsilon)\ge(1-\varepsilon)/(2F)-1$, which is Eq.~\eqref{eq:S-lower}.
-\end{proof}
-
-A register that loses its majority was most likely less polarized than usual one step earlier, two steps earlier, and so on, and every compression on the way raised $y^2$ by at least $2\kappa_k$. The compression $j$ steps before the loss contributes $(\kappa_k/\ln2)\,q^{2j}/(1-q^{2j})$ bits, as the fresh qubits do in Eq.~\eqref{eq:S-block}, up to $\eta$ and terms of order $\log k$.
-
-\subsection{How many register qubits are needed}
-
-\begin{stheorem}[Register size]\label{thm:register}
-For all $0<q<1$ and $0<\varepsilon<1$, there is a constant $C_{q,\varepsilon}$ such that the algorithmic-cooling reservoir with $k\ge1$ input qubits and any odd number $N\ge16k/(1-q^2)$ of register qubits has
-\begin{equation}
-\log_2\bigl[1+W(\varepsilon)\bigr]\ge k\Lambda(q^2)-C_{q,\varepsilon}\Bigl(\frac{k^2}N+1+\log k\Bigr).
-\label{eq:S-register}
-\end{equation}
-\end{stheorem}
-
-Every register that grows faster than $k$ therefore attains the exact rate, a register of $C'_{q,\varepsilon}k/\delta$ qubits attains a fraction $1-\delta$ of it at large $k$, and one of order $k^2/\log k$ already has the error $O_{q,\varepsilon}(1+\log k)$ of Theorem~\ref{thm:main}(ii). By Proposition~\ref{prop:size}, a number of qubits of order $k$ is also necessary.
-
-\begin{proof}
-For $k\le3$, choose $C_{q,\varepsilon}\ge3\Lambda(q^2)$. Let $k\ge4$ and $s^2=1-q^2$, and describe numbers $w$ of wrong bits by their polarizations $y=(N-2w)/\sqrt N$, which are spaced by $2/\sqrt N$. Let $Z$ be the smallest positive one with $Z^2\ge2k\ln2/s^2$. Then $Z^2=O_q(k)$, and the condition on $N$ gives $2.3<Z\le\sqrt N/2$.
-
-\emph{Gain.} Let the worst-case chain go from $w$ to $a=\omega(w)$ wrong bits by compression, that is, from the polarization $y$ to $z$, and let $z\le Z$. By definition, $R(a)\le2^{-k}R(w+1)$, and Hoeffding's inequality~\cite{Hoeffding1963} gives $R(w+1)\le2^Ne^{-y_+^2/2}$. Conversely, $a\ge N/4$ because $z\le Z\le\sqrt N/2$, so the $t=\lceil\sqrt N/Z\rceil\le a$ largest terms of $R(a)$ give $R(a)\ge t\binom N{a-t}$. For every $m$,
-\[
-\binom Nm\ge\frac{2^N}{4\sqrt N}\,e^{-ND(\frac mN\Vert\frac12)},\qquad D(\alpha\Vert\beta)=\alpha\ln\frac\alpha\beta+(1-\alpha)\ln\frac{1-\alpha}{1-\beta},
-\]
-because $\mathrm{Bin}(N,\frac mN)$ is most likely to equal $m$ and, by Chebyshev's inequality, lies with probability at least $\frac34$ among the at most $3\sqrt N$ integers closer to $m$ than $\sqrt N$. The number $a-t$ has the polarization $z_t=z+2t/\sqrt N\le z+4/Z$. With $D(\frac{1-\delta}2\Vert\frac12)\le\frac12\delta^2+(\ln2-\frac12)\delta^4$ for $\delta=z_t/\sqrt N$, the bounds on $R(a)$ combine to
-\begin{equation}
-z^2\ge y_+^2+2\kappa,\qquad2\kappa=2k\ln2-2\ln(4Z)-8-\frac{16}{Z^2}-(2\ln2-1)\frac{(Z+4/Z)^4}N=2k\ln2-O_q\Bigl(\frac{k^2}N+\log k\Bigr).
-\label{eq:S-gain}
-\end{equation}
-
-For small $N$, $\kappa$ can be negative; the following steps hold for either sign.
-
-\emph{Bounded polarization.} Since $\nu_a$ increases stochastically with $a$, replacing every polarization $z>Z$ after a compression by $Z$ can only make a wrong majority more likely. We do so, and note that $s^2Z^2\ge2\kappa$.
-
-\emph{Noise.} From a polarization $z\le Z$, that is, from $a$ wrong bits, noise leads to a polarization $y'$ that is $N^{-1/2}$ times a sum of $N$ independent signs, $N-a$ of them with mean $q$ and $a$ with mean $-q$. The logarithm of the moment-generating function of a sign with mean $\pm q$ has the first three derivatives $\pm q$, $s^2$, and $\mp2qs^2$ at zero, and its fourth derivative is at most $\frac23$ everywhere. For $0\le\lambda\le qz/s^2$, Taylor's formula thus gives
-\[
-\mathbb E\,e^{-\lambda y'}\le\exp\bigl[-q\lambda z+\tfrac12s^2(1+\epsilon_N)\lambda^2\bigr],\qquad\epsilon_N=\frac{Z^2}N\Bigl(\frac{2q^2}{3s^2}+\frac{q^2}{18s^6}\Bigr)=O_q\Bigl(\frac kN\Bigr).
-\]
-Let $2A_j=(1+\epsilon_N)^{-1}q^{2j}/(1-q^{2j})$. The majority is wrong after this step, $y'<0$, with probability at most $e^{-A_1z^2}$, by the choice $\lambda=qz/[s^2(1+\epsilon_N)]$. Since $-A_jy_+'^2\le\lambda^2/(4A_j)-\lambda y'$, the best $\lambda$ also gives $\mathbb E\,e^{-A_jy_+'^2}\le e^{-A_{j+1}z^2}$.
-
-\emph{Several steps.} Let $c_j(z)$ be the probability that the majority is wrong after the $j$th noise step that follows a compression to the polarization $z\le Z$. By induction,
-\[
-c_j(z)\le2^{j-1}\exp\bigl[-A_jz^2-2\kappa(A_1+\dots+A_{j-1})\bigr].
-\]
-This holds for $j=1$. For the step from $j$ to $j+1$, let $z_1$ be the polarization after the next compression. Either $z_1^2\ge y_+'^2+2\kappa$, or $z_1=Z$, in which case $A_jZ^2\ge2\kappa A_j+A_{j+1}z^2$ because $A_{j+1}\le q^2A_j$. Each case contributes at most $e^{-2\kappa A_j-A_{j+1}z^2}$ to $\mathbb E\,e^{-A_jz_1^2}$.
-
-The first compression of the worst-case chain starts from $y_+=0$ and gives $z^2\ge2\kappa$. Therefore
-\begin{equation}
-p_{N,M}\le2^{M-1}\exp\Bigl[-\frac\kappa{1+\epsilon_N}\sum_{j=1}^M\frac{q^{2j}}{1-q^{2j}}\Bigr].
-\label{eq:S-finite}
-\end{equation}
-For $M=\lceil\ln k/\ln(1/q^2)\rceil$, the sum is $\Lambda(q^2)-O_q(1/k)$, and $M=O_q(\log k)$. Hence $\log_2(1/p_{N,M})\ge k\Lambda(q^2)-O_q(k^2/N+\log k)$, and Proposition~\ref{prop:cross} completes the proof.
-\end{proof}
-
-\subsection{Finite registers}
-
-\begin{figure}[t]
-\centering
-\includegraphics{figS2.pdf}
-\caption{\textbf{The algorithmic-cooling reservoir.}
-(a)~Stationary distribution of the polarization $y$ in the worst-case chain for $N=6401$, $k=5$, and $q=0.9$ after compression (blue) and after the noise (red). Compression lifts every register to at least $y=1.8$; noise carries the probability $2.7\times10^{-16}$ past $y=0$ (shaded).
-(b)~Bound $p_N$ on the probability of a wrong majority at $q=0.9$ versus the register size, for $k=2$, 3, 5, 7, and 10: it saturates at a value that falls by a factor of about $2^{10}$ per input qubit.
-(c)~Exact probability of a wrong majority for the full register dynamics versus the bound $p_N$, for all odd $N$ from 7 to 17, $k=1$, 2, 3, and $q=0.5$, 0.7, 0.9.}
-\label{figS:coll}
-\end{figure}
-
-For finite $N$, we compute $p_{N,M}$ exactly. The chain has $N+1$ states, all sums contain only positive terms, and every iterate is a valid bound; we iterate to a relative change below $10^{-13}$ and write $p_N$ for the result. These bounds, which are far sharper than Eq.~\eqref{eq:S-finite}, give the data in Figs.~\ref{fig:limit} and~\ref{fig:attain}(b) and in Tables~\ref{tabS:ceiling} and~\ref{tabS:coll}. At $q=0.9$ and $\varepsilon=0.01$, a register of 6401 qubits has a memory depth of at least 915 steps for $k=1$, $1.8\times10^{15}$ for $k=5$, and $2.8\times10^{30}$ for $k=10$. For every $k$ from 1 to 13, its $\log_2W$ is at least 94\% of the leading term $k\Lambda(q^2)$. With $k=5$, 17 register qubits already give $5.7\times10^5$ steps, compared with 316 for the error-correcting reservoir with its three memory qubits. At $\varepsilon=0.98$, where the bit can still be read with 1\% error, 6401 qubits with $k=10$ guarantee $5.7\times10^{28}$ steps. The exponent $\log_2(1/p_N)$ grows by 10.05 bits per fresh qubit between $k=7$ and 10, close to $\Lambda=10.38$. It saturates with the register size [Fig.~\ref{figS:coll}(b)]: at $k=10$, 801, 1601, and 3201 qubits reach 90\%, 95\%, and 98\% of its value at 6401.
-
-For $N\le17$, we also computed the exact Markov chain on all $2^N$ strings while the input keeps storing the same bit; here and below, ties are broken by the binary value of the pattern of wrong bits, which makes $b=0$ and $b=1$ mirror images. The bound held in all 54 cases, and $p_N$ exceeded the true probability of a wrong majority by factors from 1 to 24 [Fig.~\ref{figS:coll}(c) and Table~\ref{tabS:coll}]. For small reservoirs, we followed the two histories of Proposition~\ref{prop:cross} on all $n=N+k$ qubits. At $q=0.9$ and $\varepsilon=0.01$, the memory depth is then at least 166, 357, 680, and 955 steps for $k=1$ and $n=4$, 6, 8, and 10, and 315, 928, and 2804 steps for $k=2$ and $n=5$, 7, and 9 [Fig.~\ref{fig:attain}(c)]. With $k=2$, even one fixed permutation gives 302, 909, and 2754 steps, if the three inputs prepare different basis states of the input qubits and storing uses positions that blank inputs leave free.
-
-\begin{table}[t]
-\caption{Probability of a wrong majority in the algorithmic-cooling reservoir at $q=0.9$ while the input keeps storing the same bit: exact value for the full register dynamics (true) and the bound $p_N$. The last column gives the memory depth that $p_N$ guarantees at $N=6401$ and $\varepsilon=0.01$.}
-\label{tabS:coll}
-\begin{ruledtabular}
-\begin{tabular}{ccccccccc}
- & \multicolumn{2}{c}{$N=7$} & \multicolumn{2}{c}{$N=11$} & \multicolumn{2}{c}{$N=17$} & \multicolumn{2}{c}{$N=6401$} \\
-$k$ & true & $p_N$ & true & $p_N$ & true & $p_N$ & $p_N$ & $W\ge$ \\ \hline
-\rule{0pt}{2.6ex}1 & $4.6\times10^{-3}$ & $9.9\times10^{-2}$ & $2.5\times10^{-3}$ & $3.0\times10^{-2}$ & $1.6\times10^{-3}$ & $1.5\times10^{-2}$ & $5.4\times10^{-4}$ & 915 \\
-2 & $8.6\times10^{-4}$ & $2.6\times10^{-3}$ & $2.0\times10^{-4}$ & $1.3\times10^{-3}$ & $5.1\times10^{-5}$ & $3.6\times10^{-4}$ & $4.5\times10^{-7}$ & $1.0\times10^{6}$ \\
-3 & $3.1\times10^{-4}$ & $3.1\times10^{-4}$ & $4.4\times10^{-5}$ & $2.2\times10^{-4}$ & $5.2\times10^{-6}$ & $3.2\times10^{-5}$ & $3.7\times10^{-10}$ & $1.3\times10^{9}$ \\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
 
 %======================================================================
 \section{Noisy gates: proof of Theorem 2}
@@ -643,31 +513,41 @@ $k$ & true & $p_N$ & true & $p_N$ & true & $p_N$ & $p_N$ & $W\ge$ \\ \hline
 
 Write $\nu=1-q$. In every time step, $k$ qubits are reinitialized, one layer of two-qubit gates acts on disjoint pairs of qubits, and noise replaces every qubit, idle or not, with probability $\nu$ by a completely mixed one. We call such a replacement a \emph{fault}. As in the main text, the layer of gates may depend on the time step and on the current input, but not on faults or measurement outcomes.
 
+\begin{figure}[t]
+\centering
+\includegraphics{figS2.pdf}
+\caption{\textbf{Memory built from noisy gates.}
+(a)~Renewal of one data qubit: controlled phases add three old data qubits to a counter of two fresh qubits, and an inverse Fourier transform $F^\dagger$ writes the majority into one of these, the new data qubit. The other qubits leave at the next collection.
+(b)~A new data qubit is corrupted (red) only by a fault of its own or by two corrupted parents.
+(c)~Simulated memory depth in gate layers ($\varepsilon=0.01$, best size with $n\le160$); short lines on the left mark an idle qubit.}
+\label{fig:gates}
+\end{figure}
+
 \subsection{Circuit}
 
-The system has $N$ data qubits, $2N$ auxiliary qubits, and $k$ input qubits, so $n=3N+k$. While the inputs are blank, time is divided into generations of $\tau=\tau_{\mathrm A}+7$ steps, and every generation renews all data qubits.
+The system has $N$ data qubits, $2N$ auxiliary qubits, and $k$ input qubits, so $n=3N+k$. While the inputs are blank, time is divided into generations of $\ell=\ell_{\mathrm A}+7$ steps, and every generation renews all data qubits.
 
-\emph{Collection} ($\tau_{\mathrm A}\ge\lceil2N/k\rceil$ steps). The $k$ input qubits, reinitialized in $\ket+$, are swapped with $k$ auxiliary qubits at a time until all $2N$ auxiliary qubits are fresh. The old ones leave with the input register.
+\emph{Collection} ($\ell_{\mathrm A}\ge\lceil2N/k\rceil$ steps). The $k$ input qubits, reinitialized in $\ket+$, are swapped with $k$ auxiliary qubits at a time until all $2N$ auxiliary qubits are fresh. The old ones leave with the input register.
 
-\emph{Vote} (7 steps). Two fresh auxiliary qubits compute the new data qubit $i$. They represent a number $c\in\{0,1,2,3\}$ in the Fourier basis, $\ket{\hat c}=\frac12\sum_{z=0}^3i^{cz}\ket z$ with $z=z_0+2z_1$, and start in $\ket+\ket+=\ket{\hat0}$. In round $a=1,2,3$, the old data qubit $\pi_a(i)$, with value $v$, adds itself to $c$ by the phase $i^{vz}=i^{vz_0}(-1)^{vz_1}$, that is, by two controlled phase gates in consecutive steps, as in Draper's adder~\cite{Draper2000}. The $\pi_a$ are permutations, so each layer acts on disjoint pairs. In step 7, the inverse Fourier transform, a single two-qubit gate, writes the binary digits of $c$ into the two qubits. The high digit is the majority of the three \emph{parents} $\pi_1(i)$, $\pi_2(i)$, $\pi_3(i)$ and becomes the new data qubit $i$. The low digits and the old data qubits are the auxiliary qubits of the next generation.
+\emph{Vote} (7 steps). Two fresh auxiliary qubits compute the new data qubit $i$. They represent a number $c\in\{0,1,2,3\}$ in the Fourier basis, $\ket{\hat c}=\frac12\sum_{z=0}^3i^{cz}\ket z$ with $z=z_0+2z_1$, and start in $\ket+\ket+=\ket{\hat0}$. In round $a=1,2,3$, the old data qubit $\pi_a(i)$, with value $v$, adds itself to $c$ by the phase $i^{vz}=i^{vz_0}(-1)^{vz_1}$, that is, by two controlled phase gates in consecutive steps, as in Draper's adder~\cite{Draper2000}. The $\pi_a$ are permutations, so each layer acts on disjoint pairs. In step 7, the inverse Fourier transform, a single two-qubit gate, writes the binary digits of $c$ into the two qubits. The high digit is the majority of the three \emph{parents} $\pi_1(i)$, $\pi_2(i)$, $\pi_3(i)$ and becomes the new data qubit $i$. Every new data qubit thus has a vote and a pair of fresh qubits of its own [Fig.~\ref{fig:gates}(a)]. The low digits and the old data qubits are the auxiliary qubits of the next generation.
 
-The \emph{wiring} $(\pi_1,\pi_2,\pi_3)$ is drawn uniformly at random, independently for every generation, before the memory starts, and is then part of the fixed circuit. We bound the probability of failure averaged over the wiring; some wiring does at least as well. Randomly wired majority votes are known to preserve a bit in layers whose size grows only logarithmically with their number if the wires are noisy but the votes perfect~\cite{Makur2020}; here every gate is noisy, the votes are quantum circuits, and fresh qubits are scarce.
+The \emph{wiring} $(\pi_1,\pi_2,\pi_3)$ is drawn uniformly at random, independently for every generation, before the memory starts, and is then part of the fixed circuit. We bound the probability of failure averaged over the wiring; some wiring does at least as well. Random wiring~\cite{Makur2020} makes it rare that two corrupted qubits enter the same vote, so faults seldom spread [Fig.~\ref{fig:gates}(b)].
 
-\emph{Storing.} While the inputs ask to store the bit $b$, the input qubits are prepared in $\ket b$ and swapped with $k$ data qubits at a time, cyclically, so after $\lceil N/k\rceil\le\tau_{\mathrm A}$ such steps every data qubit has been overwritten. The layers are scheduled such that the blank inputs start with a collection.
+\emph{Storing.} While the inputs ask to store the bit $b$, the input qubits are prepared in $\ket b$ and swapped with $k$ data qubits at a time, cyclically, so after $\lceil N/k\rceil\le\ell_{\mathrm A}$ such steps every data qubit has been overwritten. The times of collections and votes have the period $\ell$ and, like the qubits that hold the data in each period, are fixed in advance, whatever the inputs; a store input overwrites the qubits that will hold the data when the next period begins. Since $W$ is a supremum over all times and histories, we may consider histories whose blank inputs start with a collection.
 
 \subsection{How corruption spreads}
 
-Generation 0 consists of the data qubits written by the store inputs, generation $g\ge1$ of those computed in the $g$th vote. A data qubit lives until the end of the next vote. For $g\ge1$, let $F_g$ be the set of all data qubits $i$ of generation $g$ for which a fault occurs
+Generation 0 consists of the data qubits written by the store inputs, generation $g\ge1$ of those computed in the $g$th vote. A data qubit lives until the end of the next vote. For $g\ge1$, let $F_g$ be the set of all data qubits $i$ of generation $g$ that are hit by a fault
 (i)~on one of the two auxiliary qubits that compute $i$, between their reinitialization and the end of the vote,
-(ii)~on a parent of $i$, during the two steps in which this parent acts on these auxiliary qubits, or
-(iii)~on the data qubit $i$ itself during its life.
-These are at most $2\tau+6+\tau$ locations. For $g=0$, only (iii) applies, from the last time that the qubit was written, which gives at most $2\tau$ locations. For a set $S$ of old data qubits, let $T(S)$ be the set of all $i$ for which at least two of the three parents $\pi_a(i)$ lie in $S$, counted with multiplicity. The \emph{corrupted} data qubits are
+(ii)~on a parent of $i$, during the two steps in which it controls the gates on these auxiliary qubits, or
+(iii)~on $i$ itself during its life.
+These are at most $2\ell+6+\ell$ locations. For $g=0$, only (iii) applies, from the last time that the qubit was written, which gives at most $2\ell$ locations. For a set $S$ of old data qubits, let $T(S)$ be the set of all $i$ for which at least two of the three parents $\pi_a(i)$ lie in $S$, counted with multiplicity. The \emph{corrupted} data qubits are
 \begin{equation}
 S_0=F_0,\qquad S_g=F_g\cup T(S_{g-1}).
 \label{eq:S-corrupt}
 \end{equation}
 
-\begin{lemma}[Uncorrupted means exact]\label{lem:exact}
+\begin{lemma}[Uncorrupted qubits are exact]\label{lem:exact}
 For every pattern of faults, every data qubit $i\notin S_g$ is exactly in the state $\ket b$ during its whole life.
 \end{lemma}
 
@@ -676,7 +556,7 @@ A data qubit in $\ket b$ that suffers no fault stays there, because it is idle d
 \end{proof}
 
 \begin{lemma}[Random wiring]\label{lem:wiring}
-Let $S$ contain at most $\alpha N$ old data qubits and be independent of the wiring of the vote. For $3\alpha^2<\gamma<1$, $\Pr[|T(S)|\ge\gamma N]\le e^{-ND(\gamma\Vert3\alpha^2)}$ with $D$ as in the proof of Theorem~\ref{thm:register}.
+Let $S$ contain at most $\alpha N$ old data qubits and be independent of the wiring of the vote. For $3\alpha^2<\gamma<1$, $\Pr[|T(S)|\ge\gamma N]\le e^{-ND(\gamma\Vert3\alpha^2)}$.
 \end{lemma}
 
 \begin{proof}
@@ -689,54 +569,42 @@ the moment-generating function of $\mathrm{Bin}(N,3\alpha^2)$, for which the Che
 
 \subsection{Proof of Theorem 2}
 
-Let $f=(3\tau+6)\nu$. For different data qubits $i$ of the same generation, the locations in (i)--(iii) are disjoint, so $|F_g|$ is stochastically dominated by $\mathrm{Bin}(N,f)$. Moreover, $S_{g-1}$ depends on faults and earlier wirings, but not on the wiring of vote $g$. Take $f\le0.015$ and $\alpha=0.12$, and split $\alpha=0.04+0.08$. If $|S_{g-1}|<\alpha N$, then $|S_g|\ge\alpha N$ requires $|F_g|\ge0.04N$ or $|T(S_{g-1})|\ge0.08N$. The Chernoff bound and Lemma~\ref{lem:wiring} bound the probabilities of these events by $e^{-\varkappa N}$ each, with
+A data qubit lies in $F_g$ with probability at most $f=(3\ell+6)\nu$. For different data qubits $i$ of the same generation, the locations in (i)--(iii) are disjoint, so $|F_g|$ is stochastically dominated by $\mathrm{Bin}(N,f)$. Moreover, $S_{g-1}$ depends on faults and earlier wirings, but not on the wiring of vote $g$. Take $f\le0.015$ and $\alpha=0.12$, so $3\alpha^2=0.0432$, and split $\alpha=0.04+0.08$. If $|S_{g-1}|<\alpha N$, then $|S_g|\ge\alpha N$ requires $|F_g|\ge0.04N$ or $|T(S_{g-1})|\ge0.08N$. The Chernoff bound and Lemma~\ref{lem:wiring} bound the probabilities of these events by $e^{-\chi N}$ each, with
 \[
-\varkappa=\min\{D(0.04\Vert0.015),D(0.08\Vert0.0432)\}\ge0.0132 .
+\chi=\min\{D(0.04\Vert0.015),D(0.08\Vert0.0432)\}\ge0.0132 .
 \]
-All of the generations $0,\dots,G$ therefore have $|S_g|<\alpha N$ except with probability $P_{\mathrm c}\le2(G+1)e^{-\varkappa N}$.
+All of the generations $0,\dots,G$ therefore have $|S_g|<\alpha N$ except with probability $P_{\mathrm c}\le2(G+1)e^{-\chi N}$.
 
-Compare two histories that end with $L$ blank inputs, all earlier inputs storing $b=0$ in one and $b=1$ in the other. At the end, the current generation is $G\le L/\tau$. Except with probability $P_{\mathrm c}$, more than half of its data qubits are exactly in $\ket b$ (Lemma~\ref{lem:exact}), so their majority reveals $b$, and the trace distance of the two echo states is at least $1-2P_{\mathrm c}$. It exceeds $\varepsilon$ if $G+1<\frac14(1-\varepsilon)e^{\varkappa N}$, so
+Compare two histories that end with $L$ blank inputs, all earlier inputs storing $b=0$ in one and $b=1$ in the other. At the end, the current generation is $G\le L/\ell$. Except with probability $P_{\mathrm c}$, more than half of its data qubits are exactly in $\ket b$ (Lemma~\ref{lem:exact}), so their majority reveals $b$, and the trace distance of the two echo states is at least $1-2P_{\mathrm c}$. It exceeds $\varepsilon$ if $G+1<\frac14(1-\varepsilon)e^{\chi N}$, so
 \begin{equation}
-W(\varepsilon)\ge\tau\Bigl[\frac{1-\varepsilon}4e^{\varkappa N}-1\Bigr].
+W(\varepsilon)\ge\ell\Bigl[\frac{1-\varepsilon}4e^{\chi N}-1\Bigr].
 \label{eq:S-gateW}
 \end{equation}
-The corrupted sets do not depend on $b$, so one wiring serves both histories.
+The corrupted sets do not depend on $b$, so one wiring, chosen for the largest such $L$, serves both histories.
 
-For $\nu\le10^{-4}$, choose $\tau=\lfloor0.005/\nu-2\rfloor\ge48$, which gives $f\le0.015$, and $N=\lfloor k(\tau-7)/2\rfloor$, which gives $\lceil2N/k\rceil\le\tau_{\mathrm A}=\tau-7$. Then $N\ge k(0.0025/\nu-6)$, so $\varkappa N\ge(3.3\times10^{-5}/\nu-0.0792)k\ge2.5\times10^{-5}k/\nu$, and $n=3N+k\le0.0075\,k/\nu$. Equation~\eqref{eq:S-gateW} then implies Eq.~\eqref{eq:gates}. \hfill$\square$
+For $\nu\le10^{-4}$, choose $\ell=\lfloor0.005/\nu-2\rfloor\ge48$, which gives $f\le0.015$, and $N=\lfloor k(\ell-7)/2\rfloor$, which gives $\lceil2N/k\rceil\le\ell_{\mathrm A}=\ell-7$. Then $N\ge k(0.0025/\nu-6)$, so $\chi N\ge(3.3\times10^{-5}/\nu-0.0792)k\ge2.5\times10^{-5}k/\nu$, and $n=3N+k\le0.0075\,k/\nu$. Equation~\eqref{eq:S-gateW} then implies Eq.~\eqref{eq:gates}. \hfill$\square$
 
 The constants are not optimized: at $\nu=10^{-4}$ and $\varepsilon=0.01$, Eq.~\eqref{eq:gates} exceeds the memory depth of an idle qubit only for $k\ge49$.
 
 \subsection{Upper bound for layers of two-qubit gates}
 
-\begin{proposition}\label{prop:gateupper}
-In the model of Theorem~\ref{thm:gates}, uniformly in $k\ge1$ as $\nu\to0$,
-\begin{equation}
-\log_2W(\varepsilon)\le\frac k{2\nu}\Bigl[\ln\log_2\frac1\nu+O_\varepsilon(1)\Bigr].
-\label{eq:S-gateupper}
-\end{equation}
+\begin{proposition}[Two-qubit gates]\label{prop:gateupper}
+In the model of Theorem~\ref{thm:gates}, $\log_2W(\varepsilon)\le\frac k\nu[\ln\log_2\frac1\nu+O_\varepsilon(1)]$, uniformly in $k\ge1$ as $\nu\to0$.
 \end{proposition}
 
 \begin{proof}
-As in Sec.~\ref{sm:tools}, let $x=q^2$. In one time step $\Nq\cE$, let $A$ contain the $k$ input qubits and the at most $k$ qubits that share a gate with them. As completely positive maps, $\cD_q\ge\nu\cD_0$, and $\cD_q\cD_0=\cD_0$, so $\Nq\ge\nu^{2k}\,\Nq\,\cD_0^{\otimes A}$. After complete depolarization of $A$, neither the injection nor the gates on $A$ matter, so $\cE'=\cD_0^{\otimes A}\cE$ traces out $A$, replaces it by the completely mixed state, and applies the remaining gates. It is unital, and $\Nq\cE\ge\nu^{2k}\,\Nq\cE'$. In Proposition~\ref{prop:block}, any step may thus be replaced by one that removes no entropy, which lowers the bound by $2k\log_2(1/\nu)$ bits. With $B=2\log_2(1/\nu)$, the step $j$ steps before the end thus lowers the bound by at most $k\min\{x^j/(1-\eta-x^j),B\}$ bits.
-
-Take $\eta=(1-x)/2$ and $t=\ln(1/x)\ge2\nu$. As in the proof of Theorem~\ref{thm:explicit}, $x^j/(1-\eta-x^j)\le x^j/(1-x^j)+(1-x)x^j/(1-x^j)^2$. The second term is at most $1/(j^2t)$, because $1-x\le t$ and $x^j/(1-x^j)^2=[2\sinh(jt/2)]^{-2}$, and it adds at most $\pi^2/(6t)$ to the sum over $j$. The first term contributes
+Let $x=q^2$ and $B=2\log_2(1/\nu)$. In one time step $\Nq\cE$, let $A$ contain the $k$ input qubits and the at most $k$ qubits that share a gate with them. With probability at least $\nu^{2k}$, the noise replaces all qubits of $A$ by completely mixed ones; then neither the injection nor the gates on $A$ matter, and the step removes no entropy. Formally, $\cD_q\ge\nu\cD_0=\nu\cD_q\cD_0$ as completely positive maps, so $\Nq\cE\ge\nu^{2k}\,\Nq\cE'$ with $\cE'=\cD_0^{A}\cE$, which replaces $A$ by the completely mixed state, applies the remaining gates, and is unital. In Proposition~\ref{prop:block}, any step may thus be replaced by one that removes no entropy, at the price of $kB$ bits, so the step $j$ steps before the end lowers the bound by at most $k\min\{x^j/(1-\eta-x^j),B\}$ bits. Take $\eta=(1-x)/2$ and $t=\ln(1/x)\ge2\nu$. Then $x^j/(1-\eta-x^j)\le2/(e^{jt}-1)$, and
 \[
-\sum_{j\ge1}\min\Bigl\{\frac1{e^{jt}-1},B\Bigr\}\le\frac1t\int_0^\infty\min\Bigl\{\frac1{e^u-1},B\Bigr\}du=\frac1t\Bigl[B\ln\Bigl(1+\frac1B\Bigr)+\ln(1+B)\Bigr]\le\frac{1+\ln(1+B)}{2\nu}.
+\sum_{j\ge1}\min\Bigl\{\frac2{e^{jt}-1},B\Bigr\}\le\frac2t\int_0^\infty\min\Bigl\{\frac1{e^u-1},B\Bigr\}du=\frac2t\Bigl[B\ln\Bigl(1+\frac1B\Bigr)+\ln(1+B)\Bigr]\le\frac{1+\ln(1+B)}\nu.
 \]
-The remaining terms of Eq.~\eqref{eq:S-explicit} are $1/\eta=O(1/\nu)$ and, for $m=\lceil\ln[4/(1-x)^2]/t\rceil$, $a_m\log_2(P/\varepsilon)\le k+\log_2(1/\varepsilon)$ and $\log_2m=O(\ln(1/\nu))$.
+The other terms of Eq.~\eqref{eq:S-explicit} are $1/\eta=O(1/\nu)$ and, for $m=\lceil\ln[4/(1-x)^2]/t\rceil$, $a_m\log_2(P/\varepsilon)\le k+\log_2(1/\varepsilon)$ and $\log_2m=O(\ln(1/\nu))$.
 \end{proof}
 
-The rate of Theorem~\ref{thm:main} is $\Lambda(q^2)\simeq\frac1{2\nu}\ln\frac1{2\nu}$. Theorem~\ref{thm:gates} and Eq.~\eqref{eq:S-gateupper} place the exponent for noisy two-qubit gates between a constant times $k/\nu$ and $\frac k{2\nu}\ln\log_2\frac1\nu$, so at weak noise it stays below the exact rate for ideal global gates. What $k$ fresh qubits can repair quickly is limited by the $k$ qubits that they touch.
-
-\paragraph*{Strong noise.} For $\nu>\frac12$, layers of two-qubit gates keep no long memory, whatever the size, by a path-counting argument of Razborov~\cite{Razborov2004}. Fix which qubits the noise replaces in the last $L$ time steps. Then $\rho_t$ depends on $\rho_{t-L}$ only through the reduced state on a set $A$ of qubits, the same set for all histories that agree on their last $L$ inputs. A qubit lies in $A$ only if one of the at most $2^L$ paths that lead from it through the gates to time $t$ is free of faults, hence with probability at most $(2q)^L$. The quantity $f(A)=|A|-S(\rho_A)$ for the reduced states of $\rho_{t-L}$ does not decrease when $A$ grows and is, by strong subadditivity, supermodular, so $f(A)\le\sum_{i\in A}[f(\{1,\dots,i\})-f(\{1,\dots,i-1\})]$. Its mean is therefore at most $(2q)^Lf(\{1,\dots,n\})\le(2q)^Lkq^2/(1-q^2)$ by Lemma~\ref{lem:caps}. For fixed faults, Pinsker's inequality bounds the distance of each reduced state from the completely mixed one. The trace distance is convex, so we may average over the faults, and by Jensen's inequality for the square root, two such histories have echo states with a trace distance of at most
-\[
-\Bigl[2\ln2\,(2q)^L\,\frac{kq^2}{1-q^2}\Bigr]^{1/2} .
-\]
-For $q<\frac12$, the memory depth is thus at most of order $\log k$, for every $n$.
+At weak noise, $\Lambda(q^2)\simeq\frac1{2\nu}\ln\frac1{2\nu}$ is larger, so noisy two-qubit gates cannot reach the rate of Theorem~\ref{thm:main}: the $k$ fresh qubits can interact with at most $k$ others before the next layer of noise.
 
 \subsection{Simulation}
 
-Before they are discarded, data qubits only control diagonal gates, so measuring them in the computational basis would change nothing: they are classical bits that flip with probability $\nu/2$ per step. Given the bits of the parents in the six reading steps, we compute the probability that the vote returns 1 from the $4\times4$ density matrix of the two auxiliary qubits, including all noise. Averaged over the random wiring, the number of wrong data qubits after each generation is a Markov chain. We sample its transition matrix, with $4\times10^5$ samples for every initial number, and obtain by matrix multiplication the bias of the majority after $g$ generations of blank inputs, that is, its probability of being right minus that of being wrong. The bias is a lower bound on the trace distance of the two echo states, and some wiring does at least as well as the average. Figure~\ref{fig:gates}(c) shows $g\tau$ for the largest $g$ at which the bias exceeds $\varepsilon$, with $\tau_{\mathrm A}=\lceil2N/k\rceil$ and the best odd $N$ with $n\le160$. The statistical errors are below 2\%. Direct simulations of single registers and an exact enumeration for $N=3$ agree with the chain, and random faults injected into the full state vector of small circuits never violate Lemma~\ref{lem:exact}.
+Memory grows exponentially at much stronger noise than Theorem~\ref{thm:gates} requires [Fig.~\ref{fig:gates}(c)]: at $1-q=0.004$ and $k=1$, 40 qubits remember 3.9 times as long as an idle one, and each further fresh qubit multiplies the memory depth by about four. This slope corresponds to about 2 bits per fresh qubit, against $\Lambda(q^2)=674$ for ideal gates on all qubits, and 0.009 if the constant of Theorem~\ref{thm:gates} is extrapolated to this noise. For this simulation, we treat the data qubits as classical bits that flip with probability $\nu/2$ per step, which is exact, because they only control diagonal gates before they are discarded. The vote is computed from the $4\times4$ density matrix of its two auxiliary qubits, including all noise. Averaged over the wiring, the number of wrong data qubits after each generation is then a Markov chain, whose transition matrix we sample with $4\times10^5$ samples per initial number. The probability that the majority is right minus that it is wrong bounds the trace distance of the two echo states from below for at least one wiring. With $\ell_{\mathrm A}=\lceil2N/k\rceil$ and odd $N$, the memory depth is $g\ell$ for the largest number $g$ of generations at which this difference exceeds $\varepsilon$. The statistical errors of the memory depth are below 2\%.
 
 %======================================================================
 \section{Limits on information and memory capacity}
@@ -745,161 +613,88 @@ Before they are discarded, data qubits only control diagonal gates, so measuring
 
 \paragraph*{Upper bound.} For any distribution of input histories $h$, Holevo's theorem and Lemma~\ref{lem:caps} give $I(h:\rho(h))\le S(\mathbb E\rho(h))-\mathbb E\,S(\rho(h))\le n-\mathbb E\,S(\rho(h))\le kq^2/(1-q^2)$, which is Eq.~\eqref{eq:info}. A readout of $N_{\mathrm c}$ copies raises the bound by the factor $N_{\mathrm c}$.
 
-\paragraph*{A shift register comes close.} Let each step write $k$ independent random bits into the input register and shift them along a chain of blocks of $k$ qubits. A bit injected $j-1$ steps ago has passed $j$ layers of noise and is read with error probability $(1-q^j)/2$, so a long register holds
+\paragraph*{A shift register comes close.} Let each step write $k$ independent random bits into the input register and shift them along a chain of blocks of $k$ qubits. A bit that has passed $j$ layers of noise is read with error probability $(1-q^j)/2$, so a long register holds
 \begin{equation}
 k\sum_{j\ge1}\Bigl[1-h_2\Bigl(\frac{1+q^j}2\Bigr)\Bigr]=\frac k{\ln2}\sum_{i\ge1}\frac1{2i(2i-1)}\,\frac{q^{2i}}{1-q^{2i}}
 \label{eq:S-shift}
 \end{equation}
-bits, where $h_2$ is the binary entropy, and we used $1-h_2(\frac{1+y}2)=\frac1{\ln2}\sum_{i\ge1}\frac{y^{2i}}{2i(2i-1)}$. Relative to the bound $kq^2/(1-q^2)$, the $i$th term is proportional to $q^{2i-2}/(1+q^2+\dots+q^{2i-2})$, which does not decrease with $q$. The ratio therefore grows from $1/(2\ln2)=0.72$ at $q\to0$ to $2-\pi^2/(12\ln2)=0.81$ at $q\to1$. It is 0.80 at $q=0.9$.
+bits, where $h_2$ is the binary entropy and $1-h_2(\frac{1+y}2)=\frac1{\ln2}\sum_{i\ge1}\frac{y^{2i}}{2i(2i-1)}$. This is 80\% of the bound $kq^2/(1-q^2)$ at $q=0.9$ and $2-\pi^2/(12\ln2)=81\%$ of it as $q\to1$.
 
-\paragraph*{The task of Fig.~\ref{fig:overview}(a).} Suppose that each of the last 100 inputs is an independent random bit that a measurement on one copy of $\rho_t$ can recover with error probability $e=0.01$, a different measurement for every bit if necessary. By Fano's inequality, the state holds at least $1-h_2(e)=0.919$ bits about each input, and because the inputs are independent, at least 91.9 bits about all of them. At $q=0.9$, Eq.~\eqref{eq:info} then requires $k\ge91.9/4.26=21.6$, that is, 22 fresh qubits per step.
+\paragraph*{The task of Fig.~\ref{fig:overview}(a).} Suppose that each of the last 100 inputs is an independent random bit that some measurement on one copy of $\rho_t$ recovers with error probability $0.01$. By Fano's inequality, the state holds at least $1-h_2(0.01)=0.919$ bits about each input and, because the inputs are independent, at least 91.9 bits about all of them. At $q=0.9$, Eq.~\eqref{eq:info} then requires $k\ge91.9/4.26=21.6$, that is, 22 fresh qubits per step. With $k=2$ and $N=6401$, a bit stored repeatedly has an error of at most $5\times10^{-5}$ after 100 steps (Proposition~\ref{prop:cross}).
 
-\paragraph*{Linear memory capacity.} For independent, identically distributed inputs, the linear memory capacity~\cite{Jaeger2002} is $\mathrm{MC}=\sum_{\ell\ge0}\mathrm{Cov}(y_\ell,u_{t-\ell})^2/[\mathrm{Var}(y_\ell)\mathrm{Var}(u)]$, where the readout $y_\ell$ is trained to reproduce the input $u=u_{t-\ell}$. Let $y_\ell$ be computed in any way from a measurement on $N_{\mathrm c}$ copies of $\rho_t$, and let the inputs lie in an interval of length $2R$. The Cauchy--Schwarz inequality gives $\mathrm{Cov}(y_\ell,u)^2\le\mathrm{Var}(y_\ell)\,\mathrm{Var}(\mathbb E[u|y_\ell])$. Since $|\mathbb E[u|y_\ell]-\mathbb E\,u|\le R\,\Norm{P_{u|y_\ell}-P_u}_1$ for the distributions $P$ of $u$, Pinsker's inequality yields
+\paragraph*{Linear memory capacity.} The same bound limits the capacity $\mathrm{MC}=\sum_{\ell\ge0}\mathrm{Cov}(y_\ell,u_{t-\ell})^2/[\mathrm{Var}(y_\ell)\mathrm{Var}(u)]$~\cite{Jaeger2002}, where the readout $y_\ell$ is trained to reproduce the input $u_{t-\ell}$. Let $y_\ell$ be computed in any way from a measurement on $N_{\mathrm c}$ copies of $\rho_t$, and let the inputs be independent and identically distributed in an interval of length $2R$. By the Cauchy--Schwarz and Pinsker inequalities, each input $u$ and its readout $y$ obey
 \[
-\frac{\mathrm{Cov}(y_\ell,u)^2}{\mathrm{Var}(y_\ell)}\le R^2\,\mathbb E\,\Norm{P_{u|y_\ell}-P_u}_1^2\le2\ln2\,R^2\,I(u_{t-\ell}:y_\ell) .
+\frac{\mathrm{Cov}(y,u)^2}{\mathrm{Var}(y)}\le\mathrm{Var}\bigl(\mathbb E[u|y]\bigr)\le R^2\,\mathbb E\,\Norm{P_{u|y}-P_u}_1^2\le2\ln2\,R^2\,I(u:y) ,
 \]
-For independent inputs, $\sum_\ell I(u_{t-\ell}:y_\ell)\le\sum_\ell I(u_{t-\ell}:\rho_t^{\otimes N_{\mathrm c}})\le I(h:\rho_t^{\otimes N_{\mathrm c}})\le N_{\mathrm c}kq^2/(1-q^2)$, and hence
-\begin{equation}
-\mathrm{MC}\le2\ln2\,N_{\mathrm c}\,\frac{R^2}{\mathrm{Var}(u)}\,\frac{kq^2}{1-q^2} ,
-\label{eq:S-mc}
-\end{equation}
-where $R^2/\mathrm{Var}(u)$ is 1 for unbiased bits and 3 for uniformly distributed inputs. The bound also holds for the total capacity of several independent input channels: with $k$ unbiased bits per step, the shift register above reaches $kq^2/(1-q^2)$ at $N_{\mathrm c}=1$, which is $1/(2\ln2)=72\%$ of the bound. For readouts $y_\ell=\tr(F_\ell\rho_t)+\xi_\ell$ with $\Norm{F_\ell}\le B$ and noise $\xi_\ell$ that has zero mean and at least the variance $s^2$ for every input history, the same argument with the roles of $u$ and $y_\ell$ exchanged gives Eq.~\eqref{eq:S-mc} with $(B/s)^2$ in place of $N_{\mathrm c}R^2/\mathrm{Var}(u)$. At a fixed effort or precision of the readout, the capacity is thus at most linear in $k$, for every system size.
+where $P_u$ and $P_{u|y}$ are the distributions of $u$ before and after the readout. Information about independent inputs adds up, so $\mathrm{MC}\le2\ln2\,N_{\mathrm c}\,[R^2/\mathrm{Var}(u)]\,kq^2/(1-q^2)$. For a fixed number of copies, the capacity is thus at most linear in $k$ at every system size; exactly known expectation values ($N_{\mathrm c}\to\infty$) are not covered.
 
 %======================================================================
-\section{The washout grows with the reservoir size}
-\label{sm:washoutlogn}
+\section{Simulations of standard reservoirs}
+\label{sm:numerics}
 %======================================================================
+
+\paragraph*{Reservoirs.} We simulate Eq.~\eqref{eq:model} exactly for $n\le9$ qubits. Each input qubit is reinitialized in $\sqrt{1-u_t}\,\ket0+\sqrt{u_t}\,\ket1$~\cite{Fujii2017}, with independent inputs $u_t$ drawn uniformly from $[0,1]$. The \emph{Ising reservoir} evolves for a time $\Delta t$ under $H=\sum_{i<j}J_{ij}X_iX_j+J\sum_iZ_i$ with couplings $J_{ij}$ drawn uniformly from $[-J/2,J/2]$ and $J\Delta t=10$, as in the standard model of QRC~\cite{Fujii2017,Nakajima2019,MartinezPena2021}. The \emph{Haar reservoir} applies a Haar-random unitary on all qubits, the extreme of scrambling. For every $n$ and $k$, we draw six reservoirs of either kind. Unless stated otherwise, $q=0.9$ and $\varepsilon=0.01$.
+
+\paragraph*{Memory depth.} The difference of two reservoir states evolves under the same linear map as the states, and we follow it directly. For every reservoir, we compare histories that differ in a single input, $u=0$ against $u=1$ after a random history, and the constant histories $u=0$ and $u=1$. Each pair is followed by five common continuations: two random sequences and the constant inputs 0, $\frac12$, and 1. The memory depth is $1+\max\{L:D(L)>\varepsilon\}$, where $D(L)$ is the trace distance after $L$ common steps, maximized over pairs and continuations. It can only underestimate the maximum over all histories, but does so by at most one step in a test on 24 reservoirs with many more pairs, among them blocks of up to 30 differing inputs, independent random histories, and continuations that greedily maximize $D$. Echo states are prepared by a washout that lasts until runs from three initial states agree within $10^{-6}$. An idle qubit, which holds the input without repair, has the memory depth $1+\max\{L:q^{L+1}>\varepsilon\}=43$.
 
 \begin{figure}[t]
 \centering
 \includegraphics{figS3.pdf}
-\caption{\textbf{The washout grows with the reservoir size.} A reservoir with $U=I$ whose $m=n-k$ non-input qubits start in $\ket0^{\otimes m}$ or $\ket1^{\otimes m}$, at $q=0.9$.
-(a)~Exact trace distance between the two runs: more copies keep the initial state distinguishable for longer, but every curve eventually decays at the single-qubit rate $q$.
-(b)~Exact washout time to $\varepsilon=0.01$ (dots) and the two bounds derived in the text; all three grow as $\log m$.}
-\label{figS:washout}
+\caption{\textbf{Standard reservoirs} (mean and standard deviation over six realizations; dashed in (b) and (c): idle qubit).
+(a)~Memory depth versus the noise per time step, which decreases to the right, for $n=6$ and $k=1$; rising dashed line: idle qubit; dotted lines: without noise.
+(b)~Memory depth of the Ising reservoirs with $n=6$ and $k=1$ versus the evolution time per time step.
+(c)~Memory depth versus the number of input qubits for $n=8$ if all input qubits carry the input (filled) or only one does and the others are reset to $\ket0$ (open).}
+\label{figS:sim}
 \end{figure}
 
-A large reservoir can hold much information about its initial state, which new inputs cannot use. Take $U=I$, and let the $m=n-k$ qubits that are never reinitialized start either in $\ket0^{\otimes m}$ or in $\ket1^{\otimes m}$. After $L$ time steps, every such qubit still shows its initial value with probability $(1+q^L)/2$, independently of the others. The trace distance between the two runs therefore equals the total-variation distance between two binomial distributions, which we evaluate exactly [Fig.~\ref{figS:washout}(a)]. Two simple bounds bracket it.
-
-\paragraph*{Lower bound.} The sum of the $Z$ outcomes has mean $\pm mq^L$ and variance at most $m$. By Chebyshev's inequality, deciding by majority errs with probability at most $1/(mq^{2L})$ under either initialization, so the trace distance is at least $1-2/(mq^{2L})$. It stays above $\varepsilon$ for $L<\ln[m(1-\varepsilon)/2]/(2|\ln q|)$: a washout that grows as $\log m$ is unavoidable.
-
-\paragraph*{Upper bound.} The two product states have fidelity $(1-q^{2L})^{m/2}$, so their trace distance is at most $\sqrt m\,q^L$. It falls below $\varepsilon$ after $\lceil\ln(\sqrt m/\varepsilon)/|\ln q|\rceil$ time steps: unrepaired copies become indistinguishable after $O_q(\log m)$ steps.
-
-By Corollary~\ref{cor:code}, every dynamics washes out its initial state within $O_q(\log n)$ steps plus a time that does not depend on $n$ but, as in Theorem~\ref{thm:main}, can be exponential in $k$. Size thus adds only logarithmically to the washout.
+\paragraph*{Results.} With $k=1$, the Ising reservoirs remember 16 to 18 steps on average for $n=3$ to 9, and the Haar reservoirs 9 to 4 [Fig.~\ref{fig:attain}(c)]. As the noise weakens, both approach a finite value, whereas the memory of an idle qubit grows as $1/(1-q)$ [Fig.~\ref{figS:sim}(a)]: even without noise, every reinitialization discards what the dynamics has moved into the input register. Evolution times from $J\Delta t=1$ to 30 give Ising means between 16 and 23; only the very short time 0.3, in which the input hardly leaves the input register, gives less [Fig.~\ref{figS:sim}(b)]. More input qubits shorten the memory, even if only one of them carries the input and the others are reset to $\ket0$ [Fig.~\ref{figS:sim}(c)]. A generic unitary moves stored information into the fresh qubits as readily as errors, and the next reinitialization erases both. Only dynamics that separates the two, as in Secs.~\ref{sm:rep} and~\ref{sm:collective}, benefits from fresh qubits.
 
 %======================================================================
 \section{Other noise and other ways of removing entropy}
 \label{sm:budget}
 %======================================================================
 
-Table~\ref{tabS:budget} summarizes how the upper bound of Theorem~\ref{thm:main} extends to other noise: if every qubit is depolarized at least as strongly as by $\cD_q$ at every time step, Theorem~\ref{thm:explicit}, Corollary~\ref{cor:code}, and Eq.~\eqref{eq:info} hold with $k$ replaced by the total entropy $b$, in bits, that all processes can remove per step.
+\paragraph*{General noise.} Suppose that every qubit is depolarized at least as strongly as by $\cD_q$ at every time step. Theorem~\ref{thm:main}(i), Theorem~\ref{thm:explicit}, Corollary~\ref{cor:code}, and the information limit~\eqref{eq:info} then hold with $k$ replaced by the total entropy $b$, in bits, that all processes can remove per step. To see this, let the noise at step $t$ be $\mathcal R_t\Nq\mathcal S_t$ with channels $\mathcal R_t$ and $\mathcal S_t$ that remove at most $b_R$ and $b_S$ bits; they may be correlated or drift, and $\mathcal S_t$, but not $\mathcal R_t$, may depend on the input. We count $\mathcal R_t$ as part of the next time step. The state directly after $\Nq$ then obeys Lemma~\ref{lem:caps}, Theorem~\ref{thm:explicit}, and Corollary~\ref{cor:code} with $b=k+b_R+b_S$, and $\mathcal R_t$ increases neither trace distances nor information.
 
-\begin{table}[t]
-\caption{Upper bounds $b$ on the entropy that common processes can remove per time step.}
-\label{tabS:budget}
-\begin{ruledtabular}
-\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}}
-Process & Entropy removed (at most) & Consequence for the memory \\ \hline
-\rule{0pt}{2.6ex}Reinitialization of $k$ qubits, or measurement followed by reset~\cite{Yasuda2023,Hu2024} & $k$ bits & longest memory $2^{[1+o(1)]\Lambda(q^2)k}$ (Theorem~\ref{thm:main}) \\
-Measurement-free error correction with $k$ fresh ancillas per round & $k$ bits & a logical bit survives at most $O_q(\log n)+2^{[1+o(1)]\Lambda(q^2)k}$ rounds \\
-Pauli errors, dephasing, coherent errors and crosstalk, input-dependent gates & 0 & do not raise the upper bound; if no other process removes entropy, the echo state is completely mixed \\
-Projective measurement whose outcomes enter only the readout of the same time step~\cite{Mujal2023} & 0 & does not raise the upper bound; indirect measurements count with their fresh meter qubits~\cite{MorguiSancho2026} \\
-Amplitude damping with probability $0<\gamma<1$ on all $n$ qubits & $n\log_2(1+\gamma)$ bits & memory can grow exponentially with $n$, even for $k=2$ (see below)~\cite{BenOr2013} \\
-Noiseless feedback, or outcomes kept for later readouts; non-Markovian noise~\cite{Sannia2026}; noise without a depolarizing component & outside the model & memory can be unbounded \\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
+Unital processes add nothing to $b$: Pauli and coherent errors, dephasing, and projective measurements whose outcomes are discarded or enter only the readout of the same time step; if such a measurement precedes the noise of its step, the bound on $W$ increases by one step and the information limit to $b/(1-q^2)$ bits. A further qubit that is reset, or a fresh meter qubit of an indirect measurement~\cite{MorguiSancho2026}, adds 1. Amplitude damping with probability $\gamma$ maps $I$ to $\mathrm{diag}(1+\gamma,1-\gamma)\le(1+\gamma)I$ on each qubit, so on all $n$ qubits it adds $n\log_2(1+\gamma)$ bits. Size thus changes the leading exponent only when $n$ is at least of order $k/\gamma$: 100 qubits with $\gamma=0.01$ count as at most 1.5 further fresh qubits.
 
-\paragraph*{General noise.} Let the noise at time step $t$ be $\mathcal R_t\Nq\mathcal S_t$ with channels $\mathcal R_t$ and $\mathcal S_t$ that remove at most $b_R$ and $b_S$ bits of entropy; they may be correlated, coherent, or drifting, and $\mathcal S_t$, but not $\mathcal R_t$, may depend on the input. Regroup the steps as $\rho_t=\mathcal R_t(\tilde\rho_t)$ with $\tilde\rho_t=\Nq\mathcal S_t\cE_t\mathcal R_{t-1}(\tilde\rho_{t-1})$. By positivity, $\mathcal S_t\cE_t\mathcal R_{t-1}(I)\le2^{k+b_R+b_S}I$, so Theorem~\ref{thm:explicit}, Corollary~\ref{cor:code}, and Eq.~\eqref{eq:S-caps} apply to $\tilde\rho_t$ with $b=k+b_R+b_S$. The channel $\mathcal R_t$ increases neither trace distances nor the information about the past, so the bounds on $W$ and on $I(h:\rho_t)$ hold for $\rho_t$ as well, although $\mathcal R_t$ may lower its entropy. Unital channels remove no entropy. Amplitude damping maps $I$ to $\mathrm{diag}(1+\gamma,1-\gamma)\le(1+\gamma)I$ on each qubit, which gives the entry in Table~\ref{tabS:budget}. The entropy that is actually removed is smaller: the von Neumann entropy of $n$ qubits falls by at most $n\max_a[h_2(a)-h_2((1-\gamma)a)]$, because the decrease is the conditional entropy of the environment given the output, which is subadditive over the qubits and, for one qubit, largest for a diagonal state. At $n=120$ and $\gamma=1\%$, this is 0.49 bits, compared with $b=1.7$.
+\paragraph*{Rare refreshing.} Let the $k$ input qubits be refreshed only every $P$ steps, with unitaries and layers of noise in between. Unitaries change neither $\nrm\cdot p$ nor $\tau$, and $\tau[M\,\Nq(G)]=\tau[\Nq(M)\,G]$. Applying Eqs.~\eqref{eq:S-king}--\eqref{eq:S-rhc2} layer by layer, and Eq.~\eqref{eq:S-rhc} to $M$ as well as to $G$, thus shows that the $P$ layers of a period obey the same inequalities with $x^P$ in place of $x$. Lemma~\ref{lem:caps}, Proposition~\ref{prop:block}, and Theorem~\ref{thm:explicit} then hold with $q^P$ in place of $q$ and time counted in periods. At most $P-1$ common steps at either end lie in incomplete periods, so $W(\varepsilon)\le P(W'+2)$, where $W'$ is the bound~\eqref{eq:S-explicit} for $q^P$. If the algorithmic-cooling reservoir idles between compressions, each bit passes $P$ layers of $\cD_q$, which act as $\cD_{q^P}$, so it attains the same rate: at large $k$, the largest memory depth is $2^{[1+o(1)]k\Lambda(q^{2P})}$. For $q=0.99$, $P=100$, and $\varepsilon=0.01$, the bound is below $10^6$ steps for $k\le23$.
 
-\paragraph*{Reset schedules.} Let the supply vary periodically: at most $b_t$ bits at time step $t$, with period $\ell$ and average $\bar b\ge1$. For a block of $m$ steps that ends at step $t$, Proposition~\ref{prop:block} gives the exponent $C_t=\sum_{j=1}^mb_{t+1-j}\,x^j/(1-\eta-x^j)$. Averaged over a period, this is $\bar b\Lambda_{m,\eta}$, so $C_t\le\bar b\Lambda_{m,\eta}$ for at least one step $t$ of the period. Let all blocks end at this step, with $m$ a multiple of $\ell$; this leaves at most $\ell-1$ common steps outside the blocks. The proof of Theorem~\ref{thm:explicit} then holds with $\bar b$ in the exponent and $\max_tb_t\le\ell\bar b$ in $P$, so $\log_2W(\varepsilon)\le\bar b\,\Lambda(q^2)+O_{q,\varepsilon,\ell}(\sqrt{\bar b}\,)$. To leading order, this bound depends only on the average supply, and a steady supply attains it. Bursts do not. If $\ell k$ qubits are refreshed together every $\ell$ steps, blocks that end just before a refresh have $b_j=\ell k$ for $j=\ell,2\ell,\dots$ and $b_j=0$ otherwise in Proposition~\ref{prop:block}, so $\log_2W(\varepsilon)\le\ell k\,\Lambda(q^{2\ell})+O_{q,\varepsilon,\ell}(\sqrt k)$. An algorithmic-cooling reservoir that rests between its compressions attains this, because $\ell$ layers of $\cD_q$ act as one layer of $\cD_{q^\ell}$. At the same average supply, bursts thus lower the rate from $\Lambda(q^2)$ to $\ell\Lambda(q^{2\ell})$, by 29\% for $\ell=2$ at $q=0.9$.
+\paragraph*{Unital noise.} Let $\mathcal M\ne\cD_0$ be a unital qubit channel whose Choi matrix $\Omega=\sum_{ij}\mathcal M(\ketbra ij)\otimes\ketbra ij$ is positive definite, as it is for generic unital noise. With $q=1-2\lambda_{\min}(\Omega)\in(0,1)$, the map $\mathcal T=[\mathcal M-(1-q)\cD_0]/q$ is a unital channel and $\mathcal M=\mathcal T\cD_q$, so the upper bounds hold with this $q$. For Pauli errors with probabilities $p_I$, $p_X$, $p_Y$, and $p_Z$, $q=1-4\min\{p_I,p_X,p_Y,p_Z\}$. In the computational basis, $Z$ errors do nothing, and a bit flips with probability $p_X+p_Y$. If $0<p_X=p_Y\le p_I,p_Z$, not all four equal, this is $(1-q)/2$, exactly as under $\cD_q$. In this case, the algorithmic-cooling reservoir performs the same Markov chain as before, and all of Theorem~\ref{thm:main} holds with this $q$, however strong the dephasing is. For general Pauli errors, the lower bound of Theorem~\ref{thm:main}(ii) holds with $1-2(p_X+p_Y)$ in place of $q$ if this is positive.
 
-\paragraph*{Measurements.} A measurement whose outcomes are discarded or enter only the readout of the same time step is unital if it is projective, and in general counts with the entropy that its averaged channel can remove. Made before the noise of that step, it can reveal up to $k/(1-q^2)$ bits and reach one step further back. If the record of an outcome is as noisy as a qubit, even feedback is covered: the record is one more qubit, reset once per step, and adds 1 to $b$.
-
-\paragraph*{Which noise contains depolarizing noise.} Let $\mathcal M$ be a unital qubit channel with a positive definite Choi matrix $\Omega=\sum_{ij}\mathcal M(\ketbra ij)\otimes\ketbra ij$, and $\mathcal M\ne\cD_0$. Then $q_{\mathcal M}=1-2\lambda_{\min}(\Omega)\in(0,1)$, and $\mathcal T=[\mathcal M-(1-q_{\mathcal M})\cD_0]/q_{\mathcal M}$ is a unital channel with $\mathcal M=\mathcal T\cD_{q_{\mathcal M}}$. The upper bounds thus hold with $q=q_{\mathcal M}$. For Pauli noise, $1-q_{\mathcal M}=4\min\{p_I,p_X,p_Y,p_Z\}$.
-
-\paragraph*{Noise biased toward dephasing.} Let every qubit suffer Pauli errors with $0<p_X=p_Y\le p_I,p_Z$, not all four equal. The upper bounds hold with $q=q_{\mathcal M}=1-4p_X$. In the computational basis, $Z$ errors do nothing, and a bit flips with probability $p_X+p_Y=(1-q)/2$, exactly as under $\cD_q$. The algorithmic-cooling reservoir therefore performs the same Markov chain as before, and all of Theorem~\ref{thm:main} holds with this $q$, however strong the dephasing is. For any unital noise $\mathcal M$ of the previous paragraph, the reservoirs of Secs.~\ref{sm:rep} and~\ref{sm:collective} can store their bits along the Bloch axis that $\mathcal M$ preserves best: with suitable single-qubit rotations before and after the permutation, every stored bit flips independently with probability $(1-s_{\mathcal M})/2$, where $s_{\mathcal M}\le q_{\mathcal M}$ is the largest singular value of the action of $\mathcal M$ on Bloch vectors. Theorem~\ref{thm:main}(ii) then holds with $s_{\mathcal M}$ in place of $q$.
-
-\begin{figure}[t]
-\centering
-\includegraphics{figS4.pdf}
-\caption{\textbf{Where the memory limit does not apply}, at $q=0.9$.
-(a)~Lower bound $\lfloor1/(4p_{\mathrm f})\rfloor$ on the memory depth of a reservoir with $k=2$ versus its size $n$ for amplitude damping with probability $\gamma$ ($\varepsilon<\frac12$): because every qubit then removes entropy, memory grows with size.
-(b)~Readout $\langle Z\rangle_t$ of a bit held in a single memory qubit under three kinds of noise. Pure dephasing never erases it; a Pauli error drawn once and then repeated (non-Markovian noise) returns it every second step.}
-\label{figS:budget}
-\end{figure}
-
-\paragraph*{Amplitude damping: memory exponential in $n$.} Under amplitude damping, idle qubits act as a refrigerator~\cite{BenOr2013}. The size limit~\eqref{eq:size} still holds, because damping acts on each qubit separately and leaves erased qubits independent of the past. Let every step end with $\cD_q$ after amplitude damping with probability $0<\gamma<1$ on every qubit. A qubit that is 1 with probability $a$ becomes 1 with probability $p+q_\gamma a$, where $p=(1-q)/2$ and $q_\gamma=q(1-\gamma)$, so an idle qubit cools toward the probability $p_\infty=p/(1-q_\gamma)<\frac12$ of being 1. After $t_{\mathrm c}$ steps, it is 1 with probability at most $\mu=p_\infty+q_\gamma^{t_{\mathrm c}}(1-p_\infty)$, and we choose $t_{\mathrm c}$ such that $\mu<\frac12$. The reservoir has the input qubits $c$ and $b$ of Sec.~\ref{sm:rep} and $t_{\mathrm c}+1$ blocks of $r=\lfloor(n-2)/(t_{\mathrm c}+1)\rfloor$ qubits. The first block holds the stored bit, and the others form a queue in which qubits cool:
+\paragraph*{Amplitude damping: memory exponential in $n$.} Under amplitude damping, idle qubits act as a refrigerator~\cite{BenOr2013}. Let every step end with $\cD_q$ after damping with probability $0<\gamma<1$ on every qubit. A qubit that is 1 with probability $a$ becomes 1 with probability $p+q_\gamma a$, where $p=(1-q)/2$ and $q_\gamma=q(1-\gamma)$, so an idle qubit cools toward the probability $p_\infty=p/(1-q_\gamma)<\frac12$ of being 1. After $t_{\mathrm c}$ steps, it is 1 with probability at most $\mu=p_\infty+q_\gamma^{t_{\mathrm c}}(1-p_\infty)$, and we choose $t_{\mathrm c}$ such that $\mu<\frac12$. The reservoir has the $k=2$ input qubits $c$ and $b$ of Sec.~\ref{sm:rep} and $t_{\mathrm c}+1$ blocks of $r=\lfloor(n-2)/(t_{\mathrm c}+1)\rfloor$ qubits. The first block holds the stored bit, and the others form a queue in which qubits cool:
 \begin{equation}
 U\ket{c,b}\ket{v_0,v_1,\dots,v_{t_{\mathrm c}}}=\ket{c,b}\ket{v_{t_{\mathrm c}}\oplus F_{c,b}(v_0)(1,\dots,1),\,v_0,\dots,v_{t_{\mathrm c}-1}},
 \end{equation}
-with $F_{1,b}(v)=b$, and $F_{0,b}(v)=1$ if the fraction of ones in $v$ is at least $\vartheta=p+q_\gamma/2$ and 0 otherwise. That is, $U$ decodes the bit by a threshold vote and writes it into the coolest block. Given the past, each qubit of this block differs from the written bit with probability at most $\mu$, independently of the others. After the noise, it is therefore 1 with probability at least $p+q_\gamma(1-\mu)$ or at most $p+q_\gamma\mu$, depending on the bit, and by Hoeffding's inequality~\cite{Hoeffding1963} the next vote errs with probability
-\begin{equation}
-p_{\mathrm f}\le e^{-\varsigma r},\qquad\varsigma=2q_\gamma^2\bigl(\tfrac12-\mu\bigr)^2 .
-\end{equation}
-A stored bit survives $L+1$ votes with probability at least $1-(L+1)p_{\mathrm f}$, so two histories that differ in it have a trace distance of at least $\frac12$ for $(L+1)p_{\mathrm f}\le\frac14$, and $W(\varepsilon)\ge\lfloor1/(4p_{\mathrm f})\rfloor$ for all $\varepsilon<\frac12$. At fixed $k=2$, the memory depth is thus exponential in $n$ [Fig.~\ref{figS:budget}(a)]. This route is expensive: at $q=0.9$ and $\gamma=0.3$, reaching $p_{\mathrm f}<10^{-6}$ takes at least $n=1010$ qubits (exact binomial tails), and at $\gamma=1\%$, it takes about 18\,000 qubits even at $q=0.99$, whereas the error-correcting reservoir without damping reaches $p_r=1.8\times10^{-7}$ with 32 qubits, 17 of them input qubits. Relaxation can also improve the memory of small reservoirs~\cite{Monzani2024,Freiheit2026}.
+with $F_{1,b}(v)=b$, and $F_{0,b}(v)=1$ if the fraction of ones in $v$ is at least $p+q_\gamma/2$ and 0 otherwise. That is, $U$ reads the bit by a threshold vote and writes it into the coolest block. Whatever this block contained $t_{\mathrm c}$ steps earlier and whatever the other blocks contain, each of its qubits is 1 with probability at most $\mu$, independently of the others, and only then differs from the written bit. After the noise, it is therefore 1 with probability at least $p+q_\gamma(1-\mu)$ or at most $p+q_\gamma\mu$, depending on the bit, and by Hoeffding's inequality~\cite{Hoeffding1963} the next vote errs with probability $p_{\mathrm f}\le\exp[-2q_\gamma^2(\frac12-\mu)^2r]$. A stored bit survives $L+1$ votes with probability at least $1-(L+1)p_{\mathrm f}$, so two histories that differ in it have a trace distance of at least $\frac12$ for $(L+1)p_{\mathrm f}\le\frac14$, and $W(\varepsilon)\ge\lfloor1/(4p_{\mathrm f})\rfloor$ for all $\varepsilon<\frac12$. At $k=2$, the memory depth is thus exponential in $n$. This is consistent with the size limit~\eqref{eq:size}, which is itself exponential in $n$. That limit still holds, because damping acts on each qubit separately and leaves erased qubits independent of the past. The construction needs many qubits: at $q=0.9$ and $\gamma=0.3$, $p_{\mathrm f}<10^{-6}$ takes $n\ge1010$ (exact binomial tails).
 
-\paragraph*{Measurement-free error correction.} Let every round reinitialize $k$ ancillas, apply any unitary, and depolarize every qubit at least as strongly as $\cD_q$. By Corollary~\ref{cor:code}, the two states of a logical bit are within trace distance $\varepsilon$ after at most $O_q(\log n)+2^{k\Lambda(q^2)+O_{q,\varepsilon}(\sqrt k)}$ rounds. Under such noise, error correction can exceed this limit only if entropy is removed in another way, such as feedback from a noiseless classical memory or a recovery that removes more entropy at larger $n$~\cite{SinghDatta2026}. A logical qubit is more fragile: for $q\le\frac23$, it cannot be recovered with average fidelity above $\frac56$ after a single round. Either output of the optimal symmetric quantum cloner is described by $\cD_{2/3}$, so the environment would allow an equally good recovery, but no cloner exceeds $\frac56$ for both copies.
-
-\paragraph*{Two counterexamples.} Neither the depolarizing component nor the Markov property can be dropped. Let a single memory qubit take up $b$ by a swap when $c=1$ and rest when $c=0$. Under pure dephasing, a stored bit stays perfectly readable forever. Now let each qubit carry a Pauli operator that is drawn once, with probability $(1+3q)/4$ for $I$ and $(1-q)/4$ for each of $X$, $Y$, $Z$, and then acts at every step. Averaged over the draw, every single step is exactly $\cD_q$, but after an even number of steps the errors cancel and the bit is back [Fig.~\ref{figS:budget}(b)]. In both cases, the reservoir has no unique echo state and no finite memory depth.
-
-%======================================================================
-\section{Numerical simulations of standard reservoirs}
-\label{sm:numerics}
-%======================================================================
-
-\subsection{Reservoirs and memory depth}
-
-We simulate the density matrix of Eq.~\eqref{eq:model} exactly for $n\le9$ qubits. The first $k$ qubits form the input register. Each input qubit is reinitialized in $\sqrt{1-u_t}\,\ket0+\sqrt{u_t}\,\ket1$~\cite{Fujii2017}, with independent inputs $u_t$ drawn uniformly from $[0,1]$. We consider two reservoir unitaries. The \emph{Ising reservoir} evolves for a time $\Delta t$ under the transverse-field Ising Hamiltonian
-\begin{equation}
-H=\sum_{i<j}J_{ij}X_iX_j+g\sum_iZ_i,
-\end{equation}
-with couplings $J_{ij}$ drawn uniformly from $[-J/2,J/2]$, transverse field $g=J$, and $J\Delta t=10$, as in the standard model of QRC~\cite{Fujii2017,Nakajima2019,MartinezPena2021}. The \emph{Haar reservoir} uses a unitary drawn from the Haar measure on $U(2^n)$, the extreme of scrambling. After every time step, each qubit undergoes depolarizing noise $\cD_q$. Unless stated otherwise, $q=0.9$ and $\varepsilon=0.01$. The main runs cover $n=3$--9 for $k=1$, $n=4$--9 for $k=2$, and $n=8$ for $k=3$ and 4. For each $n$ and $k$, we draw six reservoirs of either kind and use the same ones for all noise strengths, evolution times, and encodings.
-
-The memory depth $W(\varepsilon)$ is a supremum over all pairs of input histories that agree on their last $L$ inputs. Because each time step is linear, the difference of the two reservoir states evolves under the same map as the states themselves, and we follow it directly. We evaluate two kinds of history pairs for every reservoir. In the first, the histories differ in a single input: we prepare the echo state of a random input history and inject the two most different inputs, $u=0$ and $u=1$, into two copies of it. In the second, the histories differ in all earlier inputs: we prepare the echo states of the constant histories $u=0$ and $u=1$. Each pair is followed by five common continuations, two random input sequences and the constant inputs $u=0$, $1/2$, and $1$, and we record the trace distance $D(L)$ after $L$ common time steps until $D(L)<3\times10^{-3}$, well below $\varepsilon$. The memory depth of a reservoir is $1+\max\{L:D(L)>\varepsilon\}$, maximized over both pairs and all continuations; as a maximum over a subset of all pairs, it can only underestimate the supremum. In the main runs, the second kind gives the larger value in 94 of 180 cases, the same in 81, and the smaller in 5. The idle qubit, a single qubit that holds the input without repair, has the memory depth $1+\max\{L:q^{L+1}>\varepsilon\}=43$.
-
-\paragraph*{Validation.} (i)~The evolution of differences agrees with the difference of evolved states to machine precision. (ii)~For the error-correcting reservoir, the simulated single-qubit readout reproduces Eq.~\eqref{eq:S-response} to machine precision for $r=1$ and $r=3$. (iii)~Every echo state is prepared by a washout that continues until runs from the completely mixed state and from $\ket{0\cdots0}$ and $\ket{1\cdots1}$, driven by the same inputs, agree within a trace distance of $10^{-6}$. This takes at most 130 time steps at $q=0.9$ and up to 2360 as $q\to1$. (iv)~A much larger set of history pairs changes the memory depth by at most one time step: for 24 reservoirs (Ising and Haar, $n=6$ and $8$, $k=1$ and $2$), we compared the estimator with blocks of 2 to 30 differing inputs, all sign patterns of six differing inputs, constant histories with three other input pairs, three pairs of independent random histories, and continuations that greedily maximize the trace distance.
-
-\begin{figure}[t]
-\centering
-\includegraphics{figS5.pdf}
-\caption{\textbf{Simulations of standard reservoirs.}
-(a)~Trace distance $D(L)$ between the echo states of two input histories that agree on their last $L$ inputs, at $n=8$: Haar and Ising reservoirs with $k=1$ for histories that differ in all earlier inputs (median and range over six reservoirs, first random continuation), an idle qubit (dashed), and the error-correcting reservoir with $k=5$ for histories that differ in the stored bit (blue). The memory depth is where $D(L)$ falls below $\varepsilon$ (dotted).
-(b)~Memory depth of the six Ising and six Haar reservoirs with $n=6$ and $k=1$ versus the noise per time step (mean and standard deviation), compared with an idle qubit; dotted lines mark the noiseless limit.
-(c)~Memory depth of the six Ising reservoirs with $n=6$ versus the evolution time per time step, with fixed couplings.}
-\label{figS:sim}
-\end{figure}
-
-\subsection{Results and robustness}
-
-The forgetting curves of Fig.~\ref{figS:sim}(a) show the hierarchy of the main text directly: the Haar reservoir forgets within a few time steps, the Ising reservoir within about 18, the idle qubit within 43, and the error-correcting reservoir with the same $n=8$ only after 316. As the noise weakens, the memory depth of the same reservoirs grows far more slowly than that of an idle qubit, which grows as $1/(1-q)$, and it saturates in the noiseless limit [Fig.~\ref{figS:sim}(b)]. Even without noise, these reservoirs forget, because every reinitialization discards the stored information that the dynamics has moved into the input register: within 75 to 118 time steps for five of our six Ising reservoirs and 539 for the sixth, and within 13 time steps for the Haar-random ones at $n=6$. For the Ising reservoirs, the mean memory depth lies between 16 and 23 time steps for all evolution times from $J\Delta t=1$ to 30 [Fig.~\ref{figS:sim}(c)]. For very short evolution times, the input hardly leaves the input register, so the reservoir forgets it at the next injection.
-
-\begin{figure}[t]
-\centering
-\includegraphics{figS6.pdf}
-\caption{\textbf{More input qubits do not help standard reservoirs.} Memory depth of the six Ising and the six Haar reservoirs with $n=8$ versus the number of input qubits, when all input qubits carry the input (filled) and when only the first one does and the others are reinitialized in $\ket0$ (open; mean and standard deviation). Both protocols use the same unitaries.}
-\label{figS:cold}
-\end{figure}
-
-\paragraph*{Input qubits reset to $\ket0$.} In the runs above, a larger $k$ also overwrites more of the reservoir with new input. We therefore repeated the runs at $n=8$ with only the first input qubit carrying the input and the other $k-1$ reinitialized in $\ket0$. The mean memory depth still falls as $k$ grows [Fig.~\ref{figS:cold}], from 18 time steps for $k=1$ to 11, 8, and 6 for $k=2$, 3, and 4 (Ising), and from 4 to 4, 3, and 3 (Haar), compared with 13, 10, and 8 (Ising) when all input qubits carry the input. A qubit in $\ket0$ removes entropy, but a generic unitary moves stored information into it as readily as errors, and the next reinitialization erases both. Only dynamics that separates the two (Secs.~\ref{sm:rep} and~\ref{sm:collective}) benefits from fresh qubits.
+\paragraph*{Where the limit does not apply.} (i)~\emph{Classical memory:} a measured bit that is kept in a noiseless classical memory and fed back is never lost. If the memory is as noisy as a qubit, the bound covers feedback: every bit recorded per step then counts as one more fresh qubit. (ii)~\emph{No depolarizing component:} with $c$ and $b$ of Sec.~\ref{sm:rep}, let a memory qubit take up $b$ by a swap when $c=1$ and rest when $c=0$; under pure dephasing, the stored bit stays perfectly readable forever. (iii)~\emph{Non-Markovian noise:} let each qubit carry a Pauli operator that is drawn once, with probability $(1+3q)/4$ for $I$ and $(1-q)/4$ for each of $X$, $Y$, and $Z$, and then acts at every step. Averaged over the draw, every single step is exactly $\cD_q$, but after every second step the errors cancel and the bit is back.
 
 %======================================================================
 \section{Relation to earlier work}
 \label{sm:prior}
 %======================================================================
 
-\paragraph*{Fading memory under local noise.} Xiong \emph{et al.}~\cite{Xiong2025scrambling} study the model of Eq.~\eqref{eq:model} with local Pauli noise. Their Theorem~3 (in arXiv version~3) bounds the influence of old inputs by a quantity that decays exponentially in time at a rate set by the noise alone, for every number of input qubits and without an assumption on the reservoir unitary. Every fixed system does forget exponentially fast~\cite{Sannia2026}, but by Theorem~\ref{thm:main} not at a rate independent of $k$. The step from Eq.~(C23) to Eq.~(C24) of their proof assumes that a layer of noise contracts the sandwiched R\'enyi divergence $S_2(\rho\Vert\sigma)$ of two arbitrary states by a constant factor. Relative to the completely mixed state, $\sigma=I/2^n$, this is true, with the factor $\theta=2q^2/(1+q^2)$ of Lemma~\ref{lem:caps}, but it fails in general. The error-correcting reservoir with $k=5$ ($r=3$, $n=8$) at $q=0.9$ and blank inputs gives an explicit counterexample: start the three copies in the product states with $\langle Z\rangle=0.9$ and with $\langle Z\rangle=-0.9$. From step 15 on, the two values of $\langle Z\rangle$ on a copy differ by more than the bound allows; after 100 steps, they differ by 0.42, while the bound is 0.002. Their other theorems do not use this step.
+\paragraph*{Fading memory under local noise.} Xiong \emph{et al.}~\cite{Xiong2025scrambling} study the model of Eq.~\eqref{eq:model} with local Pauli noise. Their Theorem~3 (in arXiv version~3) bounds the influence of old inputs by a quantity that decays exponentially in time at a rate set by the noise alone, for every number of input qubits and without an assumption on the reservoir unitary. Every fixed system does forget exponentially fast~\cite{Sannia2026}, but by Theorem~\ref{thm:main} not at a rate independent of $k$. Their proof assumes [Eqs.~(C23) and~(C24)] that a layer of noise contracts the sandwiched R\'enyi divergence $D_2(\rho\Vert\sigma)$ of order~2 of two arbitrary states by a constant factor. This is true for $\sigma=I/2^n$, with the factor $\theta=2q^2/(1+q^2)$ of Lemma~\ref{lem:caps}, but it fails in general. The error-correcting reservoir with $k=5$ ($r=3$, $n=8$) at $q=0.9$ and blank inputs gives an explicit counterexample: start the three copies in the product states with $\langle Z\rangle=0.9$ and with $\langle Z\rangle=-0.9$. From step 15 on, the two values of $\langle Z\rangle$ on a copy differ by more than their Theorem~3 allows; after 100 steps, they differ by 0.42, while its bound is 0.002.
 
-\paragraph*{Without fresh qubits.} Noisy circuits that receive all fresh qubits at the start compute reliably only to a depth logarithmic in their size~\cite{Aharonov1996}, which still suffices for factoring~\cite{Anshu2026}, and a Hamiltonian, even a time-dependent one, protects a quantum memory against depolarizing noise for at most a logarithmic time~\cite{Pastawski2009}. Equation~\eqref{eq:S-washout} with $b=0$ gives the same scaling. Ben-Or, Gottesman, and Hassidim~\cite{BenOr2013} classified noise channels in this setting: logarithmic time for depolarizing-type noise, polynomial for dephasing, and exponential in $n$ for amplitude damping.
+\paragraph*{Quantum memories.} Without fresh qubits, noisy circuits compute reliably only to a depth logarithmic in their size~\cite{Aharonov1996}, and a Hamiltonian protects a quantum memory against depolarizing noise for at most a logarithmic time~\cite{Pastawski2009}. Ben-Or, Gottesman, and Hassidim~\cite{BenOr2013} classified noise in this setting: the memory time is logarithmic in $n$ for depolarizing-type noise, polynomial for dephasing, and exponential for amplitude damping. With fresh qubits, the repetition code with majority vote~\cite{vonNeumann1956} shows that $O(\log T)$ of them per round suffice to keep a bit for $T$ rounds. Fawzi \emph{et al.}~\cite{Fawzi2022} and Bharti \emph{et al.}~\cite{Bharti2026} show that a memory that lasts $T$ steps needs at least of order $\log T$ physical qubits, also with classical control; the latter use the event that all qubits are erased at once, the argument behind Eq.~\eqref{eq:size}. Theorem~\ref{thm:main} instead limits the fresh qubits per step, without feedback. Under generic unital noise, $k$ and not $n$ thus limits the memory of large systems; under noise that also cools, it can grow with $n$. Nelson \emph{et al.}~\cite{Nelson2026} show that Clifford circuits with resets forget within $O_q(\log^2n)$ layers, however many fresh qubits they receive; our memories use non-Clifford gates. Nayak, Chitambar, and Varshney~\cite{Nayak2024} bound how many logical qubits per physical qubit a memory built from noisy components can hold, with an entropy-dissipation argument that is the closest in method to ours. Singh and Datta~\cite{SinghDatta2026} show that a memory with a fixed global error-correction mechanism becomes useless after a time exponential in the number of qubits. Our bound permits this if $b$ grows with $n$.
 
-\paragraph*{With fresh qubits.} That $O(\log T)$ fresh qubits per round suffice to keep a bit for $T$ rounds follows from the repetition code with majority vote~\cite{vonNeumann1956}. Fawzi \emph{et al.}~\cite{Fawzi2022} and Bharti \emph{et al.}~\cite{Bharti2026} show that a fault-tolerant memory that lasts $T$ steps needs at least of order $\log T$ physical qubits; the latter obtain the bound for erasure noise from the event that all qubits are erased at once, the argument behind Eq.~\eqref{eq:size}. These bounds limit the total number of qubits, also with classical control; Theorem~\ref{thm:main} limits the fresh ones per step, without feedback. Nelson \emph{et al.}~\cite{Nelson2026} show that Clifford circuits with resets forget within $O_q(\log^2n)$ layers, however many fresh qubits they receive. Our memories use non-Clifford gates, and Theorem~\ref{thm:main} holds for all gates. Narayanan \emph{et al.}~\cite{Narayanan2024} show that parallel gates must scale with the number of physical qubits.
+\paragraph*{Classical memories.} Memories built from unreliable parts have been studied since Refs.~\cite{vonNeumann1956,Taylor1968,Kuznetsov1973}. If $U$ permutes basis states, our model is a reversible classical memory with $k$ fresh bits per step and independent flips of probability $(1-q)/2$, so the rate is exact here too. Makur, Mossel, and Polyanskiy~\cite{Makur2020} show that randomly wired majority votes with perfect gates and noisy wires preserve a bit in layers whose size grows logarithmically with the depth; Theorem~\ref{thm:gates} uses this wiring with noisy gates and few fresh qubits. Senge~\cite{Senge2026}, addressing an open problem of the first version of this work, proved the rate $q^2/(1-q^2)$, the first term of $\Lambda(q^2)$, for a reservoir that compresses the errors of many copies; exact calculations for $k\le30$ at $q=0.9$ gave slopes of 7.9 to 10.0 bits per fresh qubit. Theorem~\ref{thm:main} adds the other terms and the matching upper bound. Tanabe~\cite{Tanabe2026} relates the density of classical memories with a bounded speed of repair to a channel capacity. Noise limits linear networks of $N$ neurons to a memory of order $N$ inputs~\cite{Ganguli2008}, and nonlinear ones that correct errors reach order $N/\log N$~\cite{Toyoizumi2012}; Eq.~\eqref{eq:info} is analogous.
 
-Nayak, Chitambar, and Varshney~\cite{Nayak2024} bound how many logical qubits per physical qubit a quantum memory built from noisy components can hold; for noise that satisfies hypercontractivity conditions, they tighten the bound with an entropy-dissipation argument, the closest in method to ours. Theorem~\ref{thm:main} instead bounds how long a system of any size can hold a single classical bit. Singh and Datta~\cite{SinghDatta2026} show that a memory with independent Markovian noise on all qubits and a fixed global error-correction mechanism becomes useless after a time exponential in the number of qubits, and after a time logarithmic in it if the correction is local. Our bound permits this if $b$ grows with $n$.
+Our results do not address nonlinear processing~\cite{Cao2026}, the measurements needed for readout, or quantum advantage.
 
-\paragraph*{Classical memories.} The storage time and density of memories built from unreliable parts have been studied since Refs.~\cite{vonNeumann1956,Taylor1968,Kuznetsov1973}. If $U$ permutes basis states, our model is a reversible classical memory with $k$ fresh bits per step and independent flips of probability $(1-q)/2$. The reservoir of Sec.~\ref{sm:collective} is of this type, so the rate is exact here too. Makur, Mossel, and Polyanskiy~\cite{Makur2020} broadcast a bit through layered random graphs with noisy wires and perfect gates: with majority votes of three or more inputs and weak enough noise, layers whose size grows logarithmically with the depth preserve the bit, and for a bounded number of inputs per gate, this growth is necessary. Theorem~\ref{thm:gates} uses this wiring with noisy gates and fresh qubits. Tanabe~\cite{Tanabe2026} relates the density of classical memories with a bounded speed of repair to a channel capacity and derives the dissipation that maintains it. Noise limits linear networks of $N$ neurons to a memory of order $N$ inputs~\cite{Ganguli2008}, and nonlinear ones that correct errors reach order $N/\log N$~\cite{Toyoizumi2012}; Eq.~\eqref{eq:info} is analogous.
+%======================================================================
+\section{Open problems}
+\label{sm:open}
+%======================================================================
 
-\paragraph*{What the results do not say.} They do not address nonlinear processing, sampling costs, such as those due to exponential concentration~\cite{Xiong2025,Dao2026}, task performance, or quantum advantage. The algorithmic-cooling reservoir needs large, perfect reversible circuits. Long memory is not computational power: our reservoirs only delay their input.
-
-\paragraph*{Code and data.} The archive of this Supplemental Material and Ref.~\cite{CodeRepository} contain all code, data, and tests. Claude Opus 5.5 and 5.6 assisted with the code.
+Rates are $\log_2W/k$ at large $k$; the bounds follow from Secs.~\ref{sm:upper}--\ref{sm:info} and~\ref{sm:budget}.
+\begin{enumerate}\setlength\itemsep{0pt}\setlength\parsep{0pt}\setlength\parskip{0pt}
+\item \emph{Noisy two-qubit gates.} For $\nu=1-q\to0$, the rate lies between $3.6\times10^{-5}/\nu$ and $[\ln\log_2(1/\nu)+O_\varepsilon(1)]/\nu$. Is it of order $1/\nu$?
+\item \emph{A logical qubit.} Since it contains a classical bit, its rate is at most $\Lambda(q^2)$. How close can a quantum code come?
+\item \emph{Many bits.} One bit can last $2^{[1+o(1)]\Lambda(q^2)k}$ steps; no state holds more than $kq^2/(1-q^2)$ bits. What lies between?
+\item \emph{Unequal Pauli errors.} What is the rate for $p_X<p_Y\le p_Z\le p_I$, between $\Lambda([1-2(p_X+p_Y)]^2)$ and $\Lambda([1-4p_X]^2)$?
+\item \emph{Energy relaxation.} With damping $\gamma$, $\log_2W\le\Lambda(q^2)[k+n\log_2(1+\gamma)]$ to leading order. What is attainable?
+\end{enumerate}
 
 \end{document}

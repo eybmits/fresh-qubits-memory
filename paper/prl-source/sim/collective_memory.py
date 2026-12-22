@@ -2,7 +2,7 @@
 """The algorithmic-cooling reservoir of Theorems S7 and S10 (called "collective memory" in earlier versions): rates,
 exact finite-register bounds, and their validation.
 
-Writes collective_memory.json (read by figures/fig3.py, fig4bc.py and figS.py) and prints every number that the Letter
+Writes collective_memory.json (read by figures/fig3a.py, fig4bc.py, figS.py and figS3.py) and prints every number that the Letter
 and the Supplemental Material quote about this reservoir.
 
     python3 collective_memory.py            full computation (one to two minutes on 8 cores), writes collective_memory.json
@@ -238,23 +238,23 @@ def depth_from_error(pN, eps=EPS):
 
 # ============================================================================== Theorem S10: how large the register must be
 def register_constants(N, k, q):
-    """Quantities of the proof of Theorem S10: the number a_Z of wrong bits at the largest polarization Z, the number t of
-    terms kept in R(a), the gain 2 kappa of a compression, and the relative error epsilon_N of the Gaussian tails."""
+    """Quantities of the proof of Theorem S10: the number a_max of wrong bits at the largest polarization z_max, the gain
+    2 kappa of a compression, and the relative correction zeta of the Gaussian exponents."""
     s2, root = 1 - q * q, math.sqrt(N)
     a = math.floor((N - math.sqrt(2 * k * math.log(2) / s2 * N)) / 2)
-    Z = (N - 2 * a) / root
-    gain = (2 * k * math.log(2) - 2 * math.log(4 * Z) - 8 - 16 / Z ** 2
-            - (2 * math.log(2) - 1) * (Z + 4 / Z) ** 4 / N)
-    return a, Z, math.ceil(root / Z), gain, Z * Z / N * (2 * q * q / (3 * s2) + q * q / (18 * s2 ** 3))
+    z = (N - 2 * a) / root
+    # 2^N e^(-N D)/(N+1) <= R(a) <= 2^(N-k) e^(-y_+^2/2) with 2 N D <= u^2 + 2 u^4/N, u = z + 2/sqrt(N)
+    gain = 2 * k * math.log(2) - 2 * math.log(N + 1) - 4 * z / root - 4 / N - 2 * (z + 2 / root) ** 4 / N
+    return a, z, gain, q * q * z * z / N * (2 / (3 * s2) + 1 / (18 * s2 ** 3))
 
 
 def register_bounds(N, k, q, steps):
-    """log2 of the explicit bound on p_{N,M} for M = 1..steps, valid for odd N >= 16 k/(1-q^2) and k >= 4."""
-    if N % 2 == 0 or N < 16 * k / (1 - q * q) or k < 4:
-        raise ValueError("the proof of Theorem S10 needs k >= 4 and an odd N >= 16 k/(1-q^2)")
-    gain, eps_N = register_constants(N, k, q)[3:]
+    """log2 of the bound (S13) on p_{N,M} for M = 1..steps with explicit constants, for odd N >= 16 k/(1-q^2) and k >= 2."""
+    if N % 2 == 0 or N < 16 * k / (1 - q * q) or k < 2:
+        raise ValueError("the proof of Theorem S10 needs k >= 2 and an odd N >= 16 k/(1-q^2)")
+    gain, zeta = register_constants(N, k, q)[2:]
     x = (q * q) ** np.arange(1, steps + 1)
-    return np.arange(steps) - gain / (2 * math.log(2) * (1 + eps_N)) * np.cumsum(x / (1 - x))
+    return np.arange(steps) - gain / (2 * math.log(2) * (1 + zeta)) * np.cumsum(x / (1 - x))
 
 
 def error_probabilities(N, k, q, steps):

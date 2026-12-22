@@ -1,4 +1,4 @@
-"""Validation of the memory-depth estimator of qrc_sim.memory_depth (Supplemental Material, Sec. X A).
+"""Validation of the memory-depth estimator of qrc_sim.memory_depth (Supplemental Material, Sec. VIII).
 For reservoirs of the campaign (same seeds, hence the same unitaries), compare the memory depth W of the
 estimator, which uses the history pairs 'single' and 'history' with five continuations, with the largest
 memory depth found over a much larger set of history pairs and continuations:

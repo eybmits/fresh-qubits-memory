@@ -1,4 +1,4 @@
-"""Random-instance tests of the operator inequalities behind the upper bounds (Supplemental Secs. II, III, VI, VII, and IX).
+"""Random-instance tests of the operator inequalities behind the upper bounds (Supplemental Secs. II, III, VII, and IX).
 
 Run from paper/prl-source/checks:  python3 verify_inequalities.py        (about half a minute)
 scripts/reproduce_paper.py runs this file with runpy and asserts on the dict d["slack"].
@@ -20,13 +20,14 @@ Here r = q^2, which the paper calls x.
   block        Prop. S3   tau[M Psi(G)] >= 2^{-1/eta - b Lambda} |G|_{p_m} with the factor |M|_eta instead of 2^{-1/eta}
   contraction  Thm. S4    D' <= (1 - delta) D after a common block, for pairs of states with |d rho|_2 <= P (absolute)
   size         Prop. S6   distance after L common steps <= (1-w)^L, w = (1-q)^{n-k}, and D_{t+5} <= (1-w)^4 D_t (absolute)
-  strong_noise Sec. VI    distance after L common layers of two-qubit gates <= [2 ln 2 (2q)^L k r/(1-r)]^(1/2) for q < 1/2,
+  strong_noise ---        not used in the current text: distance after L common layers of two-qubit gates <= [2 ln 2 (2q)^L k r/(1-r)]^(1/2) for q < 1/2,
                           any number of qubits (absolute; plus the transient r^t n of the entropy after t = 8 steps)
   information  Eq. (6)    I(last 5 inputs : rho_t) <= k r/(1-r) for independent, unbiased input bits
-  capacity     Eq. (S21)  sum over delays of the largest squared correlation that any measurement on one copy reaches
+  capacity     Sec. VII   sum over delays of the largest squared correlation that any measurement on one copy reaches
                           <= 2 ln 2 k r/(1-r), for the same systems (absolute)
   choi         Sec. IX    T = [M - (1-q_M) D_0]/q_M has a Choi matrix >= 0 for random unital M (absolute)
-  axis         Sec. IX    largest singular value s_M of the action of M on Bloch vectors <= q_M (absolute)
+  axis         ---        not used in the current text: largest singular value s_M of the action of M on Bloch vectors <= q_M (absolute)
+  period       Sec. IX    Eqs. (S1)-(S3) and Prop. S3 for injections every P = 2..4 steps, with r^P in place of r
   bias         Sec. IX    Pauli noise with 0 < p_X = p_Y <= p_I, p_Z contains D_q with q = 1 - 4 p_X, and a bit in the
                           computational basis flips with probability (1-q)/2, as under D_q (absolute)
 """
@@ -267,6 +268,31 @@ for _ in range(2000):
     omega, qb = sum(np.outer(K.reshape(-1), K.reshape(-1).conj()) for K in kraus), 1 - 4 * flip
     record("bias", np.linalg.eigvalsh((omega - (1 - qb) * np.eye(4) / 2) / qb)[0])
     record("bias", 1e-12 - abs(sum(K @ np.diag([1, 0]) @ K.conj().T for K in kraus)[1, 1].real - (1 - qb) / 2))
+
+# rare refreshing: P layers of noise with random unitaries in between obey the inequalities with r^P in place of r
+rng = np.random.default_rng(SEED + 1)                        # new generator, so that the instances above stay the same
+for _ in range(1500):
+    n, P = int(rng.integers(1, 4)), int(rng.integers(2, 5))
+    k, m = int(rng.integers(1, n + 1)), int(rng.integers(1, 4))
+    d, q = 2 ** n, rng.uniform(0.3, 0.98)
+    rP = q ** (2 * P)
+    G, M, s, a = positive(d), test(d), 1 + 3 * rng.uniform(0, 1) ** 2, rng.uniform(0.03, 0.97)
+    eta = rng.uniform(0.03, 0.97) * (1 - rP)
+
+    def period(X):
+        for step_ in range(P):
+            U = haar(d) if step_ else np.eye(d)              # the injection already contains the first unitary
+            X = noise(U @ X @ U.conj().T, q, n)
+        return X
+    NG = period(G)
+    record("period", math.log2(nrm(G, 1 + rP * (s - 1)) / nrm(NG, s)))
+    record("period", math.log2(nrm(NG, a) / nrm(G, 1 - rP * (1 - a))))
+    record("period", math.log2(np.trace(M @ NG).real / d / nrm(M, eta) / nrm(G, 1 - rP / (1 - eta))))
+    X = G
+    for _period in range(m):
+        X = period(injection(X, k, n))
+    lam = sum(rP ** j / (1 - eta - rP ** j) for j in range(1, m + 1))
+    record("period", math.log2(np.trace(M @ X).real / d / nrm(M, eta) / nrm(G, 1 - rP ** m / (1 - eta))) + k * lam)
 
 d = dict(slack=slack, seed=SEED, instances=INSTANCES, largest_ratio_to_bound=tight)
 if __name__ == "__main__":

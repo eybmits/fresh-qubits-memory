@@ -1,12 +1,12 @@
-% Fig. 5 (End Matter): a memory built from noisy two-qubit gates.  Panel a, the vote that renews one data qubit, and panel b, the
-% random wiring of one generation, are drawn here; panel c (matplotlib PDF, fig5c.py) is included at 100%.
+% Fig. S2: a memory built from noisy two-qubit gates.  Panel a, the vote that renews one data qubit, and panel b, the
+% random wiring of one generation, are drawn here; panel c (matplotlib PDF, figS2c.py) is included at 100%.
 % Width 7.05 in = 17.907 cm, height 2.10 in = 5.334 cm.  Titles sit 10.4 bp = 0.367 cm below the top.
 \documentclass[border=0pt]{standalone}
 \input{tikzstyle}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
 \useasboundingbox (0,0) rectangle (17.907,5.334);
-\node[anchor=north east,inner sep=0pt,outer sep=0pt] at (17.907,5.334) {\includegraphics{fig5c.pdf}};
+\node[anchor=north east,inner sep=0pt,outer sep=0pt] at (17.907,5.334) {\includegraphics{figS2c.pdf}};
 % =================================================================================== panel a: one vote
 \node[ttl] at (0,4.967) {\textbf{a}\enspace Renewal of one data qubit};
 \def\yA{4.38}\def\yB{3.92}\def\yC{3.46}\def\yD{2.68}\def\yE{2.22}
@@ -59,7 +59,7 @@
 \draw[line width=0.6pt,cRedDark] ({\st*3+0.12},{\yn-0.15}) -- ({\st*3+0.12},1.36);
 \node[anchor=north east,inner sep=1.5pt,text=cRedDark] at ({\st*3+0.22},1.38) {fault};
 \draw[line width=0.6pt,cRedDark] ({\st*4+0.12},{\yn-0.15}) -- ({\st*4+0.12},1.36);
-\node[anchor=north west,inner sep=1.5pt,align=left,text=cRedDark] at ({\st*4-0.02},1.38) {two corrupted\\inputs};
+\node[anchor=north west,inner sep=1.5pt,align=left,text=cRedDark] at ({\st*4-0.02},1.38) {two corrupted\\parents};
 \path[draw=white,line width=0.5pt,fill=cBlue] (0.12,0.36) circle[radius=0.105];
 \node[anchor=west,inner sep=0pt] at (0.32,0.36) {exact};
 \path[draw=white,line width=0.5pt,fill=cRed] (1.36,0.36) circle[radius=0.105];

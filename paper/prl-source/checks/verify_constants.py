@@ -8,24 +8,24 @@ the finite registers by ../sim/collective_memory.py --check, and the constants o
 stated steps on grids, not proofs.
 
 Entries of "worst" (">= 0" and "<= 0" up to rounding, "~ 0" relative error):
-  closed_form   >= 0  Eq. (S8) minus the exponent of Eq. (S7) at the eta and m chosen in the proof
-  minimized     >= 0  Eq. (S8) minus the exponent minimized over eta and m
+  theorem_1     >= 0  k Lambda + 2 eta k sum_j x^j/(1-x^j)^2 + 1/eta + 1 + log2(1/eps) minus the exponent of Eq. (S7), and
+                      (1-x)/k - a_m, at the eta and m chosen in the proof of Theorem 1(i)
   compression   >= 0  Lemma S9(i): T(y)^2 - y^2 - 2 kappa_k for y >= 0
   concavity     <= 0  Lemma S9(i): second differences of u -> -ln PhiBar(sqrt u)
   noise         >= 0  Lemma S9(ii): bound on E exp[-A (q z + s g)_+^2] minus the exact value
   gauss         ~ 0   the closed form of that expectation versus numerical integration
   recursion     ~ 0   Theorem S7: A_j q^2/(1 + 2 A_j s^2) = A_{j+1}
   tail          >= 0  Theorem S7: exp(-A_1 z^2)/2 - PhiBar(q z/s)
-  limit_chain   >= 0  Theorem S7: 1 - P (1 + F)/F, with an upper bound on P from the chain (S13) on a grid
+  limit_chain   >= 0  Theorem S7: 1 - beta (1 + F)/F, with an upper bound on beta from the chain (S12)
   weak_noise    ~ 0   Lambda(e^{-t}) = [ln(1/t) + gamma]/t + 1/4 + O(t): largest |remainder|/t
-  register_size  >= 0  Theorem S10: sqrt(N)/2 - Z, Z - 2.3, H - omega, and a - t for every compression with z <= Z
-  register_gain  >= 0  Theorem S10: z^2 - y_+^2 - 2 kappa for every compression with z <= Z, Eq. (S15)
+  register_size  >= 0  Theorem S10: sqrt(N)/2 - z_max, H - omega, and a - 1 for every compression with z <= z_max
+  register_gain  >= 0  Theorem S10: z^2 - y_+^2 - 2 kappa for every compression with z <= z_max
   register_noise >= 0  Theorem S10: exponents of the bounds on E exp(-lambda y'), on the probability of a wrong majority,
                        and on E exp(-A_j y'_+^2) minus the exact ones, from the exact law of the noise
-  register_bound >= 0  Theorem S10: log2 of the bound (S16) minus log2 p_{N,M} of the worst-case chain, M = 1..60
-  shift_series  ~ 0   Eq. (S20): entropies versus series
+  register_bound >= 0  Theorem S10: log2 of the bound (S13) minus log2 p_{N,M} of the worst-case chain, M = 1..60
+  shift_series  ~ 0   Eq. (S16): entropies versus series
   shift_ratio   >= 0  Sec. VII: increments of the ratio to the cap on a grid of q
-  gate_sum      >= 0  Prop. S13: integral bound minus the sum
+  gate_sum      >= 0  Prop. S13: every bound on the sum minus the sum
   gate_integral ~ 0   Prop. S13: value of the integral
 """
 import math
@@ -52,18 +52,16 @@ def high(name, x):
     worst[name] = max(worst.get(name, -math.inf), float(x))
 
 
-# ----------------------------------------------------------------------------------- Theorem S4: the closed form
+# ----------------------------------------------------------------------------------- Theorem 1(i): the choice of eta and m
 for q in (0.02, 0.1, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.99, 0.995):
-    r = q * q
-    S, L = er.rate_curvature(q), er.rate(q)
+    x = q * q
+    S, L = er.rate_curvature(q), er.rate(q)                                # S = sum_j x^j/(1-x^j)^2
     for b in (1, 1.5, 2, 3, 5, 8, 13, 30, 100, 1e3, 1e4, 1e6):
+        eta = min((1 - x) / 2, b ** -0.5)
+        m = math.ceil(math.log(4 * b / (1 - x) ** 2) / math.log(1 / x))
+        low("theorem_1", (1 - x) / b - 2 * x ** m / (1 - eta - x ** m))
         for eps in (0.9, 0.5, 0.01, 1e-6, 1e-12):
-            closed = b * L + 2 * math.sqrt(2 * S * b) + 2 / (1 - r) + 1 + math.log2(1 / eps) / b
-            eta = min((1 - r) / 2, (2 * S * b) ** -0.5)
-            m = math.ceil(math.log(4 * b / (1 - r) ** 2) / math.log(1 / r))
-            low("closed_form", closed - er.exponent(b, q, eps, m, eta))
-        low("minimized", b * L + 2 * math.sqrt(2 * S * b) + 2 / (1 - r) + 1 + math.log2(100) / b
-            + math.log2(max(m, 1) + 1) + math.log2(math.log(100)) + 1 - er.log2_ceiling(b, q)[0])
+            low("theorem_1", b * L + 2 * eta * b * S + 1 / eta + 1 + math.log2(1 / eps) - er.exponent(b, q, eps, m, eta))
 
 # ----------------------------------------------------------------------------------- Lemma S9 and Theorem S7
 mpm.mp.dps = 30
@@ -99,7 +97,7 @@ for q in np.linspace(0.05, 0.99, 48):
 
 
 def wrong_majority(k, q, h=0.02, top=14.0):
-    """Upper bound on lim_t Pr[y_t < 0] for the chain (S13): on a grid, every state is replaced by the lower end of its cell."""
+    """Upper bound on lim_t Pr[y_t < 0] for the chain (S12): on a grid, every state is replaced by the lower end of its cell."""
     s, edges = math.sqrt(1 - q * q), np.arange(-7, top + h / 2, h)
     lower = np.concatenate([[-40.0], edges])
     T = -ndtri_exp(log_ndtr(-lower) - k * math.log(2))
@@ -125,17 +123,17 @@ values["kappa_asymptotics"] = {k: er.kappa(k) - (k * math.log(2) - 0.5 * math.lo
 cases = 0
 for q in (0.3, 0.5, 0.7, 0.9, 0.95):
     s2 = 1 - q * q
-    for k in (4, 5, 8, 13, 30, 60):
+    for k in (2, 4, 5, 8, 13, 30, 60):
         for N in (101, 401, 1601):
             if N < 16 * k / s2:
                 continue
             cases += 1
             H, root = (N - 1) // 2, math.sqrt(N)
-            aZ, Z, t, gain, epsN = cm.register_constants(N, k, q)
-            low("register_size", min(root / 2 - Z, Z - 2.3))
+            aZ, Z, gain, zeta = cm.register_constants(N, k, q)
+            low("register_size", root / 2 - Z)
             image = np.array(cm.worst_image(N, k))                         # omega(w), w = 0..N
             y, z = np.maximum(N - 2 * np.arange(N + 1), 0) / root, (N - 2 * image) / root
-            low("register_size", min((image[z <= Z] - t).min(), H - image.max()))
+            low("register_size", min((image[z <= Z] - 1).min(), H - image.max()))
             low("register_gain", (z ** 2 - y ** 2 - gain)[z <= Z].min())
             a = np.unique(np.linspace(aZ, H, 40).astype(int))
             zz = (N - 2 * a) / root
@@ -143,8 +141,8 @@ for q in (0.3, 0.5, 0.7, 0.9, 0.95):
                 u = f * q * zz / s2
                 exact = ((N - a) * np.log(np.cosh(u / root) - q * np.sinh(u / root))
                          + a * np.log(np.cosh(u / root) + q * np.sinh(u / root)))
-                low("register_noise", (-q * u * zz + s2 * (1 + epsN) * u ** 2 / 2 - exact).min())
-            A = [q ** (2 * j) / (1 - q ** (2 * j)) / (2 * (1 + epsN)) for j in range(1, 14)]
+                low("register_noise", (-q * u * zz + s2 * (1 + zeta) * u ** 2 / 2 - exact).min())
+            A = [q ** (2 * j) / (1 - q ** (2 * j)) / (2 * (1 + zeta)) for j in range(1, 14)]
             for a_, z_ in list(zip(a, zz))[::4]:
                 law, after = cm.disagreement_law(N, int(a_), (1 - q) / 2), np.maximum(N - 2 * np.arange(N + 1), 0) / root
                 if law[H + 1:].sum() > 0:
@@ -189,10 +187,11 @@ for nu in (0.1, 0.01, 1e-3, 1e-4, 1e-5):
     low("gate_sum", (1 + math.log(1 + B)) / (2 * nu) - exact / t)
     eta, r = (1 - (1 - nu) ** 2) / 2, (1 - nu) ** 2
     y = r ** j
-    low("gate_sum", (math.pi ** 2 / 6 / t + exact / t) - np.minimum(y / (1 - eta - y), B).sum())
+    low("gate_sum", (1 + 1e-9 - y / (1 - eta - y) * np.expm1(j * t) / 2).min())          # equality at j = 1
+    low("gate_sum", 2 * exact / t - np.minimum(y / (1 - eta - y), B).sum())
 
 d = dict(worst=worst, values=values)
-SIGN = dict(closed_form=1, minimized=1, compression=1, noise=1, tail=1, limit_chain=1, shift_ratio=1, gate_sum=1, concavity=-1,
+SIGN = dict(theorem_1=1, compression=1, noise=1, tail=1, limit_chain=1, shift_ratio=1, gate_sum=1, concavity=-1,
             register_size=1, register_gain=1, register_noise=1, register_bound=1)
 TOL = dict(recursion=1e-12, gauss=1e-10, weak_noise=0.02, shift_series=1e-9, gate_integral=1e-9)
 
@@ -208,5 +207,5 @@ if __name__ == "__main__":
     print("  ratio of the shift register to the cap: %.4f (q = 0.01) ... %.4f (q = 0.999); limits %.4f and %.4f"
           % (ratio[0], ratio[-1], *values["shift_ratio"]["limits"]))
     print("  kappa_k minus its asymptotic form:", {k: round(v, 5) for k, v in values["kappa_asymptotics"].items()})
-    print("  register size, bits of 1/p (bound S16, exact chain, k Lambda):", values["register"])
+    print("  register size, bits of 1/p (bound S13, exact chain, k Lambda):", values["register"])
     assert passed(), "a stated step fails on the grid"

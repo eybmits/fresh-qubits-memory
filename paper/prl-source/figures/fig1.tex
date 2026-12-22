@@ -3,11 +3,13 @@
 %   N: quantum systems with depolarizing noise on every qubit, k fresh qubits per time step, and no classical memory or
 %      feedback (any size, any dynamics); without a depolarizing component the bound fails (SM Sec. IX)
 %   Q: quantum reservoirs, E: measurement-free error correction
+%   W: longest memory of an input (one classical bit); for a logical qubit only the upper bound is proven (SM Sec. XI).
 %   star: the algorithmic-cooling reservoir (SM Sec. V). It is a reservoir and protects a bit without measurements, so it
 %      lies in the overlap of Q and E.
 % a: the upper bound holds for every system in N (all members: thick outline of N).
 % b: one system in the overlap of E and Q attains it to leading order in k (thick ring around the star).
-% c: both bounds as a graph. They have the same slope Lambda; the band between them grows only as sqrt(k).
+% c: the graph of version 1 with the exact rate: both bounds have the same slope Lambda, so the maximum (dashed) has it
+%    too. Schematic: the gap between the bounds grows with k, but only as sqrt(k).
 %    S in formulas denotes a system; calligraphic S denotes a class of systems.
 % Palette of all figures (tikzstyle.tex): red = noise and the limit (upper bound, set N), blue = memory and the
 % reservoir that attains it (lower bound, set Q), greys = neutral. Each statement carries the colour of its bound.
@@ -51,46 +53,46 @@
 \node[anchor=base,inner sep=0pt] at (4.323,\H-0.66)
   {\textcolor{cBlueDark}{$\mathcal Q$}\, quantum reservoirs \qquad \textcolor{cGreyDark}{$\mathcal E$}\, measurement-free error correction};
 % ------------------------------------------------------------------ a: upper bound, for every member of N
-\begin{scope}[shift={(\XS,3.74)}]
+\begin{scope}[shift={(\XS,3.80)}]
   \Sets{\Thick}{0}
   \node[anchor=base,inner sep=0pt] at (-2.00,-0.05) {\textbf{a}};
 \end{scope}
-\begin{scope}[shift={(0,3.74)}]
+\begin{scope}[shift={(0,3.80)}]
   \Statement{cRedDark}{Upper bound, every system}
     {$\forall S\in\mathcal N:\;W(S)\le 2^{\Lambda k+O(\sqrt k)}$}
 \end{scope}
 % ------------------------------------------------------------------ b: lower bound, attained by one system
-\begin{scope}[shift={(\XS,2.22)}]
+\begin{scope}[shift={(\XS,2.31)}]
   \Sets{\Thin}{1}
   \node[anchor=base,inner sep=0pt] at (-2.00,-0.05) {\textbf{b}};
 \end{scope}
-\begin{scope}[shift={(0,2.22)}]
+\begin{scope}[shift={(0,2.31)}]
   \Statement{cBlueDark}{Lower bound, one system}
     {$\exists\,\star\in\mathcal E\cap\mathcal Q:\;W(\star)\ge 2^{\Lambda k-O(\log k)}$}
 \end{scope}
-% ------------------------------------------------------------------ c: both bounds as a graph
+% ------------------------------------------------------------------ c: both bounds as a graph, as in version 1
 \begin{scope}[shift={(\XS,0.72)}]
-  \def\xo{-1.30}\def\yo{-0.50}\def\xe{1.40}\def\ye{0.66}
-  % x = distance from the origin; the gap between the curves grows more slowly than k, so both have the slope Lambda
-  \newcommand{\Upper}[1]{0.37*#1+0.150*#1/(#1+0.35)}
-  \newcommand{\Lower}[1]{0.37*#1-0.075*#1/(#1+0.35)}
-  \newcommand{\UpperCurve}{plot[domain=0:2.7,samples=60] ({\xo+\x},{\yo+\Upper{\x}})}
-  \newcommand{\LowerCurve}{plot[domain=0:2.7,samples=60] ({\xo+\x},{\yo+\Lower{\x}})}
+  \def\xo{-1.12}\def\yo{-0.54}\def\xe{0.62}\def\ye{0.56}
+  % heights above \yo: both bounds rise by \rise, because they have the same slope Lambda
+  \def\rise{0.56}\def\up{0.42}\def\mid{0.235}\def\low{0.05}
   \begin{scope}
     \clip (\xo,\yo) rectangle (\xe,\ye);
-    \fill[cRedFill] \UpperCurve -- (\xe,\ye) -- (\xo,\ye) -- cycle;
-    \fill[cBlueFill] \LowerCurve -- (\xe,\yo) -- (\xo,\yo) -- cycle;
+    \fill[cRedFill] (\xo,{\yo+\up}) -- (\xe,{\yo+\up+\rise}) -- (\xe,\ye) -- (\xo,\ye) -- cycle;
+    \fill[cBlueFill] (\xo,{\yo+\low}) -- (\xe,{\yo+\low+\rise}) -- (\xe,\yo) -- (\xo,\yo) -- cycle;
     \fill[pattern={Lines[angle=45,distance=2.4pt,line width=0.5pt]},pattern color=cHatch]
-      \UpperCurve -- (\xe,{\yo+\Lower{2.7}}) -- plot[domain=2.7:0,samples=60] ({\xo+\x},{\yo+\Lower{\x}}) -- cycle;
+      (\xo,{\yo+\low}) -- (\xe,{\yo+\low+\rise}) -- (\xe,{\yo+\up+\rise}) -- (\xo,{\yo+\up}) -- cycle;
   \end{scope}
-  \draw[cRed,line width=1.4pt] \UpperCurve;
-  \draw[cBlue,line width=1.4pt] \LowerCurve;
-  \draw[cInk,line width=0.8pt,-{Stealth[length=4pt,width=3.6pt]}] (\xo,\yo) -- (\xo,{\ye+0.10});
+  \draw[cRed,line width=1.4pt] (\xo,{\yo+\up}) -- (\xe,{\yo+\up+\rise});
+  \draw[cBlue,line width=1.4pt] (\xo,{\yo+\low}) -- (\xe,{\yo+\low+\rise});
+  \draw[cInk,line width=0.8pt,dash pattern=on 2.2pt off 1.6pt] (\xo,{\yo+\mid}) -- (\xe,{\yo+\mid+\rise});
+  \draw[cInk,line width=0.8pt,-{Stealth[length=4pt,width=3.6pt]}] (\xo,\yo) -- (\xo,{\ye+0.08});
   \draw[cInk,line width=0.8pt,-{Stealth[length=4pt,width=3.6pt]}] (\xo,\yo) -- ({\xe+0.12},\yo);
-  \def\xs{1.75}
-  \filldraw[fill=white,draw=cBlue,line width=1.4pt] ({\xo+\xs},{\yo+\Lower{\xs}}) circle[radius=0.125];
-  \StarMark{({\xo+\xs},{\yo+\Lower{\xs}})}
-  \node[anchor=north west,inner sep=0pt] at ({\xo+0.10},{\ye-0.06}) {same slope $\Lambda$};
+  \def\xs{0.15}
+  \filldraw[fill=white,draw=cBlue,line width=1.6pt] (\xs,{\yo+\low+\rise*(\xs-\xo)/(\xe-\xo)}) circle[radius=0.13];
+  \StarMark{(\xs,{\yo+\low+\rise*(\xs-\xo)/(\xe-\xo)})}
+  \node[anchor=base west,inner sep=0pt,text=cRedDark] at ({\xe+0.07},{\yo+0.99}) {\small$2^{\Lambda k+O(\sqrt k)}$};
+  \node[anchor=base west,inner sep=0pt] at ({\xe+0.07},{\yo+0.69}) {\small$\max_{\mathcal S} W$};
+  \node[anchor=base west,inner sep=0pt,text=cBlueDark] at ({\xe+0.07},{\yo+0.32}) {\small$2^{\Lambda k-O(\log k)}$};
   \node[anchor=west,inner sep=0pt] at ({\xe+0.18},\yo) {$k$};
   \node[anchor=east,inner sep=0pt,text=cGreyDark,align=right] at ({\xo-0.08},{(\yo+\ye)/2+0.05}) {$\log_2$\\$W$};
   \node[anchor=base,inner sep=0pt] at (-2.00,-0.05) {\textbf{c}};
@@ -101,7 +103,7 @@
   \node[anchor=base,inner sep=0pt] at (\XT,-0.11)
     {$\displaystyle\max_{S\in\mathcal S}W(S)=2^{[1+o(1)]\Lambda k}$};
   \node[anchor=base,inner sep=0pt,text=cGreyDark] at (\XT,-0.64)
-    {the same exact rate $\Lambda$ for all three};
+    {the exact rate for one classical bit};
 \end{scope}
 \end{tikzpicture}
 \end{document}

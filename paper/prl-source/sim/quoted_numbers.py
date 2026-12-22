@@ -1,5 +1,5 @@
 """Print the simulation numbers quoted in the Letter and the Supplemental Material, from the result files, and assert
-the statements of the text about them, about the washout, and about the cooling reservoir (Secs. VIII, IX, and X)."""
+the statements of the text about them, about the washout, and about the cooling reservoir (Secs. III, VIII, and IX)."""
 import json, os
 import numpy as np
 from scipy.stats import binom
@@ -60,7 +60,7 @@ if os.path.exists("validate_pairs.json"):
     print(f"== validation: largest gain of the extended set of history pairs: {max(gain)} time steps "
           f"over {len(V)} realizations (gains: {sorted(set(gain))})")
 
-# ---------------------------------------------------------------------- statements of the Letter and Supplemental Sec. X
+# ---------------------------------------------------------------------- statements of the Letter and Supplemental Sec. VIII
 mean = lambda L, **kw: m(get(L, **kw))
 idle = 1 + max(l for l in range(1000) if 0.9 ** (l + 1) > 0.01)                          # an idle qubit: 43 steps
 assert idle == 43 and max(max(e["W"]) for e in R + C + T) < idle, "a reservoir beats the idle qubit at q = 0.9"
@@ -86,18 +86,16 @@ assert cnt == {"history": 94, "single": 5, "tie": 81}, cnt
 wash = lambda L, key: max(max(np.atleast_1d(w[key])) for e in L for w in e["washout"])
 assert wash(R + C + T, "steps") == 130 and wash(N, "steps") == 2360 and wash(R + C + T + N, "residual") <= 1e-6
 
-# ---------------------------------------------------------------------- washout of copies and cooling reservoir, recomputed
+# ---------------------------------------------------------------------- idle copies (Sec. III) and cooling reservoir (Sec. IX), recomputed
 def tv(m, L, q=0.9):
-    """Trace distance after L steps between m qubits that started in |0...0> and in |1...1> (Sec. VIII)."""
+    """Trace distance after L steps between m qubits that started in |0...0> and in |1...1>."""
     a, j = (1 + q ** L) / 2, np.arange(m + 1)
     return 0.5 * np.abs(binom.pmf(j, m, a) - binom.pmf(j, m, 1 - a)).sum()
 
 
-E = json.load(open("exact_numbers.json"))
-for m_, t_ in list(zip(E["washout_time"]["m"], E["washout_time"]["t"]))[::6]:
-    assert tv(m_, t_) <= 0.01 < tv(m_, t_ - 1), (m_, t_)
-    low, high = np.log(m_ * 0.99 / 2) / (-2 * np.log(0.9)), np.ceil(np.log(np.sqrt(m_) / 0.01) / -np.log(0.9))
-    assert low <= t_ <= high, (m_, low, t_, high)
+for m_ in np.unique(np.round(np.logspace(0.5, 4.5, 30)).astype(int)):        # Chebyshev: a transient of order log n
+    L_ = int(np.log(m_ * 0.99 / 2) / (-2 * np.log(0.9)) - 1e-9)
+    assert L_ < 1 or tv(m_, L_) > 0.01, (m_, L_)
 
 
 def vote_error(n, q=0.9, g=0.3, longest=60):

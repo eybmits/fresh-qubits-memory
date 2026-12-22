@@ -198,7 +198,7 @@ class TheoremTests(unittest.TestCase):
                 self.assertLessEqual(L, cm.log2_inv_delta_general(k, q, 2.0, 1 - q))
 
     def test_register_size_bound(self):
-        """Theorem S10: the bound (S16) holds for every number of steps, needs a large enough register, and approaches the
+        """Theorem S10: the bound (S13) holds for every number of steps, needs a large enough register, and approaches the
         exact rate when the register grows faster than k."""
         for N, k, q in ((201, 4, 0.5), (401, 8, 0.5), (401, 13, 0.5), (301, 8, 0.7), (1001, 5, 0.9)):
             with self.subTest(N=N, k=k, q=q):
@@ -207,12 +207,12 @@ class TheoremTests(unittest.TestCase):
                 self.assertTrue(np.all(np.diff(exact) <= 1e-12 * exact[1:]))
                 self.assertAlmostEqual(cm.error_probabilities(N, k, q, 400)[-1] / cm.worst_case_error(N, k, q)["pN"],
                                        1.0, delta=1e-9)
-        for N, k, q in ((400, 4, 0.5), (15, 4, 0.5), (401, 3, 0.5)):
+        for N, k, q in ((400, 4, 0.5), (15, 4, 0.5), (401, 1, 0.5)):
             with self.assertRaises(ValueError):
                 cm.register_bounds(N, k, q, 5)
         for q in (0.5, 0.9):
             reached = []
-            for k in (10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7):         # N = 2 k^(3/2) + 1: the relative error falls to zero
+            for k in (10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7, 10 ** 8):         # N = 2 k^(3/2) + 1: the relative error falls to zero
                 bound = -cm.register_bounds(2 * int(k ** 1.5) + 1, k, q, 300).min()
                 reached.append(bound / (k * cm.lower_rate(q)))
             self.assertTrue(all(a < b < 1 for a, b in zip(reached, reached[1:])), reached)

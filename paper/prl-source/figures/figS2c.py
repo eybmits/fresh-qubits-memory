@@ -1,5 +1,5 @@
-"""Fig. 5, panel c (End Matter, matplotlib): memory depth of the noisy-gate memory of Theorem 2 versus the number of fresh qubits
-per step, for four noise strengths.  Panels a and b are drawn in fig5.tex.
+"""Fig. S2, panel c (matplotlib): memory depth of the noisy-gate memory of Theorem 2 versus the number of fresh qubits
+per step, for four noise strengths.  Panels a and b are drawn in figS2.tex.
 Reads ../sim/noisy_gates.json (exact sampling of the noisy circuit, see ../sim/noisy_gates.py); for every k and 1 - q,
 the largest memory depth of all register sizes with n <= 160.  Error bars: one standard error (smaller than the
 symbols).  Short lines at the left edge: an idle qubit under the same noise."""
@@ -34,5 +34,5 @@ ax.set_xticks(range(1, 8)); ax.set_yticks([1e3, 1e4, 1e5, 1e6, 1e7, 1e8]); ax.mi
 xlabel(ax, "Fresh qubits per layer", "k")
 ylabel(ax, "Memory depth", r"W(\varepsilon)")
 panel(ax, "c", "Simulation")
-save(fig, "fig5c.pdf")
-print("fig5c:", {nu: max(r["W"] for r in D["runs"] if r["nu"] == nu) for nu in nus})
+save(fig, "figS2c.pdf")
+print("figS2c:", {nu: max(r["W"] for r in D["runs"] if r["nu"] == nu) for nu in nus})

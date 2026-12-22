@@ -1,4 +1,4 @@
-"""Numerical campaign of the Letter and the Supplemental Material (Sec. X): memory depth W(eps) of standard
+"""Numerical campaign of the Letter and the Supplemental Material (Sec. VIII): memory depth W(eps) of standard
 reservoirs (all-to-all transverse-field Ising, Haar random) with k reinitialized input qubits under depolarizing
 noise of strength q, eps = 0.01.
 

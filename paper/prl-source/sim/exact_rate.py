@@ -2,7 +2,7 @@
 """The exact rate (Theorem 1): rate function, explicit upper bound (log2_ceiling) at finite k, size limit, information law, and the
 numbers that the Letter and the Supplemental Material quote about them.
 
-    python3 exact_rate.py            writes exact_rate.json (read by figures/fig3.py) and prints the numbers
+    python3 exact_rate.py            writes exact_rate.json (read by figures/fig3a.py and figS1.py) and prints the numbers
     python3 exact_rate.py --check    recomputes everything, compares it with exact_rate.json, asserts the text
 
 Notation: r = q^2, nu = 1 - q, eps = accuracy, k = fresh qubits per time step.
@@ -16,7 +16,6 @@ Notation: r = q^2, nu = 1 - q, eps = accuracy, k = fresh qubits per time step.
 Precision: NumPy float64 in the log domain; no randomness.
 """
 import argparse
-import itertools
 import json
 import math
 from pathlib import Path
@@ -218,21 +217,21 @@ def quoted(D):
     near(t[0.9]["rate"], 10.38, 2), near(2 ** t[0.9]["rate"] / 100, 13.3, 1), near(t[0.99]["rate"], 223, 0)
     near(t[0.9]["copies"], 1.2, 1), near(t[0.99]["copies"], 2.8, 1)
     near(t[0.9]["copies"] / t[0.9]["rate"], 0.12, 2), near(t[0.99]["copies"] / t[0.99]["rate"], 0.013, 3)
-    # Theorem 2 in bits, 2.5e-5/ln 2 (Appendix C); unequal Pauli errors: the two rates agree only for p_X = p_Y
+    # Theorem 2 in bits, 2.5e-5/ln 2 (Supplemental Sec. XI); unequal Pauli errors: the two rates agree only for p_X = p_Y
     near(2.5 / math.log(2), 3.6, 1)
     assert rate(1 - 2 * (0.01 + 0.01)) == rate(1 - 4 * 0.01) and rate(1 - 2 * (0.01 + 0.02)) < rate(1 - 4 * 0.01)
-    # reset schedules (Sec. IX): 2k qubits every second step lose 29% of the rate; for every periodic supply, the smallest
-    # exponent over the phases of the period is at most the average supply times the rate, with equality only if it is steady
-    near(1 - 2 * rate(0.9 ** 2) / t[0.9]["rate"], 0.29, 2)
-    for q in (0.5, 0.9):
-        y = powers(q * q)
-        cost = y / (1 - y)
-        for supply in itertools.product(range(4), repeat=3):
-            if any(supply):
-                phases = [sum(supply[(end - j) % 3] * cost[j::3].sum() for j in range(3)) for end in range(3)]
-                average = sum(supply) / 3 * rate(q)
-                assert math.isclose(sum(phases) / 3, average) and min(phases) <= average * (1 + 1e-12), (q, supply)
-                assert (min(phases) > average * (1 - 1e-9)) == (len(set(supply)) == 1), (q, supply)
+    # rare refreshing (Sec. IX): k qubits every P steps, W <= P (W' + 2) with the bound W' of Theorem S4 for q^P
+    rare = lambda k, q, P: P * (2 ** log2_ceiling(k, q ** P)[0] + 2)
+    assert rare(23, 0.99, 100) < 1e6 < rare(24, 0.99, 100)                                   # Letter: "takes k >= 24"
+    for q in (0.5, 0.9, 0.99):                                                               # same average supply: steady is best
+        assert all(P * rate(q ** P) < rate(q) for P in range(2, 30)), q
+    # retained qubits per reinitialized qubit (Letter, introduction); size against the upper bounds in the caption of Fig. 3
+    per_k = lambda q: rate(q) / math.log2(1 / (1 - q))
+    near(per_k(0.9), 3.1, 1), near(per_k(0.99), 34, 0)
+    for n, k in ((36, 2), (100, 2), (36, 5)):
+        assert log2_size(n - k, 0.9) > log2_ceiling(k, 0.9)[0], (n, k)
+    for n, k in ((36, 2), (36, 5)):                                       # A and C at q = 0.99: below the guaranteed memory
+        assert log2_size(n - k, 0.99) < log2_lower(k, 0.99) or log2_size(n - k, 0.99) < 349, (n, k)
     # Table S1: upper bounds rounded up, lower bounds rounded down; last row: registers of 6401 qubits
     registers = {q: {r["k"]: r for r in rows} for q, rows in json.load(open(HERE / "collective_memory.json"))["finite_6401"].items()}
     up_, down = (lambda a, d: math.ceil(a * 10 ** d) / 10 ** d), (lambda a, d: math.floor(a * 10 ** d) / 10 ** d)
@@ -249,6 +248,13 @@ def quoted(D):
     near(t[0.9]["size_per_k"], 3.1, 1), near(math.log(2) / 2, 0.35, 2)    # limit at weak noise
     assert 4.6e8 < 2 ** log2_size(8, 0.9) <= 4.7e8
     assert math.ceil(2 ** log2_size(1, 0.9)) == 47 and 1 + max(l for l in range(200) if 0.9 ** (l + 1) > EPS) == 43
+    # where size is the limit: at q = 0.99 and k = 2, Eq. (4) stays below 6401 register qubits exactly for n <= 54
+    guaranteed = math.log2(registers["0.99"][2]["W"])
+    assert [n for n in range(3, 200) if log2_size(n - 2, 0.99) < guaranteed] == list(range(3, 55)), guaranteed
+    # first term of the rate, proved by Senge (arXiv:2612.01141), and the slopes of the exact finite-size values there (nats)
+    near(0.81 / 0.19 / t[0.9]["rate"], 0.41, 2), near(5.479 / math.log(2), 7.9, 1), near(6.933 / math.log(2), 10.0, 1)
+    # a bit stored repeatedly, 100 steps later, at k = 2: error at most (L + 1) p with W >= (1 - eps)/(2p) - 1, against 1% in the task of Fig. 2(a)
+    assert 101 * (1 - EPS) / 2 / registers["0.9"][2]["W"] < 5e-5 and 101 * (1 - EPS) / 2 / registers["0.9"][1]["W"] > 0.01
     # information
     near(t[0.9]["cap"], 4.26, 2), near(2 * t[0.9]["cap"], 8.5, 1), near(1 - h2(0.01), 0.919, 3), near(100 * D["inputs_per_bit_q09"], 21.6, 1)
     near(t[0.9]["shift"] / t[0.9]["cap"], 0.80, 2)
@@ -256,26 +262,20 @@ def quoted(D):
     near(shift_register(1e-3) / 1e-6, 0.72, 2), near(t[0.999]["shift"] / t[0.999]["cap"], 0.81, 2)
     # linear capacity of the shift register for one copy, sum_j q^(2j) per input qubit, relative to 2 ln 2 q^2/(1-q^2)
     near(sum(0.9 ** (2 * j) for j in range(1, 400)) / (2 * math.log(2) * t[0.9]["cap"]), 0.72, 2)
-    # repaired copies: half-lives, memory depth at k = 5, copies without a vote
+    # repaired copies: memory depth at k = 5 and 15, copies without a vote
     flip = lambda n, p: sum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(n // 2 + 1, n + 1))
-    half = lambda q, k: math.log(2) / -math.log1p(-2 * flip(k - 2, (1 - q) / 2))
-    assert [math.floor(half(0.9, k)) for k in (3, 5, 9, 13)] == [6, 47, 1790, 59739], [half(0.9, k) for k in (3, 5, 9, 13)]
-    assert 1.85e6 < half(0.9, 17) < 1.95e6 and math.floor(half(0.99, 5)) == 4636 and 1.35e14 < half(0.99, 17) < 1.45e14
-    near(half(0.9, 5) / half(0.9, 3), 7.2, 1), near(half(0.9, 17) / half(0.9, 15), 5.6, 1), near(1 / 0.19, 5.3, 1)     # Fig. S1(b)
-    assert all(half(q, k) >= (1 - q * q) ** (-(k - 2) / 2) / 4 for q in (0.5, 0.9, 0.99) for k in range(3, 20, 2) if flip(k - 2, (1 - q) / 2) <= 0.25)
     # Letter: registers of 6401 qubits reach at least 94% of the leading term for every k from 1 to 13
     assert all(math.log2(registers["0.9"][k]["W"]) >= 0.94 * k * t[0.9]["rate"] for k in range(1, 14))
     assert 9.8 <= math.log2(registers["0.9"][1]["W"]) < b["0.9"][1][0] < 33.6
-    assert math.ceil(math.log(0.9 / EPS) / -math.log1p(-2 * flip(3, 0.05))) == 309    # Eq. (S11), one copy
+    assert math.ceil(math.log(0.9 / EPS) / -math.log1p(-2 * flip(3, 0.05))) == 309    # Eq. (S10), one copy
     assert copies_depth_exact(3, 0.9, EPS) == 316                                            # all qubits read out
     deep = math.log(0.9 / EPS) / -math.log1p(-2 * flip(13, 0.05))
     assert 2e6 < deep < 2.3e6, deep                                                           # k = 15: "two million"
     unrepaired = lambda L: 0.5 * sum(math.comb(13, j) * abs(x ** j * y ** (13 - j) - y ** j * x ** (13 - j))
                                      for x, y in [((1 + 0.9 ** L) / 2, (1 - 0.9 ** L) / 2)] for j in range(14))
     assert next(L for L in range(1, 200) if unrepaired(L + 1) <= EPS) == 53, "copies without a vote"
-    # 1% amplitude damping on 120 qubits: bound b, and the largest decrease of the von Neumann entropy (Sec. IX)
-    decrease = max(h2(a) - h2(0.99 * a) for a in np.linspace(0.001, 0.999, 999))
-    assert 1.7 <= 120 * math.log2(1.01) < 1.75 and 0.48 < 120 * decrease < 0.49, decrease
+    # 1% amplitude damping on 100 qubits (Sec. IX); rate at 1 - q = 0.004 and the constant of Theorem 2 there (Sec. VI)
+    near(100 * math.log2(1.01), 1.4, 1), near(rate(0.996), 674, 0), near(2.5e-5 / math.log(2) / 0.004, 0.009, 3)
 
 
 def check():

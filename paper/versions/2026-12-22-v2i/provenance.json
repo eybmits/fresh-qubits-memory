@@ -1,0 +1,49 @@
+{
+ "edition": "2026-12-22-v2i",
+ "title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs",
+ "previous_titles": "The title is that of version 1 again. Version 2 was titled Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems on 2026-12-11 and 2026-12-12 and Fresh Qubits Set the Memory Limit under Depolarizing Noise on 2026-12-21.",
+ "status": "Working-tree revision on branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "741f7ff7e188394671dcb106955d7f4efb3830fc",
+ "previous_edition": "paper/versions/2026-12-22-v2h",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "96f3ebd6ca316d20a86768fe52c5608e20626eef38c06e3dc1d0c9feb5ac719e",
+ "bibliography_sha256": "5596781beb7643ea513492e64109510f278849908b313a710d228290c069d486",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-22-v2i.pdf",
+ "complete_pdf_sha256": "92ca813ab39ae8873d7cd5e38c660bd16526aaf20916bc62a62cc06e68ac68a8",
+ "canonical_source_snapshot": "paper/versions/2026-12-22-v2i/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "93daf53128c34bf8937461b7e87ccdc7ccfc9b86a39bdda4f5fac1a3275edf8e",
+ "canonical_source_snapshot_files": 62,
+ "pages": {
+  "letter_with_references": 6,
+  "supplement": 12,
+  "combined": 18
+ },
+ "local_word_equivalent_estimate": 3747,
+ "length_breakdown": {
+  "typeset_words": 2847,
+  "display_rows": 6,
+  "display_words": 96,
+  "figure_words": 804,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 594,
+ "scope": "Ninth edition of 22 December 2026, at the author's request: answers a second review without lengthening the paper (18 pages). The introduction states the size limit and the linear information limit next to the exponential law, 'not size' left the abstract, the conclusion says what later work can use, and two consequences are new: rare refreshing (q^P in place of q) and the number of layers of a noisy circuit that affect its output. Title, structure, theorems, figures, and data are unchanged. docs/manuscript-2026-12-22-v2i.md gives the details.",
+ "code_data_figures": "All figures are those of the eighth edition. sim/exact_rate.py --check asserts the new numbers instead of the statement on periodic supply; checks/verify_inequalities.py has a new test for rare refreshing. No data file was changed, and no simulation was rerun.",
+ "verification": {
+  "unit_tests": "74 pass with NumPy, SciPy, and mpmath; without mpmath 21 of them are skipped, and without third-party packages 44",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success, seven independent checks (local manifest results/local/check-v2i-final/manifest.json)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; all seven figures regenerated from the supplied data and sources, paper compiled, 18 pages; text layer identical to the final PDF (local manifest results/local/build-v2i-final/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2 from a clean copy of the source files: no undefined references or citations; the Supplemental Material starts on page 7; memory_limits_prl.bbl reproduced byte for byte",
+  "abstract": "594 characters by a local count, limit 600",
+  "length": "3747 words by a local count (text, displayed equations, figures), limit 3750",
+  "content_check": "Numbers quoted in the text are asserted by the --check options of sim/exact_rate.py, sim/noisy_gates.py and sim/collective_memory.py and by sim/quoted_numbers.py.",
+  "ai_proof_review": "Separate Claude sessions read the new text in two rounds. In the first, a session that tried to refute the changes confirmed both new statements and their numbers, but found that the proof for rare refreshing, as worded, did not reach the stated number: the reverse inequality also has to be applied to the measurement. It also found a caption that claimed too much for reservoir B, a missing accuracy ε and a too broad word (\"output\") in the statement on circuits, an overclaim in the conclusion, and a wrong range of references. A session acting as a referee for PRL asked for a clearer case in the conclusion and named sentences that hid the assumption of ideal gates. All of these were corrected. In the second round, a session read only the corrected sentences, confirmed the closed gap in the proof, and asked for two changes of wording, which were made. Nobody has re-read these two, nor a phrase shortened in the abstract afterwards. None of this replaces a check by the authors.",
+  "python_for_figures": "Python 3.13.7, matplotlib 3.10.6",
+  "independent_reference_calculations": "Density matrices of all qubits, from a random pure initial state, reproduce the memory depths of small algorithmic-cooling reservoirs (n = 4, k = 1: 166 steps; n = 5, k = 2: 315 steps; q = 0.9, epsilon = 0.01); a dense linear solve reproduces the probability of a wrong majority.",
+  "calculator": "The calculator agrees with sim/exact_rate.py for 192 combinations of q, k and epsilon (upper bound: relative difference at most 3e-12; lower bound: 3e-9)."
+ },
+ "ai_assistance": "Claude Opus 5.6 (Anthropic) checked the review, derived the two consequences, revised the text, and updated checks and documentation at the request of the author. Earlier proofs were developed with Claude Opus 5.5 and 5.6; the provenance records of the earlier editions give the details. The AI Use Disclosure in the Letter states the use of AI.",
+ "verification_limits": "The AI Use Disclosure again contains the sentence of version 1 that Markus Baumann reviewed the outputs, restored at the author's request. This record contains no evidence of a line-by-line review of the new proofs; the author has to confirm the sentence before submission. Numerical checks of proof steps are not proofs. The exact rate is a statement about large k and ideal global gates. The word count is a local estimate, not the APS length check. The statement about Theorem 3 of arXiv:2505.10080v3 has not been discussed with its authors. No APS or arXiv submission was made.",
+ "earlier_work": "S. Senge, arXiv:2612.01141 (1 December 2026), Sec. 10.30.29, and https://github.com/ssenge/LAIF/tree/main/laif/noisy-reservoir-memory (proof dated 11 November 2026) contain the compression of errors by their index and a proof of the rate q^2/(1-q^2). The first draft of version 2 is dated 11 December 2026. This record contains no statement on whether the two were found independently; that is for the authors."
+}

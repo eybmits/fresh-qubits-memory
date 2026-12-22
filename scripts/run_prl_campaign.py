@@ -212,7 +212,7 @@ def run(output_dir, smoke=False):
         "output_directory": str(directory), "python": sys.version, "platform": platform.platform(),
         "packages": package_versions(), "source_sha256": sources, "thread_environment": THREAD_ENV,
         "precision": "NumPy float64/complex128; unchanged supplied simulator",
-        "equation": "Letter Eq. (3); Supplemental Material Sec. VII (sampled memory-depth estimator)",
+        "equation": "Letter Eq. (3); Supplemental Material Sec. VIII (sampled memory-depth estimator)",
         "seeds": {"campaign": 2026, "extended_history_validation": 12345,
                   "campaign_streams": "[2026, model_id (Ising=1, Haar=2), n, k, 0 for unitaries / 1 for inputs]",
                   "extended_history_streams": "[12345, model_id, n, k]"},

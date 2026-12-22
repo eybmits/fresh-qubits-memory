@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{65}%
+\begin{thebibliography}{61}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -427,9 +427,9 @@
   \href@noop {} {}\bibinfo {note} {See Supplemental Material at [URL will be
   inserted by publisher] for complete proofs, the reservoirs that attain the
   exponential scaling and the exact rate, noisy gates, information limits,
-  washout, other noise, simulations, the relation to earlier work, and the
-  Python code behind all numbers and data figures, which includes
-  Refs.~\cite{Mossel2006,Hoeffding1963,SchulmanMorWeinstein2005,Gordon1941,Karr1975,Draper2000,Anshu2026,Narayanan2024,Tanabe2026,Ganguli2008,Toyoizumi2012,Xiong2025,Dao2026}.}\BibitemShut
+  simulations, other noise, the relation to earlier work, and the Python code
+  behind all numbers and data figures, which includes
+  Refs.~\cite{Cao2026,HansenPedersen2003,Mossel2006,Hoeffding1963,SchulmanMorWeinstein2005,Gordon1941,Karr1975,Draper2000,Tanabe2026,Ganguli2008,Toyoizumi2012}.}\BibitemShut
   {Stop}%
 \bibitem [{\citenamefont {von Neumann}(1956)}]{vonNeumann1956}%
   \BibitemOpen
@@ -442,6 +442,15 @@
   {\bibfnamefont {J.}~\bibnamefont {McCarthy}}}\ (\bibinfo  {publisher}
   {Princeton University Press},\ \bibinfo {address} {Princeton},\ \bibinfo
   {year} {1956})\ pp.\ \bibinfo {pages} {43--98}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Senge}(2026)}]{Senge2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Senge}},\ }\href@noop {} {\bibinfo {title} {{LAIF: Autoresearch for the Rest
+  of Us}}} (\bibinfo {year} {2026}),\ \bibinfo {note} {{S}ec.~10.30.29; proof
+  (11 November 2026) at
+  \url{https://github.com/ssenge/LAIF/tree/main/laif/noisy-reservoir-memory}},\
+  \Eprint {https://arxiv.org/abs/2612.01141} {arXiv:2612.01141} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Takaki}\ \emph {et~al.}(2021)\citenamefont {Takaki},
   \citenamefont {Mitarai}, \citenamefont {Negoro}, \citenamefont {Fujii},\ and\
   \citenamefont {Kitagawa}}]{Takaki2021}%
@@ -491,10 +500,10 @@
   {type} {GMD Report}\ \bibinfo {number} {152}\ (\bibinfo  {institution}
   {German National Research Center for Information Technology},\ \bibinfo
   {year} {2002})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Xiong}\ \emph
-  {et~al.}(2025{\natexlab{a}})\citenamefont {Xiong}, \citenamefont {Holmes},
-  \citenamefont {Angrisani}, \citenamefont {Suzuki}, \citenamefont {Chotibut},\
-  and\ \citenamefont {Thanasilp}}]{Xiong2025scrambling}%
+\bibitem [{\citenamefont {Xiong}\ \emph {et~al.}(2025)\citenamefont {Xiong},
+  \citenamefont {Holmes}, \citenamefont {Angrisani}, \citenamefont {Suzuki},
+  \citenamefont {Chotibut},\ and\ \citenamefont
+  {Thanasilp}}]{Xiong2025scrambling}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
   {Xiong}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Holmes}},
@@ -503,7 +512,7 @@
   {\bibfnamefont {T.}~\bibnamefont {Chotibut}},\ and\ \bibinfo {author}
   {\bibfnamefont {S.}~\bibnamefont {Thanasilp}},\ }\href@noop {} {\bibinfo
   {title} {Role of scrambling and noise in temporal information processing with
-  quantum systems}} (\bibinfo {year} {2025}{\natexlab{a}}),\ \Eprint
+  quantum systems}} (\bibinfo {year} {2025}),\ \Eprint
   {https://arxiv.org/abs/2505.10080v3} {arXiv:2505.10080v3 [quant-ph]}
   \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {King}(2014)}]{King2014}%
@@ -629,6 +638,13 @@
   {https://doi.org/10.1038/s41534-023-00682-z} {\bibfield  {journal} {\bibinfo
   {journal} {npj Quantum Inf.}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo
   {pages} {16} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Baumann}(2026)}]{CodeRepository}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Baumann}},\ }\href@noop {} {\bibinfo {title} {{Fresh Qubits Memory: Research
+  and Reproduction Workspace}}},\ \bibinfo {howpublished}
+  {\url{https://github.com/eybmits/fresh-qubits-memory}} (\bibinfo {year}
+  {2026})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Cao}\ \emph {et~al.}(2026)\citenamefont {Cao},
   \citenamefont {Gong}, \citenamefont {Lin}, \citenamefont {Zeng},\ and\
   \citenamefont {Xiang}}]{Cao2026}%
@@ -642,13 +658,6 @@
   computing}} (\bibinfo {year} {2026}),\ \Eprint
   {https://arxiv.org/abs/2609.23429} {arXiv:2609.23429 [quant-ph]} \BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Baumann}(2026)}]{CodeRepository}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Baumann}},\ }\href@noop {} {\bibinfo {title} {{Fresh Qubits Memory: Research
-  and Reproduction Workspace}}},\ \bibinfo {howpublished}
-  {\url{https://github.com/eybmits/fresh-qubits-memory}} (\bibinfo {year}
-  {2026})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Hansen}\ and\ \citenamefont
   {Pedersen}(2003)}]{HansenPedersen2003}%
   \BibitemOpen
@@ -659,14 +668,6 @@
   {journal} {\bibinfo  {journal} {Bull. London Math. Soc.}\ }\textbf {\bibinfo
   {volume} {35}},\ \bibinfo {pages} {553} (\bibinfo {year} {2003})}\BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Razborov}(2004)}]{Razborov2004}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
-  {Razborov}},\ }\bibfield  {title} {\bibinfo {title} {An upper bound on the
-  threshold quantum decoherence rate},\ }\href
-  {https://doi.org/10.26421/QIC4.3-7} {\bibfield  {journal} {\bibinfo
-  {journal} {Quantum Inf. Comput.}\ }\textbf {\bibinfo {volume} {4}},\ \bibinfo
-  {pages} {222} (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Mossel}\ \emph {et~al.}(2006)\citenamefont {Mossel},
   \citenamefont {O'Donnell}, \citenamefont {Regev}, \citenamefont {Steif},\
   and\ \citenamefont {Sudakov}}]{Mossel2006}%
@@ -725,30 +726,6 @@
   computer}} (\bibinfo {year} {2000}),\ \Eprint
   {https://arxiv.org/abs/quant-ph/0008033} {arXiv:quant-ph/0008033}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Anshu}\ \emph {et~al.}(2026)\citenamefont {Anshu},
-  \citenamefont {Chen}, \citenamefont {Liu}, \citenamefont {Nguyen},\ and\
-  \citenamefont {Pattison}}]{Anshu2026}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Anshu}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Chen}},
-  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Liu}}, \bibinfo {author}
-  {\bibfnamefont {Q.~T.}\ \bibnamefont {Nguyen}},\ and\ \bibinfo {author}
-  {\bibfnamefont {C.~A.}\ \bibnamefont {Pattison}},\ }\href@noop {} {\bibinfo
-  {title} {Factoring on noisy quantum computers without mid-circuit fresh
-  qubits}} (\bibinfo {year} {2026}),\ \Eprint
-  {https://arxiv.org/abs/2612.27326} {arXiv:2612.27326 [quant-ph]} \BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Narayanan}\ \emph {et~al.}(2024)\citenamefont
-  {Narayanan}, \citenamefont {Bagewadi},\ and\ \citenamefont
-  {Chatterjee}}]{Narayanan2024}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~S.}\ \bibnamefont
-  {Narayanan}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Bagewadi}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Chatterjee}},\ }\href@noop {} {\bibinfo {title} {Limited parallelization in
-  gate operations leads to higher space overhead and lower noise threshold}}
-  (\bibinfo {year} {2024}),\ \Eprint {https://arxiv.org/abs/2410.04156}
-  {arXiv:2410.04156 [quant-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Tanabe}(2026)}]{Tanabe2026}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
@@ -776,42 +753,4 @@
   {https://doi.org/10.1162/NECO_a_00324} {\bibfield  {journal} {\bibinfo
   {journal} {Neural Comput.}\ }\textbf {\bibinfo {volume} {24}},\ \bibinfo
   {pages} {2678} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Xiong}\ \emph
-  {et~al.}(2025{\natexlab{b}})\citenamefont {Xiong}, \citenamefont {Facelli},
-  \citenamefont {Sahebi}, \citenamefont {Agnel}, \citenamefont {Chotibut},
-  \citenamefont {Thanasilp},\ and\ \citenamefont {Holmes}}]{Xiong2025}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
-  {Xiong}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Facelli}},
-  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Sahebi}}, \bibinfo
-  {author} {\bibfnamefont {O.}~\bibnamefont {Agnel}}, \bibinfo {author}
-  {\bibfnamefont {T.}~\bibnamefont {Chotibut}}, \bibinfo {author}
-  {\bibfnamefont {S.}~\bibnamefont {Thanasilp}},\ and\ \bibinfo {author}
-  {\bibfnamefont {Z.}~\bibnamefont {Holmes}},\ }\bibfield  {title} {\bibinfo
-  {title} {On fundamental aspects of quantum extreme learning machines},\
-  }\href {https://doi.org/10.1007/s42484-025-00239-7} {\bibfield  {journal}
-  {\bibinfo  {journal} {Quantum Mach. Intell.}\ }\textbf {\bibinfo {volume}
-  {7}},\ \bibinfo {pages} {20} (\bibinfo {year}
-  {2025}{\natexlab{b}})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Dao}\ \emph {et~al.}(2026)\citenamefont {Dao},
-  \citenamefont {Yilmaz}, \citenamefont {Shehzad}, \citenamefont {Pere},
-  \citenamefont {Ghosh}, \citenamefont {Wittmann}, \citenamefont
-  {Brunschwiler}, \citenamefont {Cortiana}, \citenamefont {O'Meara},
-  \citenamefont {Woerner},\ and\ \citenamefont {Tacchino}}]{Dao2026}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
-  {Dao}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Yilmaz}},
-  \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Shehzad}}, \bibinfo
-  {author} {\bibfnamefont {C.}~\bibnamefont {Pere}}, \bibinfo {author}
-  {\bibfnamefont {K.}~\bibnamefont {Ghosh}}, \bibinfo {author} {\bibfnamefont
-  {I.}~\bibnamefont {Wittmann}}, \bibinfo {author} {\bibfnamefont
-  {T.}~\bibnamefont {Brunschwiler}}, \bibinfo {author} {\bibfnamefont
-  {G.}~\bibnamefont {Cortiana}}, \bibinfo {author} {\bibfnamefont
-  {C.}~\bibnamefont {O'Meara}}, \bibinfo {author} {\bibfnamefont
-  {S.}~\bibnamefont {Woerner}},\ and\ \bibinfo {author} {\bibfnamefont
-  {F.}~\bibnamefont {Tacchino}},\ }\href@noop {} {\bibinfo {title} {Breaking
-  concentration barriers for quantum extreme learning on digital quantum
-  processors}} (\bibinfo {year} {2026}),\ \Eprint
-  {https://arxiv.org/abs/2603.13005} {arXiv:2603.13005 [quant-ph]} \BibitemShut
-  {NoStop}%
 \end{thebibliography}%

@@ -36,8 +36,8 @@ import time
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "paper" / "prl-source"
 # Since the revision of 21 December 2026, file names and figure numbers agree.
-MAIN_FIGURES = ["fig1.pdf", "fig2.pdf", "fig3.pdf", "fig4.pdf", "fig5.pdf"]     # Fig. 5 is in the End Matter
-SUPPLEMENTAL_FIGURES = [f"figS{number}.pdf" for number in range(1, 7)]
+MAIN_FIGURES = [f"fig{number}.pdf" for number in range(1, 5)]
+SUPPLEMENTAL_FIGURES = [f"figS{number}.pdf" for number in range(1, 4)]
 FIGURES = MAIN_FIGURES + SUPPLEMENTAL_FIGURES
 MAIN = "memory_limits_prl"
 
@@ -194,10 +194,11 @@ def make_figures(runner, source):
     run_parallel([
         partial(tikz_figure, 1),
         partial(tikz_figure, 2, "fig2a"),
-        partial(runner.run, [sys.executable, "fig3.py"], figures, ["fig3.pdf"]),
+        partial(tikz_figure, 3, "fig3a"),
         partial(tikz_figure, 4, "fig4bc"),
-        partial(tikz_figure, 5, "fig5c"),
-        partial(runner.run, [sys.executable, "figS.py"], figures, SUPPLEMENTAL_FIGURES),
+        partial(runner.run, [sys.executable, "figS1.py"], figures, ["figS1.pdf"]),
+        partial(tikz_figure, "S2", "figS2c"),
+        partial(runner.run, [sys.executable, "figS3.py"], figures, ["figS3.pdf"]),
     ])
     copied = {}
     for name in FIGURES:

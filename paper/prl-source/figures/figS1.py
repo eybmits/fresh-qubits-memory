@@ -1,4 +1,4 @@
-"""Fig. 3 of the Letter: the memory limit, q = 0.9 and eps = 0.01.
+"""Fig. S1: rate and size at q = 0.9 and eps = 0.01.
   a  log2 W / k versus k: no reservoir enters the red region (explicit upper bound), and the blue region is attained
      (explicit lower bound of the algorithmic-cooling reservoir); both converge to the exact rate (dashed).  Squares: rigorous
      lower bounds of algorithmic-cooling reservoirs with a register of 6401 qubits.
@@ -76,6 +76,6 @@ label(b, 600, 21, "algorithmic cooling", color=BLUE_DARK, ha="center", va="cente
 xlabel(b, "Retained qubits", "n-k")
 ylabel(b, "Memory depth", r"W(\varepsilon)")
 panel(b, "b", "Size helps only up to a point")
-save(fig, "fig3.pdf")
-print("fig3: rate %.2f; upper bound / k at k = 1, 10, 1e6: %.1f, %.1f, %.2f; registers: %s" % (
+save(fig, "figS1.pdf")
+print("figS1: rate %.2f; upper bound / k at k = 1, 10, 1e6: %.1f, %.1f, %.2f; registers: %s" % (
     rate, up[0], up[9] / 10, up[-1] / 1e6, [round(log(r["W"]) / log(2) / r["k"], 2) for r in f]))
