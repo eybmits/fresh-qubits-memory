@@ -1,0 +1,48 @@
+{
+ "edition": "2026-12-22-v2f",
+ "title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs",
+ "previous_titles": "The title is that of version 1 again. Version 2 was titled Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems on 2026-12-11 and 2026-12-12 and Fresh Qubits Set the Memory Limit under Depolarizing Noise on 2026-12-21.",
+ "status": "Working-tree revision on branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "741f7ff7e188394671dcb106955d7f4efb3830fc",
+ "previous_edition": "paper/versions/2026-12-22-v2e",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "420d620ce63430e08e89ccb8e918dd380c92dd655e80199ec1e532ddad4cc2bc",
+ "bibliography_sha256": "1b450edae1d99402f311f59b29d5ef013342d4e2341d6933c737dc1f85cd7931",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-22-v2f.pdf",
+ "complete_pdf_sha256": "4d105ca5036d5cd1f00d4b4a78f4d8b948bd0c7614e738debe1b295f4731195c",
+ "canonical_source_snapshot": "paper/versions/2026-12-22-v2f/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "0127a679040e3097deab24cfcf39797b87fbdb642d9fd4d87f2a954788b19968",
+ "canonical_source_snapshot_files": 65,
+ "pages": {
+  "letter_with_references": 6,
+  "supplement": 17,
+  "combined": 23
+ },
+ "local_word_equivalent_estimate": 3747,
+ "length_breakdown": {
+  "typeset_words": 2847,
+  "display_rows": 6,
+  "display_words": 96,
+  "figure_words": 804,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 595,
+ "scope": "Sixth edition of 22 December 2026, at the author's request. (1) The memory-limit plot of version 1 (its Fig. 3) is Fig. 3 again, now with the proven bounds at q = 0.9 and with reservoirs of 36, 100 and 36 qubits. Fig. 1(c) is the graph of version 1 again, with the exact rate. (2) The End Matter was removed: noisy gates are in Supplemental Sec. VI (Fig. S4), open problems in Sec. XII, and the short proof was dropped because Secs. I-III contain the full one. The former Fig. 3 is Fig. S3, the former Figs. S3-S6 are Figs. S5-S8. Title, structure, theorems and data are unchanged. docs/manuscript-2026-12-22-v2f.md has the list.",
+ "code_data_figures": "New: figures/fig3a.py and fig3.tex (after the version-1 figure). Changed: figures/fig1.tex, panel (c). Renamed: figS3.py, figS4.tex, figS4c.py; the pictures of all moved figures are identical pixel by pixel. No data file was changed, and no simulation was rerun for this edition.",
+ "verification": {
+  "unit_tests": "74 pass with NumPy, SciPy, and mpmath; without mpmath 21 of them are skipped, and without third-party packages 44",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success, seven independent checks (local manifest results/local/check-v2f/manifest.json)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; all twelve figures regenerated from the supplied data and sources, paper compiled, 23 pages; text layer identical to the final PDF (local manifest results/local/build-v2f/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2 from a clean copy of the source files: no undefined references or citations; the Supplemental Material starts on page 7; memory_limits_prl.bbl reproduced byte for byte",
+  "abstract": "595 characters by a local count, limit 600",
+  "length": "3747 words by a local count (text, displayed equations, figures), limit 3750",
+  "content_check": "Numbers quoted in the text are asserted by the --check options of sim/exact_rate.py, sim/noisy_gates.py and sim/collective_memory.py and by sim/quoted_numbers.py. Recomputing sim/exact_numbers.json reproduces the stored entries to 7e-14.",
+  "ai_proof_review": "A separate Claude session read a draft of the changes of this edition and recomputed the numbers of Fig. 3. It found no error in numbers, proofs or references. It did find labels and captions of Fig. 3 that claimed too much, an open problem that no longer named the best known bound (energy relaxation), and unclear sentences. All of these were corrected. No separate session has read the corrected text or the new Fig. 1(c), which was drawn later. The new statements of the fifth edition were reviewed as described in its record. This does not replace a check by the authors.",
+  "python_for_figures": "Python 3.13.7, matplotlib 3.10.6",
+  "independent_reference_calculations": "Density matrices of all qubits, from a random pure initial state, reproduce the memory depths of small algorithmic-cooling reservoirs (n = 4, k = 1: 166 steps; n = 5, k = 2: 315 steps; q = 0.9, epsilon = 0.01); a dense linear solve reproduces the probability of a wrong majority.",
+  "calculator": "The calculator agrees with sim/exact_rate.py for 192 combinations of q, k and epsilon (upper bound: relative difference at most 3e-12; lower bound: 3e-9)."
+ },
+ "ai_assistance": "Claude Opus 5.6 (Anthropic) redrew Fig. 3 after the figure of version 1, moved the End Matter, and updated the text and the documentation at the request of the author. The proofs of the theorems were developed with Claude Opus 5.5 and 5.6; the provenance records of the earlier editions give the details. The AI Use Disclosure in the Letter states the use of AI.",
+ "verification_limits": "The AI Use Disclosure again contains the sentence of version 1 that Markus Baumann reviewed the outputs, restored at the author's request. This record contains no evidence of a line-by-line review of the new proofs; the author has to confirm the sentence before submission. Numerical checks of proof steps are not proofs. The exact rate is a statement about large k and ideal global gates. The word count is a local estimate, not the APS length check. The statement about Theorem 3 of arXiv:2505.10080v3 has not been discussed with its authors. No APS or arXiv submission was made."
+}
