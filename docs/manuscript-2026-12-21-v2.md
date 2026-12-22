@@ -1,5 +1,7 @@
 # Manuscript version 2, revised: 21 December 2026
 
+> **Superseded on 22 December 2026** by an edition that merges these results into the title, structure, and text of version 1: see [manuscript-2026-12-22-v2.md](manuscript-2026-12-22-v2.md). The status and all numbers of theorems, equations, figures, and sections below refer to the revision of 21 December.
+
 **Title:** *Fresh Qubits Set the Memory Limit under Depolarizing Noise* (12 December: *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems*).
 
 **Status:** the current revision of version 2, on the `v2` branch, not submitted. It replaces the revision of 12 December 2026, which stays in the repository. The `main` branch keeps version 1, and the PRL submission of 19 October 2026 (temporary ID es2026oct16_693) and [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) still carry version 1.

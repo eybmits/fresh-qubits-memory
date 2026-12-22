@@ -1,32 +1,34 @@
 # Manuscript versions and source
 
-## In preparation: version 2, revised on 21 December 2026 (not submitted)
+## In preparation: version 2, 22 December 2026 (not submitted)
 
-**Fresh Qubits Set the Memory Limit under Depolarizing Noise**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien. Version 1 is titled *The Fundamental Memory Ceiling of Noisy Quantum Reservoirs*.
+**The Fundamental Memory Ceiling of Noisy Quantum Reservoirs**, by Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien. This edition keeps the title, the structure, and most of the results of version 1 and replaces its scaling law by an exact rate.
 
 On the `v2` branch, [`prl-source/`](prl-source/) holds version 2; the `main` branch keeps version 1 unchanged, and the tag `prl-submission-2026-10-19` marks the submitted state. Version 2 has not been submitted: the PRL submission and arXiv:2610.26228 below still carry version 1.
 
-The paper has 18 pages, a 6-page Letter and 12 pages of Supplemental Material. Its results hold for depolarizing noise without feedback:
+The paper has 23 pages: a Letter with End Matter (7 pages) and 16 pages of Supplemental Material. Its results hold for depolarizing noise without feedback:
 
-- **How long: an exact rate** (Theorem 1). With k fresh qubits per step, one bit survives 2^(kΛ) steps to leading order in the exponent, and no longer, whatever the size, dynamics and encoding. Λ = Σ_j q^(2j)/(1−q^(2j)) is 10.4 at q = 0.9. Classical cooling with ideal global gates attains it.
+- **How long: an exact rate** (Theorem 1). With k fresh qubits per step, one bit survives 2^(kΛ) steps to leading order in the exponent, and no longer, whatever the size, dynamics, and encoding. Λ = Σ_j q^(2j)/(1−q^(2j)) is 10.4 at q = 0.9. Classical cooling with ideal global gates attains it.
 - **Noisy gates** (Theorem 2). With one layer of two-qubit gates per step and noise on every qubit, memory is still exponential in k/(1−q), and this exponent is optimal up to a constant and a doubly logarithmic factor.
-- **Size.** Too few qubits limit the memory as well: the exact rate needs at least about 3.1k retained qubits at q = 0.9. Far beyond that, only more fresh qubits help.
+- **Size.** Too few qubits limit the memory as well: the exact rate needs at least about 3.1k retained qubits at q = 0.9, and every register that grows faster than k attains it (Theorem S12).
 - **How much.** The state holds at most kq²/(1−q²) bits about its entire past, and a shift register holds at least 72% of this.
+- **Other noise.** Entropy sinks add to the budget k. Noise biased toward dephasing leaves Theorem 1 unchanged, with q = 1 − 4p_X.
 
 Files:
 
-- [Complete PDF, 18 pages](memory_limits_prl_2026-12-21-v2.pdf): Letter and Supplemental Material.
-- [Frozen source snapshot](versions/2026-12-21-v2/canonical-source.zip) and [provenance](versions/2026-12-21-v2/provenance.json).
-- [Changes, answers to the two reviews, verification and open items](../docs/manuscript-2026-12-21-v2.md).
+- [Complete PDF, 23 pages](memory_limits_prl_2026-12-22-v2.pdf): Letter, End Matter, and Supplemental Material.
+- [Frozen source snapshot](versions/2026-12-22-v2/canonical-source.zip) and [provenance](versions/2026-12-22-v2/provenance.json).
+- [Changes, draft of the summary for the editor, verification, and open items](../docs/manuscript-2026-12-22-v2.md).
 - Earlier revisions of version 2 are kept:
+  - 21 December, 18 pages, *Fresh Qubits Set the Memory Limit under Depolarizing Noise*: [PDF](memory_limits_prl_2026-12-21-v2.pdf), [snapshot and provenance](versions/2026-12-21-v2/), [notes with answers to two reviews](../docs/manuscript-2026-12-21-v2.md);
   - 12 December, 28 pages: [PDF](memory_limits_prl_2026-12-12-v2.pdf), [snapshot and provenance](versions/2026-12-12-v2/), [notes](../docs/manuscript-2026-12-12-v2.md);
   - 11 December, 31 pages: [PDF](memory_limits_prl_2026-12-11-v2.pdf), [snapshot and provenance](versions/2026-12-11-v2/), [notes](../docs/manuscript-2026-12-11-v2.md).
 
 Before submission, the authors still need to:
 
-- review the new proofs, which the paper does not claim they have done;
-- confirm the AI disclosure in the Acknowledgments;
-- decide on a PRL resubmission or revision and an arXiv replacement, including the change of title.
+- check the new proofs line by line, which the paper does not claim they have done;
+- confirm and complete the AI Use Disclosure;
+- check the status of version 1 at PRL and decide how to send the revision, and replace the arXiv version.
 
 ## Current version: PRL submission of 19 October 2026
 

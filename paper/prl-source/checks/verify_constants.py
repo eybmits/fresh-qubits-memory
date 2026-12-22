@@ -1,6 +1,6 @@
 """Deterministic checks of the closed formulas and constants in the proofs of the current manuscript.
 
-Run from paper/prl-source/checks:  python3 verify_constants.py        (a few seconds)
+Run from paper/prl-source/checks:  python3 verify_constants.py        (about ten seconds)
 scripts/reproduce_paper.py runs this file with runpy and asserts on the dict d["worst"].  The operator inequalities
 are tested on random instances by verify_inequalities.py, the bounds and quoted numbers by ../sim/exact_rate.py --check,
 the finite registers by ../sim/collective_memory.py --check, and the constants of Theorem 2 by ../sim/noisy_gates.py
@@ -18,10 +18,15 @@ Entries of "worst" (">= 0" and "<= 0" up to rounding, "~ 0" relative error):
   descent       ~ 0   Lemma S11: A_j q^2/(1 + 2 A_j s^2) = A_{j+1}
   gauss         ~ 0   Lemma S11: E exp[-A (q z + s g)^2]
   weak_noise    ~ 0   Lambda(e^{-t}) = [ln(1/t) + gamma]/t + 1/4 + O(t): largest |remainder|/t
-  shift_series  ~ 0   Eq. (S15): entropies versus series
-  shift_ratio   >= 0  Sec. V: increments of the ratio to the cap on a grid of q
-  gate_sum      >= 0  Prop. S14: integral bound minus the sum
-  gate_integral ~ 0   Prop. S14: value of the integral
+  register_size  >= 0  Theorem S12: sqrt(N)/2 - Z, Z - 2.3, and a - t for every compression with z <= Z
+  register_gain  >= 0  Theorem S12: z^2 - y^2 - 2 kappa for every compression with z <= Z, Eq. (S16)
+  register_noise >= 0  Theorem S12: exponents of the bounds on E exp(-lambda y'), on the crossing probability, and on
+                       E exp(-A_j y'^2) minus the exact ones, from the exact law of the noise
+  register_bound >= 0  Theorem S12: log2 of the bound (S17) minus log2 p_{N,M} of the worst-case chain, M = 0..60
+  shift_series  ~ 0   Eq. (S21): entropies versus series
+  shift_ratio   >= 0  Sec. VII: increments of the ratio to the cap on a grid of q
+  gate_sum      >= 0  Prop. S15: integral bound minus the sum
+  gate_integral ~ 0   Prop. S15: value of the integral
 """
 import math
 import sys
@@ -33,6 +38,7 @@ from scipy.integrate import quad
 from scipy.stats import binom
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim"))
+import collective_memory as cm  # noqa: E402
 import exact_rate as er  # noqa: E402
 
 worst, values = {}, {}
@@ -106,7 +112,44 @@ for q in np.linspace(0.05, 0.99, 48):
 values["kappa_asymptotics"] = {k: er.kappa(k) - ((k - 2) * math.log(2) - 0.5 * math.log(4 * math.pi * (k - 2) * math.log(2)))
                                for k in (10, 100, 1000, 100000)}           # -> 0
 
-# ----------------------------------------------------------------------------------- weak noise and Sec. V
+# ----------------------------------------------------------------------------------- Theorem S12: register size
+cases = 0
+for q in (0.3, 0.5, 0.7, 0.9, 0.95):
+    s2 = 1 - q * q
+    for k in (4, 5, 8, 13, 30, 60):
+        for N in (101, 401, 1601):
+            if N < 16 * k / s2:
+                continue
+            cases += 1
+            H, root = (N - 1) // 2, math.sqrt(N)
+            aZ, Z, t, gain, epsN = cm.register_constants(N, k, q)
+            low("register_size", min(root / 2 - Z, Z - 2.3))
+            image = np.array(cm.worst_image(N, k - 3))
+            y, z = (N - 2 * np.arange(H + 1)) / root, (N - 2 * image) / root
+            low("register_size", (image[z <= Z] - t).min())
+            low("register_gain", (z ** 2 - y ** 2 - gain)[z <= Z].min())
+            a = np.unique(np.linspace(aZ, H, 40).astype(int))
+            zz = (N - 2 * a) / root
+            for f in np.linspace(0, 1, 21):                                # 0 <= lambda <= q z/s^2
+                u = f * q * zz / s2
+                exact = ((N - a) * np.log(np.cosh(u / root) - q * np.sinh(u / root))
+                         + a * np.log(np.cosh(u / root) + q * np.sinh(u / root)))
+                low("register_noise", (-q * u * zz + s2 * (1 + epsN) * u ** 2 / 2 - exact).min())
+            A = [q ** (2 * j + 2) / (1 - q ** (2 * j + 2)) / (2 * (1 + epsN)) for j in range(13)]
+            for a_, z_ in list(zip(a, zz))[::4]:
+                law, signed = cm.disagreement_law(N, int(a_), (1 - q) / 2), (N - 2 * np.arange(N + 1)) / root
+                if law[H + 1:].sum() > 0:
+                    low("register_noise", -A[0] * z_ ** 2 - math.log(law[H + 1:].sum()))
+                for j in range(12):
+                    low("register_noise", -A[j + 1] * z_ ** 2 - math.log((law * np.exp(-A[j] * signed ** 2)).sum()))
+tight = {}
+for N, k, q in ((801, 30, 0.5), (1601, 60, 0.5), (1601, 30, 0.7), (1201, 13, 0.9)):
+    bound, exact = cm.register_bounds(N, k, q, 60), np.log2(cm.crossing_probabilities(N, k - 3, q, 60))
+    low("register_bound", (bound - exact).min())
+    tight[(N, k, q)] = (round(-bound.min(), 1), round(-exact[-1], 1), round(k * er.rate(q), 1))
+values["register"] = dict(cases=cases, bits_bound_exact_leading=tight)
+
+# ----------------------------------------------------------------------------------- weak noise and Sec. VII
 for t in (0.3, 0.1, 0.03, 0.01, 1e-3):
     high("weak_noise", abs(er.rate(math.exp(-t / 2)) - (math.log(1 / t) + np.euler_gamma) / t - 0.25) / t)
 qs = np.concatenate([[0.01, 0.05], np.linspace(0.1, 0.99, 90), [0.995, 0.999]])
@@ -124,7 +167,7 @@ for q in qs:
 low("shift_ratio", np.diff(ratio).min())
 values["shift_ratio"] = dict(q=qs.tolist(), ratio=ratio, limits=[1 / (2 * math.log(2)), 2 - math.pi ** 2 / (12 * math.log(2))])
 
-# ----------------------------------------------------------------------------------- Proposition S14
+# ----------------------------------------------------------------------------------- Proposition S15
 for nu in (0.1, 0.01, 1e-3, 1e-4, 1e-5):
     B, t = 2 * math.log2(1 / nu), -2 * math.log1p(-nu)
     j = np.arange(1, int(60 / t) + 1)
@@ -140,7 +183,8 @@ for nu in (0.1, 0.01, 1e-3, 1e-4, 1e-5):
     low("gate_sum", (math.pi ** 2 / 6 / t + exact / t) - np.minimum(y / (1 - eta - y), B).sum())
 
 d = dict(worst=worst, values=values)
-SIGN = dict(closed_form=1, minimized=1, mono_law=1, mono_cross=1, compression=1, shift_ratio=1, gate_sum=1, concavity=-1)
+SIGN = dict(closed_form=1, minimized=1, mono_law=1, mono_cross=1, compression=1, shift_ratio=1, gate_sum=1, concavity=-1,
+            register_size=1, register_gain=1, register_noise=1, register_bound=1)
 TOL = dict(mono_identity=1e-14, descent=1e-12, gauss=1e-10, weak_noise=0.02, shift_series=1e-9, gate_integral=1e-9)
 
 
@@ -151,8 +195,9 @@ def passed():
 
 if __name__ == "__main__":
     for name, value in worst.items():
-        print(f"  {name:14s} {value: .3e}")
+        print(f"  {name:15s} {value: .3e}")
     print("  ratio of the shift register to the cap: %.4f (q = 0.01) ... %.4f (q = 0.999); limits %.4f and %.4f"
           % (ratio[0], ratio[-1], *values["shift_ratio"]["limits"]))
     print("  kappa_k minus its asymptotic form:", {k: round(v, 5) for k, v in values["kappa_asymptotics"].items()})
+    print("  register size, bits of 1/p (bound S17, exact chain, k Lambda):", values["register"])
     assert passed(), "a stated step fails on the grid"

@@ -4,7 +4,7 @@ Model (one time step):  X -> D_q^{(x)n} ( U [ sigma(u) (x) Tr_in X ] U^dagger ),
 where the first k qubits form the input register. The same linear map acts on states and on differences
 of states, which we use to compute trace distances between echo states.
 
-Memory depth (Eq. 3 of the main text): the smallest L such that any two input histories that agree on
+Memory depth W(eps): the smallest L such that any two input histories that agree on
 their last L inputs lead to echo states within trace distance eps. memory_depth() evaluates it over two
 kinds of history pairs,
   'single'  : the histories differ in one input, 0 versus 1, injected into a common echo state,

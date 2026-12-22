@@ -1,31 +1,12 @@
-"""Exact (non-sampled) numbers for the appendix figures and tables. Writes exact_numbers.json."""
+"""Exact (non-sampled) numbers for the supplemental figures. Writes exact_numbers.json.
+They belong to the error-correcting reservoir, the washout, and the cooling reservoir of Supplemental Secs. IV, VIII, and IX."""
 import json
 from fractions import Fraction
-from math import comb, log, ceil, floor, sqrt, exp, log2
+from math import comb, log, ceil, floor, sqrt
 import numpy as np
 from scipy.stats import binom
 
 out = {}
-
-# ---------------------------------------------------------------- constants of Theorem 1
-def consts(q):
-    a = 2 * q / (1 - q)
-    th = 2 * q * q / (1 + q * q)
-    beta = a / (2 * (1 - th))
-    log2A = (1 + 4 * q) / (1 - q)       # k-independent part of log2(1/delta), contraction with R = 2 P_*
-    alpha = -0.5 * log(1 - q * q)
-    pstar = q * q / (1 - q * q)          # log2 P_* per input qubit
-    return dict(q=q, theta=th, alpha=alpha, alpha_bits=alpha / log(2), beta=beta, log2A=log2A, pstar=pstar,
-                beta_closed=q * (1 + q * q) / ((1 - q) * (1 - q * q)))
-qs = np.linspace(0.02, 0.99, 200)
-out["const_curve"] = [consts(float(q)) for q in qs]
-out["const_table"] = []
-for q in (0.5, 0.8, 0.9, 0.95, 0.99):
-    c = consts(q)
-    c["t0_100"] = ceil(log(100) / -log(c["theta"]))
-    c["t0_1000"] = ceil(log(1000) / -log(c["theta"]))
-    c["kq"] = 3 + ceil(log(4) / c["alpha"])      # smallest k with exp(alpha (k-3)) >= 4
-    out["const_table"].append(c)
 
 # ---------------------------------------------------------------- error-correcting reservoir (repetition code)
 def p_r(r, q):
@@ -37,22 +18,10 @@ def half_life(r, q):
 def depth_rep(r, q, eps):
     lam = 1 - 2 * float(p_r(r, q))
     return log(q / eps) / -log(lam)
-out["rep_pr"] = {}
-for q in (0.8, 0.9, 0.95):
-    rs = list(range(1, 42, 2))
-    out["rep_pr"][str(q)] = dict(r=rs, exact=[float(p_r(r, q)) for r in rs],
-                                 chernoff=[(1 - q * q) ** (r / 2) for r in rs])
 out["rep_halflife_table"] = {}
 for q in (0.8, 0.9, 0.95, 0.99):
     out["rep_halflife_table"][str(q)] = {str(k): half_life(k - 2, q) for k in (3, 5, 9, 13, 17)}
 out["rep_depth_q09"] = {str(k): depth_rep(k - 2, 0.9, 1e-2) for k in range(3, 20, 2)}
-# bounds versus k at q = 0.5 (eps = 0.01)
-q = 0.5; c = consts(q)
-ks = list(range(1, 31))
-out["bounds_q05"] = dict(k=ks,
-    upper_log10=[(c["log2A"] + c["beta"] * k) * log10_2 + np.log10(log(1 / 1e-2)) for k in ks] if (log10_2 := np.log10(2)) else None,
-    rep_k=[k for k in ks if k >= 3 and (k - 2) % 2 == 1],
-    rep_depth=[depth_rep(k - 2, q, 1e-2) for k in ks if k >= 3 and (k - 2) % 2 == 1])
 
 # ---------------------------------------------------------------- washout of an initial state (U = I)
 def tv_copies(m, L, q):
@@ -110,7 +79,6 @@ for g in (0.1, 0.3, 0.5):
 out["rep_p15"] = float(p_r(15, 0.9))
 
 json.dump(out, open("exact_numbers.json", "w"))
-print("constants:", [(c["q"], round(c["alpha"], 4), round(c["beta"], 3), round(c["log2A"], 2), round(c["pstar"], 3), c["t0_100"], c["kq"]) for c in out["const_table"]])
 print("half-lives:", out["rep_halflife_table"])
 print("rep depth q=0.9 eps=0.01:", {k: round(v, 1) for k, v in out["rep_depth_q09"].items()})
 print("washout times:", list(zip(out["washout_time"]["m"], out["washout_time"]["t"]))[::6])

@@ -109,7 +109,7 @@ def shift_register(q):
 
 def log2_gate_ceiling(k, nu, eps=EPS):
     """Refined ceiling for one layer of two-qubit gates per step: backward step j costs at most
-    min{k r^j/(1-eta-r^j), 2k log2(1/nu)} bits (Proposition on noisy gates), optimized over eta at large m."""
+    min{k r^j/(1-eta-r^j), 2k log2(1/nu)} bits (Proposition S15), optimized over eta at large m."""
     r = (1 - nu) ** 2
     m = int(math.ceil(math.log(1e6 * k / nu) / -math.log(r)))
     y = r ** np.arange(1, m + 1)
@@ -209,15 +209,16 @@ def quoted(D):
     # Theorem 1: rate, factor per fresh qubit, rates of repaired copies, small k
     near(t[0.9]["rate"], 10.38, 2), near(2 ** t[0.9]["rate"] / 100, 13.3, 1), near(t[0.99]["rate"], 223, 0)
     near(t[0.9]["copies"], 1.2, 1), near(t[0.99]["copies"], 2.8, 1)
-    assert math.ceil(b["0.9"][1][0]) == 34 and math.ceil(b["0.9"][2][0]) == 49        # "it allows 2^34 and 2^49 steps"
-    # Table S1
-    for q, row in {"0.5": ((7.4, 8.4, 10.8, 16.2, 62.5), (0.4, 0.8, 2.1, 5.5, 42.1), (None, None, None, 3.1, 39.2)),
-                   "0.9": ((33.5, 48.7, 89.6, 189, 1167), (10.4, 20.8, 51.9, 135, 1038), (None, None, 9.9, 81.4, 967)),
-                   "0.99": ((402, 677, 1451, 3411, 23655), (223, 447, 1117, 2903, 22334), (None, None, 213, 1751, 20805))}.items():
+    # Table S1: upper bounds rounded up, lower bounds rounded down
+    up_, down = (lambda a, d: math.ceil(a * 10 ** d) / 10 ** d), (lambda a, d: math.floor(a * 10 ** d) / 10 ** d)
+    for q, row in {"0.5": ((7.5, 8.4, 10.9, 16.3, 62.5), (0.4, 0.8, 2.1, 5.5, 42.1), (None, None, None, 3.1, 39.2)),
+                   "0.9": ((33.5, 48.8, 89.7, 189, 1168), (10.4, 20.8, 51.9, 135, 1038), (None, None, 9.8, 81.3, 966)),
+                   "0.99": ((402, 678, 1452, 3412, 23655), (223, 447, 1117, 2903, 22334), (None, None, 213, 1751, 20805))}.items():
         for k, up, lead, low in zip((1, 2, 5, 13, 100), *row):
             u, l = log2_ceiling(k, float(q))[0], log2_lower(k, float(q)) if k >= 4 else None
-            near(u, up, 1 if up < 100 else 0), near(k * rate(float(q)), lead, 1 if lead < 100 else 0)
-            assert low is None and (l is None or l < 0) or low is not None and round(l, 1 if low < 100 else 0) == low, (q, k, l)
+            assert up_(u, 1 if up < 100 else 0) == up, (q, k, u, up)
+            near(k * rate(float(q)), lead, 1 if lead < 100 else 0)
+            assert low is None and (l is None or l < 0) or low is not None and down(l, 1 if low < 100 else 0) == low, (q, k, l)
     near(log2_ceiling(100, 0.9)[0] / 100, 11.7, 1), near(log2_ceiling(1000, 0.9)[0] / 1000, 10.8, 1)
     near(b["0.9"][1000000][0] / 1e6, 10.39, 2)
     # size: retained qubits needed for the rate, 8 retained qubits, one idle qubit
@@ -225,17 +226,25 @@ def quoted(D):
     assert 4.6e8 < 2 ** log2_size(8, 0.9) <= 4.7e8
     assert math.ceil(2 ** log2_size(1, 0.9)) == 47 and 1 + max(l for l in range(200) if 0.9 ** (l + 1) > EPS) == 43
     # information
-    near(t[0.9]["cap"], 4.26, 2), near(1 - h2(0.01), 0.919, 3), near(100 * D["inputs_per_bit_q09"], 21.6, 1)
+    near(t[0.9]["cap"], 4.26, 2), near(2 * t[0.9]["cap"], 8.5, 1), near(1 - h2(0.01), 0.919, 3), near(100 * D["inputs_per_bit_q09"], 21.6, 1)
     near(t[0.9]["shift"] / t[0.9]["cap"], 0.80, 2)
+    assert t[0.9]["shift"] / t[0.9]["cap"] >= 0.79                                            # Letter: "at least 79%"
     near(shift_register(1e-3) / 1e-6, 0.72, 2), near(t[0.999]["shift"] / t[0.999]["cap"], 0.81, 2)
     # linear capacity of the shift register for one copy, sum_j q^(2j) per input qubit, relative to 2 ln 2 q^2/(1-q^2)
     near(sum(0.9 ** (2 * j) for j in range(1, 400)) / (2 * math.log(2) * t[0.9]["cap"]), 0.72, 2)
     # repaired copies: half-lives, memory depth at k = 5, copies without a vote
     flip = lambda n, p: sum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(n // 2 + 1, n + 1))
     half = lambda q, k: math.log(2) / -math.log1p(-2 * flip(k - 2, (1 - q) / 2))
-    assert [round(half(0.9, k), 1 if k == 3 else 0) for k in (3, 5, 9, 13)] == [6.6, 47, 1790, 59740], [half(0.9, k) for k in (3, 5, 9, 13)]
-    assert math.ceil(math.log(0.9 / EPS) / -math.log1p(-2 * flip(3, 0.05))) == 309    # Eq. (S-rep), one copy
+    assert [math.floor(half(0.9, k)) for k in (3, 5, 9, 13)] == [6, 47, 1790, 59739], [half(0.9, k) for k in (3, 5, 9, 13)]
+    assert 1.85e6 < half(0.9, 17) < 1.95e6 and math.floor(half(0.99, 5)) == 4636 and 1.35e14 < half(0.99, 17) < 1.45e14
+    near(half(0.9, 5) / half(0.9, 3), 7.2, 1), near(half(0.9, 17) / half(0.9, 15), 5.6, 1), near(1 / 0.19, 5.3, 1)     # Fig. S1(b)
+    assert all(half(q, k) >= (1 - q * q) ** (-(k - 2) / 2) / 4 for q in (0.5, 0.9, 0.99) for k in range(3, 20, 2) if flip(k - 2, (1 - q) / 2) <= 0.25)
+    small = next(r for r in json.load(open(HERE / "collective_memory.json"))["finite_q09"] if r["N"] == 6401 and r["k"] == 4)
+    assert small["W"] == 989, small["W"]                                                     # Letter: k = 4 against 8 steps (Ising)
+    assert math.ceil(math.log(0.9 / EPS) / -math.log1p(-2 * flip(3, 0.05))) == 309    # Eq. (S11), one copy
     assert copies_depth_exact(3, 0.9, EPS) == 316                                            # all qubits read out
+    deep = math.log(0.9 / EPS) / -math.log1p(-2 * flip(13, 0.05))
+    assert 2e6 < deep < 2.3e6, deep                                                           # k = 15: "two million"
     unrepaired = lambda L: 0.5 * sum(math.comb(13, j) * abs(x ** j * y ** (13 - j) - y ** j * x ** (13 - j))
                                      for x, y in [((1 + 0.9 ** L) / 2, (1 - 0.9 ** L) / 2)] for j in range(14))
     assert next(L for L in range(1, 200) if unrepaired(L + 1) <= EPS) == 53, "copies without a vote"

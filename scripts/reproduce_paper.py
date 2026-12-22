@@ -36,8 +36,8 @@ import time
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "paper" / "prl-source"
 # Since the revision of 21 December 2026, file names and figure numbers agree.
-MAIN_FIGURES = ["fig1.pdf", "fig2.pdf", "fig3.pdf"]
-SUPPLEMENTAL_FIGURES = ["figS1.pdf", "figS2.pdf"]
+MAIN_FIGURES = ["fig1.pdf", "fig2.pdf", "fig3.pdf", "fig4.pdf"]                 # Fig. 4 is in the End Matter
+SUPPLEMENTAL_FIGURES = [f"figS{number}.pdf" for number in range(1, 7)]
 FIGURES = MAIN_FIGURES + SUPPLEMENTAL_FIGURES
 MAIN = "memory_limits_prl"
 
@@ -160,13 +160,13 @@ np.testing.assert_allclose(d["depolarize_all"](np.diag([1., 0.]), 1, .9),
         ([sys.executable, "collective_memory.py", "--check"], sim),
         # the operator inequalities behind the upper bounds, on random instances
         ([sys.executable, "verify_inequalities.py"], checks),
-        # closed formulas and constants in the proofs
+        # closed formulas and constants in the proofs, every step of the bound on the register size
         ([sys.executable, "verify_constants.py"], checks),
         # exact rate, explicit bounds, Table S1, size limit, information law, and all numbers quoted about them
         ([sys.executable, "exact_rate.py", "--check"], sim),
         # noisy gates: vote, corruption rule under injected faults, constants of Theorem 2, stored runs
         ([sys.executable, "noisy_gates.py", "--check"], sim),
-        # simulator of the standard reservoirs, and the numbers quoted from its supplied data
+        # simulator of the standard reservoirs; the numbers quoted from its supplied data, washout, cooling reservoir
         ([sys.executable, "-c", simulator], sim),
         ([sys.executable, "quoted_numbers.py"], sim),
     ]
@@ -193,7 +193,8 @@ def make_figures(runner, source):
     run_parallel([
         partial(tikz_figure, 1, "fig1a"),
         partial(runner.run, [sys.executable, "fig2.py"], figures, ["fig2.pdf"]),
-        partial(tikz_figure, 3, "fig3c"),
+        partial(tikz_figure, 3, "fig3bc"),
+        partial(tikz_figure, 4, "fig4c"),
         partial(runner.run, [sys.executable, "figS.py"], figures, SUPPLEMENTAL_FIGURES),
     ])
     copied = {}

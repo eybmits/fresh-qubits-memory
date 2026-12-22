@@ -15,7 +15,7 @@
 \node[align=center,inner sep=0pt] at (1.996,0.491) {target of the forecast:\\[1pt]$y_{t+1}=0.7\,u_t+0.3\,u_{t-100}$};
 % =================================================================================== panel b
 \def\XB{4.072}\def\SB{1.105}
-\node[ttl] at (\XB,5.856) {\textbf{b}\enspace Memory with fresh qubits};
+\node[ttl] at (\XB,5.856) {\textbf{b}\enspace Quantum reservoir computer};
 % legend bottom (y = 0.06) stays 0.06 cm above the bottom edge: shift y by 0.06 (1 - s)
 \begin{scope}[shift={(\XB,{0.06*(1-\SB)})},scale=\SB]
 % ------------------------------------------------------------------ geometry
@@ -38,7 +38,7 @@
 \foreach \s in {\sA,\sB} {
   \path[iblk] ({\s+0.30},{\yA+0.15}) rectangle ({\s+0.62},{\yB-0.15});
   \Blk{\s+1.05}{\yA}{\yB} \Blk{\s+1.05}{\yC}{\yD} \Blk{\s+1.05}{\yE}{\yF}
-  \Blk{\s+1.45}{\yB}{\yC} \Blk{\s+1.45}{\yD}{\yE} \Blk{\s+1.45}{\yF}{\yF-0.38}
+  \Blk{\s+1.45}{\yB}{\yC} \Blk{\s+1.45}{\yD}{\yE}
   \foreach \y in {\yA,\yB,\yC,\yD,\yE,\yF} {\Nbx{\s+1.97}{\y}}
 }
 \end{scope}
@@ -87,7 +87,7 @@
 \path[legbox] (4.12,0.06) rectangle (8.17,0.84);
   \draw[wire] (4.25,0.62) -- (4.73,0.62); \draw[wire] (4.25,0.28) -- (4.73,0.28);
   \path[ublk] (4.35,0.75) rectangle (4.63,0.15);
-  \node[anchor=west,align=left,inner sep=0pt] at (4.85,0.45) {unitary $U$ on all qubits,\\any structure};
+  \node[anchor=west,align=left,inner sep=0pt] at (4.85,0.45) {reservoir unitary $U$ on all\\qubits, any structure};
 \path[legbox] (8.35,0.06) rectangle (12.45,0.84);
   \draw[wire] (8.48,0.45) -- (8.92,0.45);
   \path[nbox] (8.605,0.355) rectangle (8.795,0.545);

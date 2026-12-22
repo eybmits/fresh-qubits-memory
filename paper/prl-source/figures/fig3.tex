@@ -1,69 +1,53 @@
-% Fig. 3: a memory built from noisy two-qubit gates.  Panel a, the vote that renews one data qubit, and panel b, the
-% random wiring of one generation, are drawn here; panel c (matplotlib PDF, fig3c.py) is included at 100%.
-% Width 7.05 in = 17.907 cm, height 2.10 in = 5.334 cm.  Titles sit 10.4 bp = 0.367 cm below the top.
+% Fig. 3: panel a (circuit, drawn here) and panels b, c (fig3bc.pdf from matplotlib, included at 100%).
+% Width 7.05 in = 17.907 cm, height 2.05 in = 5.207 cm. Panel a is 2.65 in = 6.731 cm wide.
+% Titles sit 0.367 cm below the top edge, as in the matplotlib panels.
 \documentclass[border=0pt]{standalone}
 \input{tikzstyle}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\useasboundingbox (0,0) rectangle (17.907,5.334);
-\node[anchor=north east,inner sep=0pt,outer sep=0pt] at (17.907,5.334) {\includegraphics{fig3c.pdf}};
-% =================================================================================== panel a: one vote
-\node[ttl] at (0,4.967) {\textbf{a}\enspace Renewal of one data qubit};
-\def\yA{4.38}\def\yB{3.92}\def\yC{3.46}\def\yD{2.68}\def\yE{2.22}
-\def\xs{1.72}\def\dx{0.66}\def\xe{6.72}
-\foreach \y in {\yA,\yB,\yC} \draw[wire,cBlueDark] (\xs,\y) -- (\xe,\y);
-\foreach \y in {\yD,\yE} \draw[wire,cPurpleDark] (\xs,\y) -- (\xe,\y);
-% three rounds of two controlled phases: parent a on both fresh qubits
-\newcommand{\Cph}[3]{\draw[line width=0.75pt,cInk] (#1,#2) -- (#1,#3);
-  \fill[cInk] (#1,#2) circle[radius=1.55pt]; \fill[cInk] (#1,#3) circle[radius=1.55pt];}
-\foreach \l/\yp/\yt in {0/\yA/\yD,1/\yA/\yE,2/\yB/\yD,3/\yB/\yE,4/\yC/\yD,5/\yC/\yE}
-  {\Cph{\xs+0.30+\dx*\l}{\yp}{\yt}}
-% inverse Fourier transform
-\path[ublk] ({\xs+0.30+6*\dx-0.19},{\yE-0.17}) rectangle ({\xs+0.30+6*\dx+0.19},{\yD+0.17});
-\node[text=white,inner sep=0pt] at ({\xs+0.30+6*\dx},{0.5*\yD+0.5*\yE}) {$F^\dagger$};
-% noise after every layer
-\foreach \l in {0,...,6} \foreach \y in {\yA,\yB,\yC,\yD,\yE}
-  {\path[nbox] ({\xs+0.30+\dx*\l+0.33-0.075},{\y-0.075}) rectangle ({\xs+0.30+\dx*\l+0.33+0.075},{\y+0.075});}
-% labels
-\draw[brc] ({\xs-0.08},{\yC-0.12}) -- ({\xs-0.08},{\yA+0.12}) node[midway,left=2.6pt,align=right,text=cBlueDark] {three old\\data qubits};
-\draw[brc] ({\xs-0.08},{\yE-0.12}) -- ({\xs-0.08},{\yD+0.12}) node[midway,left=2.6pt,align=right,text=cPurpleDark] {two fresh\\qubits $\ket+$};
-\foreach \y in {\yA,\yB,\yC,\yE} {\Discard{\xe}{\y}}
-\draw[arr,cBlueDark,line width=0.9pt] (\xe,\yD) -- ({\xe+0.42},\yD);
-\node[anchor=west,align=left,inner sep=0pt,text=cBlueDark] at ({\xe+0.50},\yD) {majority:\\new data};
-\node[anchor=west,align=left,inner sep=0pt] at ({\xe+0.28},\yB) {leave};
-\draw[brc,decoration={mirror}] ({\xs+0.12},1.94) -- ({\xs+0.30+5*\dx+0.14},1.94)
-  node[midway,below=2.4pt,align=center] {three rounds: count the ones};
-\node[anchor=north,inner sep=0pt] at ({\xs+0.30+6*\dx+0.02},1.80) {read};
-% legend
-\path[legbox] (0.06,0.10) rectangle (3.74,0.92);
-  \path[nbox] (0.24,0.415) rectangle (0.43,0.605);
-  \node[anchor=west,align=left,inner sep=0pt] at (0.60,0.51) {noise on every qubit\\after every layer of gates};
-\path[legbox] (3.94,0.10) rectangle (8.02,0.92);
-  \draw[line width=0.75pt,cInk] (4.17,0.34) -- (4.17,0.68);
-  \fill[cInk] (4.17,0.34) circle[radius=1.55pt]; \fill[cInk] (4.17,0.68) circle[radius=1.55pt];
-  \node[anchor=west,align=left,inner sep=0pt] at (4.40,0.51) {controlled phase, $i$ on the\\upper, $-1$ on the lower qubit};
-% =================================================================================== panel b: random wiring
-\begin{scope}[shift={(8.62,0)}]
-\node[ttl] at (0,4.967) {\textbf{b}\enspace Random wiring};
-\def\yo{3.92}\def\yn{2.22}\def\st{0.425}
-% parents of new qubit i in rounds 1, 2, 3
-\foreach \i/\pa/\pb/\pc in {0/5/1/3,1/0/2/4,2/1/4/0,3/4/0/7,4/2/5/1,5/7/3/6,6/3/6/2,7/6/7/5}
-  \foreach \p in {\pa,\pb,\pc} {\draw[line width=0.5pt,cGreyLight] ({\st*\p+0.12},\yo) -- ({\st*\i+0.12},\yn);}
-\foreach \p/\i in {2/4,2/1,2/6,5/4,5/0,5/7} {\draw[line width=0.85pt,cRed] ({\st*\p+0.12},\yo) -- ({\st*\i+0.12},\yn);}
-\foreach \p in {0,1,3,4,6,7} \path[draw=white,line width=0.5pt,fill=cBlue] ({\st*\p+0.12},\yo) circle[radius=0.105];
-\foreach \p in {2,5} \path[draw=white,line width=0.5pt,fill=cRed] ({\st*\p+0.12},\yo) circle[radius=0.105];
-\foreach \i in {0,1,2,5,6,7} \path[draw=white,line width=0.5pt,fill=cBlue] ({\st*\i+0.12},\yn) circle[radius=0.105];
-\foreach \i in {3,4} \path[draw=white,line width=0.5pt,fill=cRed] ({\st*\i+0.12},\yn) circle[radius=0.105];
-\node[anchor=base west,inner sep=0pt] at (0,4.33) {old data};
-\node[anchor=base west,inner sep=0pt] at (0,1.70) {new data};
-\draw[line width=0.6pt,cRedDark] ({\st*3+0.12},{\yn-0.15}) -- ({\st*3+0.12},1.36);
-\node[anchor=north east,inner sep=1.5pt,text=cRedDark] at ({\st*3+0.22},1.38) {fault};
-\draw[line width=0.6pt,cRedDark] ({\st*4+0.12},{\yn-0.15}) -- ({\st*4+0.12},1.36);
-\node[anchor=north west,inner sep=1.5pt,align=left,text=cRedDark] at ({\st*4-0.02},1.38) {two corrupted\\parents};
-\path[draw=white,line width=0.5pt,fill=cBlue] (0.12,0.36) circle[radius=0.105];
-\node[anchor=west,inner sep=0pt] at (0.32,0.36) {exact};
-\path[draw=white,line width=0.5pt,fill=cRed] (1.36,0.36) circle[radius=0.105];
-\node[anchor=west,inner sep=0pt] at (1.56,0.36) {corrupted};
+\useasboundingbox (0,0) rectangle (17.907,5.207);
+\node[anchor=north west,inner sep=0pt,outer sep=0pt] at (6.731,5.207) {\includegraphics{fig3bc.pdf}};
+\node[ttl] at (0,4.840) {\textbf{a}\enspace Error-correcting reservoir};
+\begin{scope}[shift={(0.16,0)}]
+\def\yc{3.86}\def\yb{3.54}\def\ya{3.16}\def\yaa{2.84}\def\yab{2.52}\def\yx{1.98}\def\yxa{1.66}\def\yxb{1.34}
+\def\xw{2.40}\def\xn{4.18}\def\xd{4.55}
+% reservoir unitary U = write + swap (blue background), input register (purple background)
+\fill[cBlueFill,rounded corners=2.5pt] (2.10,1.10) rectangle (3.84,4.08);
+\node[text=cBlueDark,anchor=south] at (2.97,4.10) {$U$};
+\fill[cPurpleFill,rounded corners=2.5pt] (1.28,2.36) rectangle (1.94,4.08);
+\node[text=cPurpleDark,anchor=south] at (1.61,4.10) {input register};
+\node[anchor=east] at (1.92,\yc) {$\ket{c}$};
+\node[anchor=east] at (1.92,\yb) {$\ket{b}$};
+\foreach \y in {\ya,\yaa,\yab} \node[anchor=east] at (1.92,\y) {$\ket{0}$};
+\foreach \y in {\yc,\yb,\ya,\yaa,\yab} \draw[wire] (1.94,\y) -- (\xd,\y);
+\foreach \y in {\yx,\yxa,\yxb} \draw[wire] (1.28,\y) -- (4.80,\y);
+\foreach \y in {\yx,\yxa,\yxb} \draw[wire,-{Stealth[length=2.8pt,width=2.6pt]}] (4.70,\y) -- (4.92,\y);
+% write gate: F of the memory content (or the bit b) into the ancillas
+\draw[line width=0.7pt,cBlueDark] (\xw,\yxb) -- (\xw,\yc);
+\foreach \y in {\yx,\yxa,\yxb,\yc,\yb} \fill[cBlueDark] (\xw,\y) circle (1.6pt);
+\foreach \y in {\ya,\yaa,\yab} {\draw[cBlueDark,line width=0.7pt,fill=white] (\xw,\y) circle (0.09);
+  \draw[cBlueDark,line width=0.7pt] ({\xw-0.09},\y) -- ({\xw+0.09},\y) (\xw,{\y-0.09}) -- (\xw,{\y+0.09});}
+\node[draw=cBlueDark,line width=0.6pt,fill=white,rounded corners=1.2pt,inner sep=1.4pt] at (\xw,2.25) {$F$};
+% swaps of ancillas and memory qubits
+\foreach \sx/\sa/\sm in {2.98/3.16/1.98,3.26/2.84/1.66,3.54/2.52/1.34}{
+  \draw[line width=0.7pt,cBlueDark] (\sx,\sa) -- (\sx,\sm);
+  \foreach \y in {\sa,\sm} \draw[line width=0.95pt,cBlueDark] ({\sx-0.065},{\y-0.065}) -- ({\sx+0.065},{\y+0.065})
+    ({\sx-0.065},{\y+0.065}) -- ({\sx+0.065},{\y-0.065});}
+% noise on every qubit
+\foreach \y in {\yc,\yb,\ya,\yaa,\yab,\yx,\yxa,\yxb} \path[nbox] ({\xn-0.095},{\y-0.095}) rectangle ({\xn+0.095},{\y+0.095});
+% discard of the input register at the next input injection
+\foreach \y in {\yc,\yb,\ya,\yaa,\yab} {\Discard{\xd}{\y}}
+\draw[brc] (4.80,{\yc+0.12}) -- (4.80,{\yab-0.12})
+  node[midway,right=2.4pt,align=left,text=cPurpleDark]{discarded:\\old copies\\leave};
+\draw[brc] (5.04,{\yx+0.12}) -- (5.04,{\yxb-0.12})
+  node[midway,right=2.4pt,align=left]{refreshed\\copies};
+\draw[brc] (1.22,{\yxb-0.12}) -- (1.22,{\yx+0.12})
+  node[midway,left=2.4pt,align=right]{memory,\\$r$ qubits};
+% column labels
+\node[text=cBlueDark,anchor=base] at (\xw,0.80) {write};
+\node[text=cBlueDark,anchor=base] at (3.26,0.80) {swap};
+\node[text=cRedDark,anchor=base] at (\xn,0.80) {noise};
 \end{scope}
+\node[align=left,anchor=south west,inner sep=0pt] at (0.0,0.02) {$F=\mathrm{maj}(v)$ for a blank input ($c=0$),\\$F=b$ to store the bit $b$ ($c=1$)};
 \end{tikzpicture}
 \end{document}

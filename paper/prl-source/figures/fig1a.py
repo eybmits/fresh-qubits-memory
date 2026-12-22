@@ -34,7 +34,7 @@ ya = 1.27                                   # height of the dimension arrow
 for tt in (tnow - lagT, tnow):              # dimension lines from the two inputs up to the arrow
     ax.plot([tt, tt], [u[tt] + 0.06, ya + 0.07], ls=(0, (2, 1.6)), lw=0.75, color=PURPLE, zorder=1)
     ax.plot(tt, u[tt], "o", ms=5, color=PURPLE, mec="white", mew=0.8, zorder=5)
-label(ax, tnow - lagT - 4, u[tnow - lagT] + 0.04, r"$u_{t-100}$", color=PURPLE_DARK, ha="right", va="bottom")
+label(ax, tnow - lagT + 4, 1.06, r"$u_{t-100}$", color=PURPLE_DARK, ha="left", va="bottom")
 label(ax, tnow - 4, u[tnow] + 0.04, r"$u_{t}$", color=PURPLE_DARK, ha="right", va="bottom")
 ax.annotate("", xy=(tnow - lagT, ya), xytext=(tnow, ya),
             arrowprops=dict(arrowstyle="<|-|>", lw=0.8, color=INK, shrinkA=0, shrinkB=0, mutation_scale=6))

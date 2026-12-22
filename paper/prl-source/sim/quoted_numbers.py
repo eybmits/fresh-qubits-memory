@@ -1,6 +1,8 @@
-"""Print every simulation number quoted in the Letter and the Supplemental Material, from the result files."""
+"""Print the simulation numbers quoted in the Letter and the Supplemental Material, from the result files, and assert
+the statements of the text about them, about the washout, and about the cooling reservoir (Secs. VIII, IX, and X)."""
 import json, os
 import numpy as np
+from scipy.stats import binom
 
 R = json.load(open("results_main.json"))
 C = json.load(open("results_cold.json"))
@@ -58,7 +60,7 @@ if os.path.exists("validate_pairs.json"):
     print(f"== validation: largest gain of the extended set of history pairs: {max(gain)} time steps "
           f"over {len(V)} realizations (gains: {sorted(set(gain))})")
 
-# ---------------------------------------------------------------------- statements of the Letter and Supplemental Sec. VIII
+# ---------------------------------------------------------------------- statements of the Letter and Supplemental Sec. X
 mean = lambda L, **kw: m(get(L, **kw))
 idle = 1 + max(l for l in range(1000) if 0.9 ** (l + 1) > 0.01)                          # an idle qubit: 43 steps
 assert idle == 43 and max(max(e["W"]) for e in R + C + T) < idle, "a reservoir beats the idle qubit at q = 0.9"
@@ -75,4 +77,41 @@ for model in ("ising", "haar"):                                                 
 tau = {e["tau"]: m(e) for e in T}
 assert all(16 <= v <= 23 for t, v in tau.items() if t >= 1), tau                         # J dt from 1 to 30
 assert len(V) == 24 and max(gain) <= 1
-print("== all statements about standard reservoirs hold for the supplied data")
+per_k = lambda L, model, ks: [round(mean(L, model=model, n=8, k=k)) for k in ks]
+assert per_k(R, "ising", (1, 2, 3, 4)) == [18, 13, 10, 8] and per_k(C, "ising", (2, 3, 4)) == [11, 8, 6]
+assert per_k(R, "haar", (1,)) == [4] and per_k(C, "haar", (2, 3, 4)) == [4, 3, 3]
+quiet = {e["model"]: e["W"] for e in N if e["q"] == 1}                                   # the noiseless limit
+assert sorted(quiet["ising"])[0] == 75 and sorted(quiet["ising"])[4:] == [118, 539] and set(quiet["haar"]) == {13}
+assert cnt == {"history": 94, "single": 5, "tie": 81}, cnt
+wash = lambda L, key: max(max(np.atleast_1d(w[key])) for e in L for w in e["washout"])
+assert wash(R + C + T, "steps") == 130 and wash(N, "steps") == 2360 and wash(R + C + T + N, "residual") <= 1e-6
+
+# ---------------------------------------------------------------------- washout of copies and cooling reservoir, recomputed
+def tv(m, L, q=0.9):
+    """Trace distance after L steps between m qubits that started in |0...0> and in |1...1> (Sec. VIII)."""
+    a, j = (1 + q ** L) / 2, np.arange(m + 1)
+    return 0.5 * np.abs(binom.pmf(j, m, a) - binom.pmf(j, m, 1 - a)).sum()
+
+
+E = json.load(open("exact_numbers.json"))
+for m_, t_ in list(zip(E["washout_time"]["m"], E["washout_time"]["t"]))[::6]:
+    assert tv(m_, t_) <= 0.01 < tv(m_, t_ - 1), (m_, t_)
+    low, high = np.log(m_ * 0.99 / 2) / (-2 * np.log(0.9)), np.ceil(np.log(np.sqrt(m_) / 0.01) / -np.log(0.9))
+    assert low <= t_ <= high, (m_, low, t_, high)
+
+
+def vote_error(n, q=0.9, g=0.3):
+    """Error p_f of the cooling reservoir (Sec. IX) from exact binomial tails, for the best cooling time t_c."""
+    p, qg, best = (1 - q) / 2, q * (1 - g), 1.0
+    for tc in range(1, 60):
+        mu, r = p / (1 - qg) + qg ** tc * (1 - p / (1 - qg)), (n - 2) // (tc + 1)
+        if mu < 0.5 and r >= 1:
+            cut = int(np.ceil((p + qg / 2) * r - 1e-12))
+            best = min(best, max(binom.sf(cut - 1, r, p + qg * mu), binom.cdf(cut - 1, r, p + qg * (1 - mu))))
+    return best
+
+
+assert all(vote_error(n) > 1e-6 for n in range(4, 1010)) and vote_error(1010) < 1e-6      # the smallest register
+p15 = binom.sf(7, 15, 0.05)                                                              # 32 qubits, 17 of them input qubits
+assert 1.8e-7 <= p15 < 1.85e-7, p15
+print("== all statements about standard reservoirs, the washout, and the cooling reservoir hold")

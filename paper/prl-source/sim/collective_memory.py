@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The collective memory of Theorem S7: rates, exact finite-register bounds, and their validation.
+"""The collective memory of Theorems S7 and S12: rates, exact finite-register bounds, and their validation.
 
 Writes collective_memory.json (read by figures/fig2.py and figures/figS.py) and prints every number the Letter
 and the Supplemental Material quote about the collective memory.
@@ -39,7 +39,7 @@ fast within-side time scale instead of the slow time scale of crossings.
 
 Units: rates in bits per fresh qubit; W in time steps; eps = 0.01 unless stated.  Numeric precision: NumPy
 float64 for the chains (binomial laws from scipy.stats.binom), mpmath with 50 digits for Theorem S7.
-The theorem numbers refer to the manuscript of 21 December 2026.  The "ceiling" computed here is the one-step upper bound
+The theorem numbers refer to the manuscript of 22 December 2026.  The "ceiling" computed here is the one-step upper bound
 of the version of 12 December 2026; it is valid but weaker than Theorem S4, which exact_rate.py evaluates.
 No randomness is used.
 """
@@ -63,7 +63,7 @@ EPS = 0.01
 
 # ============================================================================== rates (bits per fresh qubit)
 def copies_rate(q):
-    """Repaired copies, Supplemental Sec. VI: alpha_q / ln 2 = (1/2) log2 1/(1-q^2)."""
+    """Error-correcting reservoir (repaired copies), Supplemental Sec. IV: alpha_q / ln 2 = (1/2) log2 1/(1-q^2)."""
     return 0.5 * math.log2(1.0 / (1.0 - q * q))
 
 
@@ -117,7 +117,7 @@ def upper_bound_log10W(k, q, eps=EPS):
 
 # ============================================================================== Theorem S7: the collective memory
 def theorem_bound(k, q, eps=EPS, dps=50):
-    """Theorem S7: W_{q,k}(eps) >= ceil((1-eps) exp(kappa Lambda(q^2))) - 1 for k >= 4, kappa = x_k^2/2,
+    """Theorem S7: W_{q,k}(eps) >= ceil((1-eps) exp(kappa Lambda(q^2))) - 1 for k >= 4, kappa = y_k^2/2 (x_k in this file),
     with x_k solving PhiBar(x_k) = 2^-(k-2) (standard Gaussian tail).  Returns a dict with the exact integer W."""
     with mpm.workdps(dps):
         t = mpm.mpf(2) ** (-(k - 2))
@@ -146,7 +146,7 @@ def theorem_curve(q, kmin=4.0, kmax=16.0, step=0.05, eps=EPS):
     return ks, np.log10(1 - eps) + xs ** 2 / 2 * L / math.log(10)
 
 
-# ============================================================================== repaired copies (Supplemental Sec. VI)
+# ============================================================================== error-correcting reservoir, that is, repaired copies (Supplemental Sec. IV)
 def copies_pr(r, q):
     """Per-step error of a majority of r copies: Pr[Bin(r, p) > r/2], p = (1-q)/2."""
     p = (1 - q) / 2
@@ -154,7 +154,7 @@ def copies_pr(r, q):
 
 
 def copies_depth(r, q, eps=EPS):
-    """Memory depth of repaired copies read out on one qubit (as in Fig. 4b): ln(q/eps) / -ln(1 - 2 p_r)."""
+    """Memory depth of repaired copies read out on one qubit (as in Fig. 3b): ln(q/eps) / -ln(1 - 2 p_r)."""
     return math.log(q / eps) / -math.log1p(-2 * copies_pr(r, q))
 
 
@@ -258,9 +258,50 @@ def worst_case_rate(N, kp, q, rel_tol=1e-13, stable=20, max_iter=20000, keep=Fal
 
 
 def depth_from_rate(pN, eps=EPS):
-    """W(eps) >= ceil((1-eps)/(2 p_N)) - 1 (Corollary of the domination); float above 2^52."""
+    """W(eps) >= ceil((1-eps)/(2 p_N)) - 1 (Proposition S9); float above 2^52."""
     X = (1 - eps) / (2 * pN)
     return float(math.ceil(X) - 1) if X < 2 ** 52 else X - 1
+
+
+# ============================================================================== Theorem S12: how large the register must be
+def register_constants(N, k, q):
+    """Quantities of the proof of Theorem S12: the distance a_Z and the polarization Z of the cap, the number t of terms
+    kept in R(a), the gain 2 kappa of a compression, Eq. (S16), and the relative error epsilon_N of the Gaussian tails."""
+    s2, root = 1 - q * q, math.sqrt(N)
+    a = math.floor((N - math.sqrt(2 * k * math.log(2) / s2 * N)) / 2)
+    Z = (N - 2 * a) / root
+    gain = (2 * (k - 3) * math.log(2) - 2 * math.log(4 * Z) - 8 - 16 / Z ** 2
+            - (2 * math.log(2) - 1) * (Z + 4 / Z) ** 4 / N)
+    return a, Z, math.ceil(root / Z), gain, Z * Z / N * (2 * q * q / (3 * s2) + q * q / (18 * s2 ** 3))
+
+
+def register_bounds(N, k, q, steps):
+    """log2 of the bound (S17) on p_{N,M} for M = 0..steps, valid for odd N >= 16 k/(1-q^2) and k >= 4."""
+    if N % 2 == 0 or N < 16 * k / (1 - q * q) or k < 4:
+        raise ValueError("Theorem S12 needs k >= 4 and an odd N >= 16 k/(1-q^2)")
+    gain, eps_N = register_constants(N, k, q)[3:]
+    x = (q * q) ** np.arange(1, steps + 2)
+    return np.arange(steps + 1) - gain / (2 * math.log(2) * (1 + eps_N)) * np.cumsum(x / (1 - x))
+
+
+def crossing_probabilities(N, kp, q, steps):
+    """p_{N,M} for M = 0..steps: probability that the worst-case chain, started at the largest distance, crosses at its
+    step M + 1.  An independent implementation of the iteration in worst_case_rate."""
+    h, p = (N - 1) // 2, (1 - q) / 2
+    image = worst_image(N, kp)
+    kinds = sorted(set(image))
+    index = {a: i for i, a in enumerate(kinds)}
+    fold = np.minimum(np.arange(N + 1), N - np.arange(N + 1))
+    laws = [disagreement_law(N, a, p) for a in kinds]
+    flip = np.array([law[h + 1:].sum() for law in laws])
+    move = np.array([np.bincount(fold, weights=law, minlength=h + 1) for law in laws])
+    group, v, out = np.array([index[a] for a in image]), np.zeros(h + 1), []
+    v[h] = 1.0
+    for _step in range(steps + 1):
+        after = np.bincount(group, weights=v, minlength=len(kinds))
+        out.append(float(after @ flip))
+        v = after @ move
+    return np.array(out)
 
 
 # ============================================================================== true dynamics on all 2^N strings

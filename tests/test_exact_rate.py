@@ -68,6 +68,39 @@ class ExactRateTests(unittest.TestCase):
         big = cm.worst_case_rate(6401, 2, 0.9)["pN"]
         self.assertGreater(math.log2(0.99 / (2 * big)), er.log2_lower(5, 0.9))
 
+    def test_noise_biased_toward_dephasing_acts_like_weaker_depolarizing_noise(self):
+        # density matrix of the error-correcting reservoir (k = r + 2) under Pauli noise with p_X = p_Y < p_Z: a stored
+        # bit decays exactly as under D_q with q = 1 - 4 p_X, although the noise is much stronger
+        flip, pz = 0.025, 0.6
+        q, X, Z = 1 - 4 * flip, np.array([[0, 1], [1, 0]], complex), np.diag([1.0, -1.0]).astype(complex)
+        for r in (1, 3):
+            n, k = 2 * r + 2, r + 2
+            U = np.zeros((2 ** n, 2 ** n))
+            for index in range(2 ** n):                            # |z, c, b, v> -> |v, c, b, z + F(v)>
+                bits = [index >> (n - 1 - j) & 1 for j in range(n)]
+                z, c, b, v = bits[:r], bits[r], bits[r + 1], bits[r + 2:]
+                F = b if c else int(2 * sum(v) > r)
+                U[int("".join(map(str, v + [c, b] + [a ^ F for a in z])), 2), index] = 1
+
+            def step(state, c, b):
+                injected = np.zeros((2 ** k, 2 ** k))
+                injected[2 * c + b, 2 * c + b] = 1
+                rest = state.reshape(2 ** k, 2 ** (n - k), 2 ** k, 2 ** (n - k)).trace(axis1=0, axis2=2)
+                state = U @ np.kron(injected, rest) @ U.T
+                for j in range(n):
+                    ops = [np.kron(np.kron(np.eye(2 ** j), P), np.eye(2 ** (n - 1 - j))) for P in (X, X @ Z, Z)]
+                    state = (1 - 2 * flip - pz) * state + sum(p * P @ state @ P.conj().T for p, P in zip((flip, flip, pz), ops))
+                return state
+
+            start = np.zeros((2 ** n, 2 ** n), complex)
+            start[0, 0] = 1                                        # any state: storing overwrites the memory
+            difference = step(start, 1, 0) - step(start, 1, 1)
+            lam = 1 - 2 * cm.copies_pr(r, q)
+            last = np.array([1 - 2 * (index & 1) for index in range(2 ** n)])
+            for t in range(4):
+                self.assertAlmostEqual(float((last * difference.diagonal().real).sum()) / 2, q * lam ** t, places=12)
+                difference = step(difference, 0, 0)
+
     def test_shift_register_series(self):
         for q in (0.2, 0.9, 0.99):
             direct = sum(1 - er.h2((1 + q ** j) / 2) for j in range(1, 6000) if q ** j > 1e-7)

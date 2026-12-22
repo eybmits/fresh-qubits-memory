@@ -1,8 +1,8 @@
-"""Numerical campaign of the Letter and the Supplemental Material (Sec. VII): memory depth W(eps) of standard
+"""Numerical campaign of the Letter and the Supplemental Material (Sec. X): memory depth W(eps) of standard
 reservoirs (all-to-all transverse-field Ising, Haar random) with k reinitialized input qubits under depolarizing
 noise of strength q, eps = 0.01.
 
-Usage:  python3 campaign.py main  [ising|haar]   n = 3..9 for k = 1, 2 and n = 8 for k = 3, 4; q = 0.9
+Usage:  python3 campaign.py main  [ising|haar]   n = 3..9 for k = 1, n = 4..9 for k = 2, n = 8 for k = 3, 4; q = 0.9
         python3 campaign.py cold  [ising|haar]   n = 8, k = 2..4, additional input qubits reinitialized in |0>
         python3 campaign.py noise [ising|haar]   n = 6, k = 1, q = 0.95 ... 1 (weak-noise and noiseless limit)
         python3 campaign.py tau                  Ising, n = 6, k = 1, q = 0.9, evolution time J*dt = 0.3..30

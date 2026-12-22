@@ -1,4 +1,4 @@
-"""Fast checks of the collective memory of Theorem S7 (paper/prl-source/sim/collective_memory.py).
+"""Fast checks of the collective memory of Theorems S7 and S12 (paper/prl-source/sim/collective_memory.py).
 
 Exact small reference cases: the worst-case chain reproduces stored finite-register
 bounds, the true register dynamics (all 2^N strings) agrees with an independent dense linear solve and never
@@ -124,6 +124,27 @@ class TheoremTests(unittest.TestCase):
                 self.assertAlmostEqual(cm.log2_inv_delta_general(k, q, 2.0, 1 - q),
                                        (1 + 4 * q) / (1 - q) + q * (1 + q * q) / ((1 - q) * (1 - q * q)) * k)
                 self.assertLessEqual(L, cm.log2_inv_delta_general(k, q, 2.0, 1 - q))
+
+    def test_register_size_bound(self):
+        """Theorem S12: the bound (S17) holds for every number of steps, needs a large enough register, and approaches the
+        exact rate when the register grows faster than k."""
+        for N, k, q in ((201, 4, 0.5), (401, 8, 0.5), (401, 13, 0.5), (301, 8, 0.7), (1001, 5, 0.9)):
+            with self.subTest(N=N, k=k, q=q):
+                exact = cm.crossing_probabilities(N, k - 3, q, 40)
+                self.assertTrue(np.all(np.log2(exact) <= cm.register_bounds(N, k, q, 40)))
+                self.assertTrue(np.all(np.diff(exact) <= 1e-12 * exact[1:]))
+                self.assertAlmostEqual(cm.crossing_probabilities(N, k - 3, q, 400)[-1] / cm.worst_case_rate(N, k - 3, q)["pN"],
+                                       1.0, delta=1e-9)
+        for N, k, q in ((400, 4, 0.5), (15, 4, 0.5), (401, 3, 0.5)):
+            with self.assertRaises(ValueError):
+                cm.register_bounds(N, k, q, 5)
+        for q in (0.5, 0.9):
+            reached = []
+            for k in (10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7):         # N = 2 k^(3/2) + 1: the relative error falls to zero
+                bound = -cm.register_bounds(2 * int(k ** 1.5) + 1, k, q, 300).min()
+                reached.append(bound / (k * cm.lower_rate(q)))
+            self.assertTrue(all(a < b < 1 for a, b in zip(reached, reached[1:])), reached)
+            self.assertGreater(reached[-1], 0.98)
 
     def test_compression_inequality(self):
         """T(y)^2 - y^2 >= T(0)^2, with PhiBar(T(y)) = 2^-k' PhiBar(y), on a small grid."""

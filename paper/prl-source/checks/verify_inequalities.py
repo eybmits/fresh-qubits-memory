@@ -1,4 +1,4 @@
-"""Random-instance tests of the operator inequalities behind the upper bounds (Supplemental Secs. I, II, IV, V, and VII).
+"""Random-instance tests of the operator inequalities behind the upper bounds (Supplemental Secs. II, III, VI, VII, and IX).
 
 Run from paper/prl-source/checks:  python3 verify_inequalities.py        (about half a minute)
 scripts/reproduce_paper.py runs this file with runpy and asserts on the dict d["slack"].
@@ -8,6 +8,7 @@ noted, so it must not be negative beyond rounding.  A violation would refute a s
 numerical evidence, not a proof.  Instances: n = 1..4 qubits, random Haar unitaries, random input states of every
 rank, positive operators G and tests M with spectra spread over up to 12 orders of magnitude, diagonal and
 non-diagonal, and noise 0.05 <= q <= 0.99.  Precision: float64/complex128.  Randomness: NumPy PCG64, SEED below.
+Here r = q^2, which the paper calls x.
 
   king         Eq. (S1)   |N G|_s <= |G|_{1+r(s-1)}, 1 < s <= 4
   reverse      Eq. (S2)   |N G|_a >= |G|_c, 1-c = r(1-a)
@@ -19,12 +20,15 @@ non-diagonal, and noise 0.05 <= q <= 0.99.  Precision: float64/complex128.  Rand
   block        Prop. S3   tau[M Psi(G)] >= 2^{-1/eta - b Lambda} |G|_{p_m} with the factor |M|_eta instead of 2^{-1/eta}
   contraction  Thm. S4    D' <= (1 - delta) D after a common block, for pairs of states with |d rho|_2 <= P (absolute)
   size         Prop. S6   distance after L common steps <= (1-w)^L, w = (1-q)^{n-k}, and D_{t+5} <= (1-w)^4 D_t (absolute)
-  strong_noise Sec. IV    distance after L common layers of two-qubit gates <= [2 ln 2 (2q)^L k r/(1-r)]^(1/2) for q < 1/2,
+  strong_noise Sec. VI    distance after L common layers of two-qubit gates <= [2 ln 2 (2q)^L k r/(1-r)]^(1/2) for q < 1/2,
                           any number of qubits (absolute; plus the transient r^t n of the entropy after t = 8 steps)
   information  Eq. (6)    I(last 5 inputs : rho_t) <= k r/(1-r) for independent, unbiased input bits
-  capacity     Eq. (S16)  sum over delays of the largest squared correlation that any measurement on one copy reaches
+  capacity     Eq. (S22)  sum over delays of the largest squared correlation that any measurement on one copy reaches
                           <= 2 ln 2 k r/(1-r), for the same systems (absolute)
-  choi         Sec. VII   T = [M - (1-q_M) D_0]/q_M has a Choi matrix >= 0 for random unital M (absolute)
+  choi         Sec. IX    T = [M - (1-q_M) D_0]/q_M has a Choi matrix >= 0 for random unital M (absolute)
+  axis         Sec. IX    largest singular value s_M of the action of M on Bloch vectors <= q_M (absolute)
+  bias         Sec. IX    Pauli noise with 0 < p_X = p_Y <= p_I, p_Z contains D_q with q = 1 - 4 p_X, and a bit in the
+                          computational basis flips with probability (1-q)/2, as under D_q (absolute)
 """
 import math
 
@@ -254,6 +258,15 @@ for _ in range(2000):
     qM = 1 - 2 * np.linalg.eigvalsh(omega)[0]
     record("choi", np.linalg.eigvalsh((omega - (1 - qM) * np.eye(4) / 2) / qM)[0])
     record("choi", 1e-12 - abs((1 - qM) - 4 * p.min()))                     # 1 - q_M = 4 min p for Pauli noise
+    bloch = [[np.trace(P @ sum(K @ Q @ K.conj().T for K in kraus)).real / 2 for Q in PAULI[1:]] for P in PAULI[1:]]
+    record("axis", qM - np.linalg.svd(np.array(bloch), compute_uv=False)[0])
+    # noise biased toward dephasing
+    flip = rng.uniform(1e-3, 0.2499)
+    pz = rng.uniform(flip, 1 - 3 * flip)
+    kraus = [math.sqrt(x) * P for x, P in zip((1 - 2 * flip - pz, flip, flip, pz), PAULI)]
+    omega, qb = sum(np.outer(K.reshape(-1), K.reshape(-1).conj()) for K in kraus), 1 - 4 * flip
+    record("bias", np.linalg.eigvalsh((omega - (1 - qb) * np.eye(4) / 2) / qb)[0])
+    record("bias", 1e-12 - abs(sum(K @ np.diag([1, 0]) @ K.conj().T for K in kraus)[1, 1].real - (1 - qb) / 2))
 
 d = dict(slack=slack, seed=SEED, instances=INSTANCES, largest_ratio_to_bound=tight)
 if __name__ == "__main__":

@@ -1,0 +1,47 @@
+{
+ "edition": "2026-12-22-v2",
+ "title": "The Fundamental Memory Ceiling of Noisy Quantum Reservoirs",
+ "previous_titles": "The title is that of version 1 again. Version 2 was titled Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems on 2026-12-11 and 2026-12-12 and Fresh Qubits Set the Memory Limit under Depolarizing Noise on 2026-12-21.",
+ "status": "Working-tree revision on branch v2 of the GitHub repository (branch main keeps version 1 unchanged); not submitted. The PRL submission of 2026-10-19 (temporary ID es2026oct16_693) and arXiv:2610.26228 carry version 1.",
+ "baseline_commit": "30c9a1555e0cbeb3cb978a2876e35f20b0845a92",
+ "previous_edition": "paper/versions/2026-12-21-v2",
+ "source": "paper/prl-source/memory_limits_prl.tex",
+ "source_sha256": "44f94258ddcd21d4124e3e211bd0f41b7f4b173689430eeed61b47709fc3931f",
+ "bibliography_sha256": "0a29fa60c5b07bfebf2a06b09a94cd34a3d50c34a2cad4ef50bd2ff51ed0aeda",
+ "complete_pdf": "paper/memory_limits_prl_2026-12-22-v2.pdf",
+ "complete_pdf_sha256": "509283c90b544ca3b1ff0079c0da2df45968bc2b5384181003cbb9bc974e1f84",
+ "canonical_source_snapshot": "paper/versions/2026-12-22-v2/canonical-source.zip",
+ "canonical_source_snapshot_sha256": "584fd3cfa1b80a599e779a48a0a8bcbe9dbdfc45d24e4b667a804d0dc0cce8d3",
+ "canonical_source_snapshot_files": 59,
+ "pages": {
+  "letter_with_references": 6,
+  "end_matter": 1,
+  "supplement": 16,
+  "combined": 23
+ },
+ "local_word_equivalent_estimate": 3743,
+ "length_breakdown": {
+  "typeset_words": 2970,
+  "display_rows": 6,
+  "display_words": 96,
+  "figure_words": 677,
+  "method": "checks/aps_wordcount.py (APS length guide; wordcount.tex)",
+  "limit": 3750
+ },
+ "abstract_characters": 592,
+ "scope": "Merged edition of version 2. Origin: a plan supplied by the author that compares the three existing versions (19 October, 11 and 12 December, 21 December 2026) and asks to keep the title, the structure and most of the text of version 1 and to replace its scaling law by the exact rate of 21 December. New relative to 2026-12-21: how many register qubits the exact rate needs (Theorem S12); noise biased toward dephasing (Sec. IX); the first-version material on the error-correcting reservoir, washout, entropy budget, simulations and their figures, condensed; an End Matter with a short proof of the upper bound and the noisy-gate memory; comparisons with Makur et al., Nayak et al., Singh and Datta, and Tanabe. Theorems 1 and 2, their proofs, the size limit, the information law and the counterexample to Theorem 3 of arXiv:2505.10080v3 are those of 2026-12-21, renumbered and in places reworded.",
+ "code_data_figures": "New: fig4.pdf, figS3.pdf to figS6.pdf, figures/fig3bc.py, figures/fig4.tex, figures/fig4c.py (was fig3c.py); in sim/collective_memory.py the functions register_constants, register_bounds and crossing_probabilities for Theorem S12. Redrawn: figures 1 to 3, S1 and S2. Extended: checks/verify_constants.py (every step of the proof of Theorem S12), checks/verify_inequalities.py (unital and biased noise), sim/exact_rate.py and sim/quoted_numbers.py (more quoted numbers), scripts/reproduce_paper.py (ten figures), tests/test_collective_memory.py, tests/test_exact_rate.py. Statement, equation and section numbers in the comments follow the new edition. sim/exact_numbers.py no longer computes the constants of the version-1 upper bound; its entries in sim/exact_numbers.json (const_curve, const_table, bounds_q05, rep_pr) were removed and all other entries kept as stored. All other data files are unchanged; no simulation was rerun.",
+ "verification": {
+  "unit_tests": "PYTHONPATH=src python -m unittest discover -s tests: 62 tests OK with NumPy, SciPy and mpmath (Python 3.13.2); OK, 19 skipped, without mpmath (Python 3.13.7); OK, 41 skipped, without third-party packages (Python 3.14.3)",
+  "reproduce_check": "python scripts/reproduce_paper.py check: success on the final source (local manifest results/local/paper-check-m5/manifest.json, commit 30c9a15 plus the uncommitted changes of this edition)",
+  "reproduce_build": "python scripts/reproduce_paper.py build: success; all ten figures regenerated from the supplied data, paper compiled, 23 pages; text layer identical to the final PDF (local manifest results/local/paper-build-m5/manifest.json)",
+  "compilation": "pdflatex, bibtex, pdflatex x2 from a clean copy of the source files: no undefined references or citations; the Supplemental Material starts on page 8; memory_limits_prl.bbl reproduced byte for byte",
+  "abstract": "592 characters by a local count, limit 600",
+  "length": "3743 words by a local count (text, displayed equations, figures), limit 3750; End Matter within page 7",
+  "content_check": "Numbers quoted in the text are asserted by the --check options of sim/exact_rate.py, sim/noisy_gates.py and sim/collective_memory.py and by sim/quoted_numbers.py. Recomputing sim/exact_numbers.json reproduces the stored entries to 7e-14.",
+  "ai_proof_review": "Two separate Claude sessions reviewed a draft of this edition. One was asked to break the proofs, the other to read the whole paper critically. Both re-derived the numbered statements, including Theorem S12 and the claim on biased noise, and found no error in them. They found two false explanatory sentences that had entered during the merge (that every block of steps shrinks the distance of any two echo states, which holds only while it exceeds eps; and that a washout of O_q(log n) steps always suffices, which omits a term independent of n), bounds rounded inward instead of outward, and unclear or too strong wording. The accepted points were corrected after the reviews; the corrected text was not reviewed again by a separate session. This is no substitute for a review by the authors.",
+  "python_for_figures": "Python 3.13.7, matplotlib 3.10.6"
+ },
+ "ai_assistance": "Claude Opus 5.6 (Anthropic) merged the versions, proved Theorem S12 and the statement on biased noise starting from two sketches in the author-supplied plan (written by an AI assistant that the authors still have to name), wrote the checks and figures, and updated the documentation. The AI Use Disclosure in the Letter and the last paragraph of Supplemental Sec. XI state the use of AI. The wording is to be confirmed by the authors.",
+ "verification_limits": "The authors have not yet reviewed the new proofs, and the manuscript does not claim that they have. Numerical checks of proof steps are not proofs. The exact rate is a statement about large k and ideal global gates. The word count is a local estimate, not the APS length check. The statement about Theorem 3 of arXiv:2505.10080v3 has not been discussed with its authors. No APS or arXiv submission was made."
+}
