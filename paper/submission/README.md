@@ -1,4 +1,6 @@
-# Current publication packages
+# Publication packages of version 1
+
+> These files belong to version 1, submitted to PRL on 19 October 2026. The text below was written before the preprint was public; it is now [arXiv:2610.26228](https://arxiv.org/abs/2610.26228). No package has been prepared for version 2.
 
 The manuscript dated **19 October 2026** is preserved exactly as approved, with the Letter and full Supplemental Material. The user submitted the PRL Letter; the full arXiv companion is uploaded and compiled, with metadata saved and final submission left open. [Current provenance](../versions/2026-10-19-submitted/provenance.json) and the [verification record](../../docs/manuscript-2026-10-19-submitted.md) distinguish local checks from portal actions.
 

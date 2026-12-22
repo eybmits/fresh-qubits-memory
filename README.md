@@ -2,76 +2,95 @@
 
 **Markus Baumann, Jonas Stein, and Claudia Linnhoff-Popien · QAR-Lab, LMU Munich**
 
-[![Scientific checks](https://github.com/eybmits/fresh-qubits-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/eybmits/fresh-qubits-memory/actions/workflows/ci.yml)
+[![Scientific checks](https://github.com/eybmits/fresh-qubits-memory/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/eybmits/fresh-qubits-memory/actions/workflows/ci.yml?query=branch%3Av2)
 
-[arXiv:2610.26228](https://arxiv.org/abs/2610.26228) · [DOI](https://doi.org/10.48550/arXiv.2610.26228) · [Full paper + Supplemental Material](paper/memory_limits_prl_2026-10-19-concise.pdf) · [Letter](paper/submission/prl-2026-10-19-submitted/The%20Fundamental%20Memory%20Ceiling%20of%20Noisy%20Quantum%20Reservoirs.pdf) · [Reproduce the results](docs/reproduction.md) · [Cite this work](CITATION.cff) · [Releases](https://github.com/eybmits/fresh-qubits-memory/releases)
+[arXiv:2610.26228 (version 1)](https://arxiv.org/abs/2610.26228) · [Version 2 PDF](paper/memory_limits_prl_2026-12-22-v2e.pdf) · [Calculator](#calculator) · [Reproduce the results](docs/reproduction.md) · [Cite this work](#citation-and-license)
 
-**How long can a noisy quantum system remember an input?** Under independent local depolarizing noise, after initialization washout, the optimal memory depth grows exponentially with the number of fresh input qubits supplied per step. The upper bound is independent of the total system size; an explicit error-correcting reservoir attains the exponential scaling. Noise strength and distinguishability accuracy are held fixed.
+**How long can a noisy quantum system remember an input?** Depolarizing noise adds entropy at every time step, and fresh qubits carry it away. Without feedback or another way to remove entropy, the number `k` of fresh qubits per step therefore limits the memory, whatever the size and the dynamics of the system.
 
-This repository contains the manuscript submitted to **Physical Review Letters on 19 October 2026**, its simulation code and datasets, figure sources, and reproducibility tools. The complete PDF has 25 pages: a six-page Letter and nineteen-page Supplemental Material.
+![Figure 3 of version 2: (a) upper and lower bounds on the memory per fresh qubit converge to the exact rate; (b) more qubits help only up to a point.](docs/assets/memory-limit.png)
 
-**Version 2, in preparation:** [`paper/prl-source/`](paper/prl-source/) now holds version 2 of 22 December 2026 (23 pages). It keeps the title, the structure, and most of the results of version 1 and replaces the scaling law by the exact rate at which fresh qubits buy memory. It also shows that memory stays exponential in their number when every gate is noisy, how large a system must be to reach the limit, and how much information any system can hold about its past. It lives on the `v2` branch and has not been submitted; the `main` branch keeps version 1 unchanged, and the citation metadata of this repository still describe version 1. See the [version-2 PDF](paper/memory_limits_prl_2026-12-22-v2.pdf) and its [change notes](docs/manuscript-2026-12-22-v2.md).
+*Figure 3 of version 2, with q = 0.9 and ε = 0.01. (a) The bounds on the longest memory meet at the exact rate, 10.4 doublings per fresh qubit. (b) A larger system helps only up to a limit that `k` sets.*
 
-![Figure 4: an error-correcting reservoir uses fresh qubits to sustain memory; sampled standard reservoirs operate far below it.](docs/assets/memory-scaling.png)
+## Main results
 
-*Figure 4 of version 1, with q = 0.9 and ε = 0.01. The explicit construction uses fresh qubits for repair and gains exponential memory. Within the sampled Ising and Haar ensembles, increasing system size does not extend memory. More fresh qubits raise the attainable ceiling; they do not automatically improve every reservoir.*
+These are the results of version 2, for depolarizing noise that keeps the state of a qubit with probability `q` per step:
 
-## Quick start: current paper
+- **Exact rate.** The longest memory of one bit is 2^(kΛ) steps to leading order in the exponent, with Λ = Σⱼ q²ʲ/(1 − q²ʲ). An explicit reservoir with ideal gates attains it, and no quantum code can exceed it.
+- **Noisy gates.** At weak noise, memory can still grow exponentially with `k` when every two-qubit gate is noisy.
+- **Size.** Too few qubits also limit the memory. Beyond a number of order `k`, more qubits hardly help.
+- **Information.** At any size, the state holds at most kq²/(1 − q²) bits about its entire past.
 
-Python 3.11 or newer is required. Install the paper dependencies, including NumPy, SciPy, Matplotlib, and mpmath:
+The limit is a scaling law for large `k`, not a forecast for small devices. It does not cover feedback from a noiseless classical memory, and energy relaxation can lift it.
+
+## Two versions
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| **Result** | memory grows exponentially with `k`; upper and lower exponents differ | the exact exponent, noisy gates, size and information limits |
+| **Status** | submitted to Physical Review Letters on 19 October 2026; [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) | not submitted |
+| **Branch** | [`main`](https://github.com/eybmits/fresh-qubits-memory/tree/main) | [`v2`](https://github.com/eybmits/fresh-qubits-memory/tree/v2) (this one) |
+| **Paper** | [PDF, 25 pages](paper/memory_limits_prl_2026-10-19-concise.pdf) | [PDF, 23 pages](paper/memory_limits_prl_2026-12-22-v2e.pdf) |
+| **Notes** | [scope and checks](docs/manuscript-2026-10-19-submitted.md) | [changes, checks, and open items](docs/manuscript-2026-12-22-v2e.md) |
+
+Version 2 answers two questions that version 1 left open: the gap between the exponents, and whether a quantum code can beat the classical rate.
+
+## Installation
+
+Python 3.11 or newer is required.
 
 ```bash
-git clone https://github.com/eybmits/fresh-qubits-memory.git
+git clone --branch v2 https://github.com/eybmits/fresh-qubits-memory.git
 cd fresh-qubits-memory
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[paper]"
-
-# Current numerical checks and numbers extracted from the supplied data.
-python scripts/reproduce_paper.py check --output-dir results/local/paper-check
-
-# Small actual Ising and Haar simulations: six seeded realizations each.
-python scripts/run_prl_campaign.py --smoke --output-dir results/local/paper-smoke
 ```
 
-Each command writes logs and a provenance manifest in its output directory. Choose a new directory for each run. Supplied data and manuscript files remain untouched. The smoke run covers `n=3`, `k=1`, `q=0.9`; it is a small reproduction check, not the full campaign.
+## Calculator
 
-## Figures and manuscript
-
-With the [documented LaTeX tools](docs/reproduction.md#figures-and-manuscript) installed:
+The calculator prints the exact rate and the upper and lower bounds on the longest memory for any `q`, `k`, and accuracy `eps`. It needs only the Python standard library:
 
 ```bash
-# Regenerate all figures of the paper and its supplement from saved data.
-python scripts/reproduce_paper.py figures --output-dir results/local/paper-figures
+python -m fresh_qubits_memory.bounds --q 0.9 --k 5 --eps 0.01
+```
 
-# Regenerate figures and compile a complete paper using those new figures.
+Add `--n 20` for the limit set by a total of 20 qubits, or `--json` for machine-readable output. In Python, use `from fresh_qubits_memory.bounds import memory_bounds`. The [reproduction guide](docs/reproduction.md#calculator-for-the-memory-limit) explains the output.
+
+## Reproduce the paper
+
+```bash
+# Check the numbers in the paper and the stated steps of the proofs (about half a minute).
+python scripts/reproduce_paper.py check --output-dir results/local/paper-check
+
+# Run a small simulation of standard reservoirs.
+python scripts/run_prl_campaign.py --smoke --output-dir results/local/paper-smoke
+
+# Redraw all figures and compile the paper; needs LaTeX.
 python scripts/reproduce_paper.py build --output-dir results/local/paper-build
 ```
 
-The rebuilt PDF is `results/local/paper-build/source/memory_limits_prl.pdf`. The [submitted PDF](paper/memory_limits_prl_2026-10-19-concise.pdf) is preserved separately. Figure regeneration uses the supplied numerical datasets; rerunning the simulations is a separate, more expensive step:
-
-```bash
-python scripts/run_prl_campaign.py --output-dir results/local/paper-campaign
-```
-
-The runner checks both parallel lanes and validates the expected configurations before merging results. See the [reproduction guide](docs/reproduction.md) for outputs, dependencies, checks, and the historical Table-I example.
+Every command works on a copy and writes its logs and a manifest to the output directory, so use a new directory for each run. The [reproduction guide](docs/reproduction.md) covers the LaTeX packages, the full simulation campaign, and the tests.
 
 ## What is where?
 
 | Path | Contents |
 | --- | --- |
-| [paper/prl-source/](paper/prl-source/) | Current manuscript (version 2, not submitted), figure sources, simulator, and supplied data |
-| [docs/reproduction.md](docs/reproduction.md) | Installation, commands, and expected outputs |
-| [scripts/reproduce_paper.py](scripts/reproduce_paper.py) | Isolated numerical checks and figure/paper builds |
-| [scripts/run_prl_campaign.py](scripts/run_prl_campaign.py) | Isolated simulation campaign with completion checks |
-| [tests/](tests/) | Numerical regression and reproduction-tool tests |
-| [paper/versions/](paper/versions/) | Frozen manuscript/source versions and provenance |
-| [docs/repository-history.md](docs/repository-history.md) | Earlier overview and detailed validation history |
+| [paper/](paper/README.md) | Both versions of the paper, with links to PDFs, sources, and provenance |
+| [paper/prl-source/](paper/prl-source/) | Editable source of version 2: LaTeX, figures, simulations, and data |
+| [src/fresh_qubits_memory/bounds.py](src/fresh_qubits_memory/bounds.py) | Calculator for the memory limit |
+| [scripts/](scripts/) | Commands for checks, figures, and simulations |
+| [tests/](tests/) | Unit tests |
+| [docs/](docs/README.md) | Reproduction guide, notes on every manuscript version, and project history |
+| [results/](results/README.md) | Reference results of the first manuscript of October 2026 |
+| [paper/versions/](paper/versions/) | Frozen sources and provenance of all earlier manuscripts |
 
-In version 1, the upper and lower bounds establish the same exponential scaling class with different exponents; version 2 determines the exponent for ideal gates. Finite simulations illustrate particular constructions and sampled reservoirs. The [manuscript verification](docs/manuscript-2026-10-19-submitted.md) and [reproduction-tool checks](docs/reproducibility-update-2026-10-19.md) identify the checks performed and their scope.
+## How far the evidence goes
+
+The theorems are proved in the Supplemental Material. The programs here test individual steps of the proofs and the numbers in the text; they do not prove the theorems. The authors have not yet checked all new proofs of version 2 line by line. The [change notes](docs/manuscript-2026-12-22-v2e.md#open-items) list what is open and how AI was used.
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) or the current entry in [paper/manuscript.bib](paper/manuscript.bib). The manuscript is publicly available as [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) (DOI [10.48550/arXiv.2610.26228](https://doi.org/10.48550/arXiv.2610.26228)). It was submitted to Physical Review Letters; journal acceptance is not asserted.
+Please cite [arXiv:2610.26228](https://arxiv.org/abs/2610.26228) (DOI [10.48550/arXiv.2610.26228](https://doi.org/10.48550/arXiv.2610.26228)); [CITATION.cff](CITATION.cff) has the full entry. It describes version 1, the only version on arXiv. The paper was submitted to Physical Review Letters; this does not imply acceptance.
 
-The authors' software is licensed under the [MIT License](LICENSE). Manuscripts, figures, research data, and third-party materials have separate rights; see [licensing scope](LICENSING.md).
+The software is available under the [MIT License](LICENSE). The manuscripts, figures, data, and third-party material have separate rights; see [LICENSING.md](LICENSING.md).
